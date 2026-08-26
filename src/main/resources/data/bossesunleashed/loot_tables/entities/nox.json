@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:entity",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "bossesunleashed:dark_matter"
+				}
+			],
+			"functions": [
+				{
+					"function": "minecraft:set_count",
+					"count": {
+						"type": "minecraft:uniform",
+						"min": 5,
+						"max": 7
+					}
+				}
+			]
+		}
+	],
+	"random_sequence": "bossesunleashed:entities/nox"
+}

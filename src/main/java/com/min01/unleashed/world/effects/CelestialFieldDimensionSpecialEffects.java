@@ -5,8 +5,7 @@ import javax.annotation.Nullable;
 import org.joml.Matrix4f;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.event.ClientEventHandlerForge;
-import com.min01.unleashed.util.UnleashedClientUtil;
+import com.min01.unleashed.world.UnleashedClientData;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -67,7 +66,7 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 	@Override
 	public boolean renderSky(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, Camera camera, Matrix4f projectionMatrix, boolean isFoggy, Runnable setupFog)
 	{
-		Minecraft minecraft = UnleashedClientUtil.MC;
+		Minecraft minecraft = Minecraft.getInstance();
 		FogRenderer.levelFogColor();
 		BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
 		RenderSystem.depthMask(false);
@@ -84,7 +83,7 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 		RenderSystem.setShader(GameRenderer::getPositionTexShader);
 		float f12 = 30.0F;
 
-		if(ClientEventHandlerForge.STARFIELD.get())
+		if(UnleashedClientData.IS_STARFIELD)
 		{
 			poseStack.pushPose();
 			poseStack.mulPose(Axis.YP.rotationDegrees(-180.0F));
@@ -116,12 +115,29 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 			poseStack.popPose();
 		}
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		if(ClientEventHandlerForge.STARFIELD.get())
+		if(UnleashedClientData.IS_STARFIELD)
 		{
-			UnleashedClientUtil.applyStarfield(poseStack, partialTick);
+			this.applyStarfield(poseStack, partialTick);
 		}
 		RenderSystem.depthMask(true);
 		return true;
+	}
+
+	//TODO
+	public void applyStarfield(PoseStack poseStack, float partialTick)
+	{
+		/*Minecraft minecraft = Minecraft.getInstance();
+		ExtendedPostChain shaderChain = UnleashedShaders.getStarfield();
+		EffectInstance shader = shaderChain.getMainShader();
+
+		if(shader != null)
+		{
+			shader.safeGetUniform("iResolution").set(minecraft.getWindow().getWidth(), minecraft.getWindow().getHeight());
+			shader.safeGetUniform("InverseTransformMatrix").set(UnleashedClientUtil.getInverseTransformMatrix(new Matrix4f(), poseStack.last().pose()));
+			shader.safeGetUniform("iTime").set((((float) (minecraft.level.getGameTime() % 2400000)) + partialTick) / 20.0F);
+			shaderChain.process(frameTime);
+			minecraft.getMainRenderTarget().bindWrite(false);
+		}*/
 	}
 	
 	private void createDarkSky()

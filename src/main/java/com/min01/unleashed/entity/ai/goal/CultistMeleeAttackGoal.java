@@ -1,0 +1,56 @@
+package com.min01.unleashed.entity.ai.goal;
+
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.entity.living.CultistEntity;
+
+public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
+{
+	public CultistMeleeAttackGoal(CultistEntity mob) 
+	{
+		super(mob);
+	}
+	
+	@Override
+	public void start() 
+	{
+		this.mob.setAnimationState(this.mob.getRandom().nextInt(1, 3));
+		super.start();
+	}
+	
+	@Override
+	public boolean canUse() 
+	{
+		return super.canUse() && this.mob.isWithinMeleeAttackRange(this.mob.getTarget());
+	}
+	
+	@Override
+	public void run() 
+	{
+		if(this.mob.getTarget() != null && this.mob.isWithinMeleeAttackRange(this.mob.getTarget()))
+		{
+			this.mob.doHurtTarget(this.mob.getTarget());
+		}
+	}
+
+	@Override
+	public int getDuration() 
+	{
+		if(this.mob.getAnimationState() == 2)
+		{
+			return 20;
+		}
+		return 46;
+	}
+	
+	@Override
+	public int getDelay() 
+	{
+		return 12;
+	}
+
+	@Override
+	public int getInterval() 
+	{
+		return 10;
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/handheld",
+	"textures": {
+		"layer0": "bossesunleashed:item/silver_dagger"
+	}
+}

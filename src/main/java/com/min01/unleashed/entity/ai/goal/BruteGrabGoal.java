@@ -1,5 +1,6 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
 import com.min01.unleashed.util.UnleashedUtil;
 
@@ -24,28 +25,29 @@ public class BruteGrabGoal extends AbstractAnimationGoal<MadLumberjackEntity>
 	}
 	
 	@Override
-	public void performSkill() 
+	public void run() 
 	{
 		if(this.mob.getTarget() != null)
 		{
-			UnleashedUtil.dashToward(this.mob, this.mob.distanceTo(this.mob.getTarget()) / 4.0F, 0.25F);
+			float dist = this.mob.distanceTo(this.mob.getTarget()) / 4.0F;
+			UnleashedUtil.dashToward(this.mob, dist, 0.25F);
 		}
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 40;
 	}
 	
 	@Override
-	public int getSkillWarmupTime() 
+	public int getDelay() 
 	{
 		return 15;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 20;
 	}

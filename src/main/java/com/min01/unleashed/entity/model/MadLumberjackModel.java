@@ -1,10 +1,7 @@
 package com.min01.unleashed.entity.model;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.entity.animation.MadLumberjackAnimation;
-import com.min01.unleashed.entity.animation.MadLumberjackAnimation2;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
-import com.min01.unleashed.misc.SmoothAnimationState;
 import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -141,9 +138,9 @@ public class MadLumberjackModel extends HierarchicalModel<MadLumberjackEntity>
 		
 		UnleashedClientUtil.animateHead(this.bone18, netHeadYaw, headPitch);
 
-		entity.axeIdleAnimationState.animateIdle(this, MadLumberjackAnimation.AXE_IDLE, ageInTicks, limbSwingAmount, 2.5F, entity.gunWalkAnimationState, entity.zombieWalkAnimationState, entity.zombieSprintAnimationState);
-		entity.gunIdleAnimationState.animateIdle(this, MadLumberjackAnimation.GUN_IDLE, ageInTicks, limbSwingAmount, 2.5F, entity.gunWalkAnimationState, entity.zombieWalkAnimationState, entity.zombieSprintAnimationState);
-		entity.zombieIdleAnimationState.animateIdle(this, MadLumberjackAnimation.ZOMBIE_IDLE, ageInTicks, limbSwingAmount, 2.5F, entity.gunWalkAnimationState, entity.zombieWalkAnimationState, entity.zombieSprintAnimationState);
+		/*entity.axeIdleAnimationState.animateIdle(this, MadLumberjackAnimation.AXE_IDLE, ageInTicks, limbSwingAmount, entity.animationEntries.walkEntries);
+		entity.gunIdleAnimationState.animateIdle(this, MadLumberjackAnimation.GUN_IDLE, ageInTicks, limbSwingAmount, entity.animationEntries.walkEntries);
+		entity.zombieIdleAnimationState.animateIdle(this, MadLumberjackAnimation.ZOMBIE_IDLE, ageInTicks, limbSwingAmount, entity.animationEntries.walkEntries);
 		
 		entity.axeAttack1AnimationState.animate(this, MadLumberjackAnimation.AXE_ATTACK1, ageInTicks);
 		entity.axeAttack2AnimationState.animate(this, MadLumberjackAnimation.AXE_ATTACK2, ageInTicks);
@@ -158,36 +155,10 @@ public class MadLumberjackModel extends HierarchicalModel<MadLumberjackEntity>
 		entity.zombieAttack4LeftAnimationState.animate(this, MadLumberjackAnimation2.ZOMBIE_ATTACK4_LEFT, ageInTicks);
 		entity.zombieAttack4RightAnimationState.animate(this, MadLumberjackAnimation2.ZOMBIE_ATTACK4_RIGHT, ageInTicks);
 		
-		SmoothAnimationState.animateWalk(this, MadLumberjackAnimation.AXE_WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.gunWalkAnimationState, entity.zombieWalkAnimationState, entity.zombieSprintAnimationState, 
-				entity.axeAttack1AnimationState, entity.axeAttack2AnimationState, 
-				entity.axeAttack3AnimationState, entity.shotgunShotAnimationState, 
-				entity.axeChangeAnimationState, entity.shotgunChangeAnimationState, 
-				entity.zombieAttack1AnimationState, entity.zombieAttack2AnimationState, 
-				entity.zombieAttack2SuccessAnimationState, entity.zombieAttack3AnimationState, 
-				entity.zombieAttack4LeftAnimationState, entity.zombieAttack4RightAnimationState);
-		entity.gunWalkAnimationState.animateWalkWithFactor(this, MadLumberjackAnimation.GUN_WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.zombieWalkAnimationState, entity.zombieSprintAnimationState, 
-				entity.axeAttack1AnimationState, entity.axeAttack2AnimationState, 
-				entity.axeAttack3AnimationState, entity.shotgunShotAnimationState, 
-				entity.axeChangeAnimationState, entity.shotgunChangeAnimationState, 
-				entity.zombieAttack1AnimationState, entity.zombieAttack2AnimationState, 
-				entity.zombieAttack2SuccessAnimationState, entity.zombieAttack3AnimationState, 
-				entity.zombieAttack4LeftAnimationState, entity.zombieAttack4RightAnimationState);
-		entity.zombieWalkAnimationState.animateWalkWithFactor(this, MadLumberjackAnimation.ZOMBIE_WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.gunWalkAnimationState, entity.zombieSprintAnimationState, 
-				entity.axeAttack1AnimationState, entity.axeAttack2AnimationState, 
-				entity.axeAttack3AnimationState, entity.shotgunShotAnimationState, 
-				entity.axeChangeAnimationState, entity.shotgunChangeAnimationState, 
-				entity.zombieAttack1AnimationState, entity.zombieAttack2AnimationState, 
-				entity.zombieAttack2SuccessAnimationState, entity.zombieAttack3AnimationState, 
-				entity.zombieAttack4LeftAnimationState, entity.zombieAttack4RightAnimationState);
-		entity.zombieSprintAnimationState.animateWalkWithFactor(this, MadLumberjackAnimation2.ZOMBIE_SPRINT, limbSwing, limbSwingAmount, 1.5F, 2.5F, entity.gunWalkAnimationState, entity.zombieWalkAnimationState,
-				entity.axeAttack1AnimationState, entity.axeAttack2AnimationState, 
-				entity.axeAttack3AnimationState, entity.shotgunShotAnimationState, 
-				entity.axeChangeAnimationState, entity.shotgunChangeAnimationState, 
-				entity.zombieAttack1AnimationState, entity.zombieAttack2AnimationState, 
-				entity.zombieAttack2SuccessAnimationState, entity.zombieAttack3AnimationState, 
-				entity.zombieAttack4LeftAnimationState, entity.zombieAttack4RightAnimationState);
-		//entity.axeSprintAnimationState.animateWalkWithFactor(this, MadLumberjackAnimation.AXE_SPRINT, limbSwing, limbSwingAmount, 1.0F, 1.0F);
-		//entity.gunSprintAnimationState.animateWalkWithFactor(this, MadLumberjackAnimation.GUN_SPRINT, limbSwing, limbSwingAmount, 1.0F, 1.0F);
+		entity.axeWalkAnimationState.animateWalk(this, MadLumberjackAnimation.AXE_WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.animationEntries.extraEntries);
+		entity.gunWalkAnimationState.animateWalk(this, MadLumberjackAnimation.GUN_WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.animationEntries.extraEntries);
+		entity.zombieWalkAnimationState.animateWalk(this, MadLumberjackAnimation.ZOMBIE_WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.animationEntries.extraEntries);
+		entity.zombieSprintAnimationState.animateWalk(this, MadLumberjackAnimation2.ZOMBIE_SPRINT, limbSwing, limbSwingAmount, 1.5F, 2.5F, entity.animationEntries.extraEntries);*/
 	}
 	
 	@Override

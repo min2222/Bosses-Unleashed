@@ -1,5 +1,6 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
 import com.min01.unleashed.util.UnleashedUtil;
 
@@ -29,13 +30,13 @@ public class LumberjackPhase2Goal extends AbstractAnimationGoal<MadLumberjackEnt
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 1;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 1000;
 	}

@@ -247,25 +247,22 @@ public class CelestialJellyfishModel extends HierarchicalModel<CelestialJellyfis
 		this.entity = entity;
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		entity.swimAnimationState.animate(this, CelestialJellyfishAnimation.JELLYFISH_SWIM, ageInTicks);
-		if(entity.isAlive())
+		if(entity.isVertical())
 		{
-			if(!entity.isAnimationPlaying(2) && !entity.isTeleporting())
-			{
-				UnleashedClientUtil.animateHead(this.root, netHeadYaw, headPitch + 90.0F);
-			}
-			else
-			{
-				this.root.y -= 95;
-			}
+			this.root.y -= 95;
+		}
+		else if(entity.isAlive())
+		{
+			UnleashedClientUtil.animateHead(this.root, netHeadYaw, headPitch + 90.0F);
 		}
 		else if(entity.getPhase() == 1)
 		{
 			float pitch = headPitch + 90.0F;
-			float xRot = Mth.lerp(Math.min(entity.getPhaseTime() / 20.0F, 1.0F), pitch, pitch < 0.0F ? -65.0F : 65.0F);
+			float xRot = Mth.lerp(Math.min(entity.deathTick / 20.0F, 1.0F), pitch, pitch < 0.0F ? -65.0F : 65.0F);
 			this.root.xRot = (float) Math.toRadians(xRot);
 		}
 		this.root.visible = entity.isVisible();
-		this.top_umbrella.visible = entity.getPhase() != 3;
+		this.top_umbrella.visible = entity.getPhase() < 3;
 	}
 	
 	@Override

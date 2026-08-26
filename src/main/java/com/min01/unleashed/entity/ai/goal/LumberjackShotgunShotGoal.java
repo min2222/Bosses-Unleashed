@@ -1,9 +1,10 @@
 package com.min01.unleashed.entity.ai.goal;
 
-import com.min01.unleashed.entity.CameraShakeEntity;
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.entity.CameraShakeEntity;
+import com.min01.unleashed.api.util.Laser;
+import com.min01.unleashed.api.util.Laser.LaserHitResult;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
-import com.min01.unleashed.misc.Laser;
-import com.min01.unleashed.misc.Laser.LaserHitResult;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.world.phys.Vec2;
@@ -37,11 +38,10 @@ public class LumberjackShotgunShotGoal extends AbstractAnimationGoal<MadLumberja
 	{
 		super.tick();
 		int tick = this.mob.isGun() ? 0 : 20;
-		if(this.mob.getAnimationTick() == this.getSkillUsingTime() - (10 + tick) || this.mob.getAnimationTick() == this.getSkillUsingTime() - (28 + tick))
+		if(this.mob.getAnimationTick() == this.getDuration() - (10 + tick) || this.mob.getAnimationTick() == this.getDuration() - (28 + tick))
 		{
-			Laser laser = new Laser();
 			Vec3 lookPos = UnleashedUtil.getLookPos(new Vec2(this.mob.getXRot(), this.mob.yBodyRot), this.mob.getEyePosition(), 0, 0, 15.0F);
-			LaserHitResult laserHit = laser.raytrace(this.mob.level, this.mob.getEyePosition(), lookPos, 5.0F, t -> t != this.mob && !t.isAlliedTo(this.mob), this.mob);
+			LaserHitResult laserHit = Laser.raytrace(this.mob.level, this.mob.getEyePosition(), lookPos, 5.0F, t -> t != this.mob && !t.isAlliedTo(this.mob), this.mob);
 			laserHit.entities.forEach(t -> 
 			{
 				this.mob.doHurtTarget(t);
@@ -51,7 +51,7 @@ public class LumberjackShotgunShotGoal extends AbstractAnimationGoal<MadLumberja
 	}
 	
 	@Override
-	public void performSkill() 
+	public void run() 
 	{
 		this.mob.setAnimationState(4);
 	}
@@ -65,7 +65,7 @@ public class LumberjackShotgunShotGoal extends AbstractAnimationGoal<MadLumberja
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		if(!this.mob.isGun())
 		{
@@ -75,7 +75,7 @@ public class LumberjackShotgunShotGoal extends AbstractAnimationGoal<MadLumberja
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 100;
 	}

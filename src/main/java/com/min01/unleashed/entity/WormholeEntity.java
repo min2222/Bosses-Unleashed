@@ -1,9 +1,11 @@
 package com.min01.unleashed.entity;
 
 import java.util.List;
+import java.util.Set;
 
-import com.min01.unleashed.util.UnleashedUtil;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.world.UnleashedSavedData;
+import com.min01.unleashed.world.UnleashedSavedData.RespawnData;
 import com.min01.unleashed.world.UnleashedWorlds;
 
 import net.minecraft.core.BlockPos;
@@ -13,6 +15,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -20,11 +23,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkHooks;
 
-public class WormholeEntity extends Entity implements IShaderEffect
+public class WormholeEntity extends Entity
 {
-	public static final EntityDataAccessor<Boolean> CAN_DISAPPEAR = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.BOOLEAN);
-	
-	public int disapperTick;
+	private static final EntityDataAccessor<Boolean> CAN_DISAPPEAR = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> LIFE_TIME = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.INT);
 	
 	public WormholeEntity(EntityType<?> pEntityType, Level pLevel) 
 	{
@@ -36,20 +38,27 @@ public class WormholeEntity extends Entity implements IShaderEffect
 	protected void defineSynchedData() 
 	{
 		this.entityData.define(CAN_DISAPPEAR, false);
+		this.entityData.define(LIFE_TIME, 0);
+	}
+	
+	@Override
+	public boolean shouldRenderAtSqrDistance(double pDistance) 
+	{
+		return true;
 	}
 
 	@Override
 	protected void readAdditionalSaveData(CompoundTag pCompound) 
 	{
 		this.setDisappear(pCompound.getBoolean("CanDisappear"));
-		this.disapperTick = pCompound.getInt("DisappearTick");
+		this.setLifeTime(pCompound.getInt("LifeTime"));
 	}
 
 	@Override
 	protected void addAdditionalSaveData(CompoundTag pCompound) 
 	{
 		pCompound.putBoolean("CanDisappear", this.canDisappear());
-		pCompound.putInt("DisappearTick", this.disapperTick);
+		pCompound.putInt("LifeTime", this.getLifeTime());
 	}
 	
 	@Override
@@ -58,40 +67,35 @@ public class WormholeEntity extends Entity implements IShaderEffect
 		super.tick();
 		if(this.canDisappear())
 		{
-			this.disapperTick++;
-			if(this.disapperTick >= 200)
+			this.setLifeTime(this.getLifeTime() + 1);
+			if(this.getLifeTime() >= UnleashedConfig.wormholeLifeTick.get())
 			{
 				this.discard();
 			}
 		}
-		if(!this.level.isClientSide)
+		MinecraftServer server = this.getServer();
+		List<Player> players = this.level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(1.5F));
+		if(server != null)
 		{
-			List<Player> players = this.level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(1.5F));
-			List<Player> players1 = this.level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(5.0F));
 			players.forEach(t ->
 			{
 				if(t instanceof ServerPlayer serverPlayer)
 				{
-					UnleashedSavedData data = UnleashedSavedData.get(this.getServer().getLevel(Level.OVERWORLD));
+					UnleashedSavedData data = UnleashedSavedData.get(server.getLevel(Level.OVERWORLD));
+					RespawnData respawnData = data.getRespawnData(serverPlayer.getUUID());
 					if(this.level.dimension() == UnleashedWorlds.CELESTIAL_FIELD)
 					{
-						UnleashedUtil.teleportEntityToDimension(t, this.getServer().getLevel(data.getPrevDimension(serverPlayer.getUUID())), data.getPrevPos(serverPlayer.getUUID()).equals(BlockPos.ZERO) ? serverPlayer.level.getSharedSpawnPos() : data.getPrevPos(serverPlayer.getUUID()));
-						serverPlayer.setRespawnPosition(data.getRespawnDimension(serverPlayer.getUUID()), data.getRespawnPos(serverPlayer.getUUID()).equals(BlockPos.ZERO) ? null : data.getRespawnPos(serverPlayer.getUUID()), serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), false);
+						t.teleportTo(server.getLevel(respawnData.prevDimension()), respawnData.prevPos().getX(), respawnData.prevPos().getY(), respawnData.prevPos().getZ(), Set.of(), t.getYRot(), t.getXRot());
+						serverPlayer.setRespawnPosition(respawnData.respawnDimension(), respawnData.respawnPos().equals(BlockPos.ZERO) ? null : respawnData.respawnPos(), serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), false);
 					}
 					else
 					{
-						data.setPrevPos(serverPlayer.getUUID(), serverPlayer.blockPosition());
-						data.setPrevDimension(serverPlayer.getUUID(), serverPlayer.level.dimension());
-						data.setRespawnDimension(serverPlayer.getUUID(), serverPlayer.getRespawnDimension());
-						if(serverPlayer.getRespawnPosition() != null)
-						{
-							data.setRespawnPos(serverPlayer.getUUID(), serverPlayer.getRespawnPosition());
-						}
+						data.setRespawnData(serverPlayer.getUUID(), serverPlayer.blockPosition(), serverPlayer.getRespawnPosition(), serverPlayer.level.dimension(), serverPlayer.getRespawnDimension());
 						BlockPos blockPos = BlockPos.containing(0, 64, 0);
-						UnleashedUtil.teleportEntityToDimension(t, this.getServer().getLevel(UnleashedWorlds.CELESTIAL_FIELD), blockPos);
+						t.teleportTo(server.getLevel(UnleashedWorlds.CELESTIAL_FIELD), blockPos.getX(), blockPos.getY(), blockPos.getZ(), Set.of(), t.getYRot(), t.getXRot());
 						serverPlayer.setRespawnPosition(UnleashedWorlds.CELESTIAL_FIELD, blockPos, serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), false);
 					}
-					if(players1.isEmpty())
+					if(this.level.players().isEmpty())
 					{
 						this.discard();
 					}
@@ -102,18 +106,6 @@ public class WormholeEntity extends Entity implements IShaderEffect
 				}
 			});
 		}
-	}
-	
-	@Override
-	public String getEffetName() 
-	{
-		return "Wormhole";
-	}
-	
-	@Override
-	public float getOffset() 
-	{
-		return this.getEyeHeight() - 0.25F;
 	}
 	
 	@Override
@@ -130,5 +122,15 @@ public class WormholeEntity extends Entity implements IShaderEffect
 	public boolean canDisappear()
 	{
 		return this.entityData.get(CAN_DISAPPEAR);
+	}
+	
+	public void setLifeTime(int value)
+	{
+		this.entityData.set(LIFE_TIME, value);
+	}
+	
+	public int getLifeTime()
+	{
+		return this.entityData.get(LIFE_TIME);
 	}
 }

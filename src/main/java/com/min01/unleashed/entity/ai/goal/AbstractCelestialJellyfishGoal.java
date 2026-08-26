@@ -1,6 +1,9 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
+
+import net.minecraft.world.phys.Vec3;
 
 public abstract class AbstractCelestialJellyfishGoal extends AbstractAnimationGoal<CelestialJellyfishEntity>
 {
@@ -12,38 +15,10 @@ public abstract class AbstractCelestialJellyfishGoal extends AbstractAnimationGo
 	@Override
 	public boolean canUse()
 	{
-		if(this.mob.getAnimationState() == 4 && this.mob.getAnimationTick() <= 1000)
+		if(this.mob.getPhase() <= 0 || !this.mob.isAlive() || !this.mob.getTeleportPos().equals(Vec3.ZERO))
 		{
 			return false;
 		}
-		if(!this.mob.isTransform() || this.mob.getPhase() == 3 || !this.mob.isAlive())
-		{
-			return false;
-		}
-		return super.canUse() || this.mob.goal == this.getClass();
-	}
-	
-	@Override
-	public void stop() 
-	{
-		super.stop();
-		if(this.mob.getTarget() != null && !this.mob.getTarget().isAlive())
-		{
-			this.nextSkillTickCount = 0;
-		}
-		if(this.mob.goal == this.getClass())
-		{
-			this.mob.goal = null;
-		}
-	}
-	
-	public void onTeleport()
-	{
-		
-	}
-	
-	public void onTeleportEnd()
-	{
-		
+		return super.canUse();
 	}
 }

@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.min01.unleashed.misc.UnleashedArmPoses;
+import com.min01.unleashed.misc.UnleashedTiers;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 
@@ -28,11 +29,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec2;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
@@ -43,10 +41,10 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	
 	public CelestialJellyfishUmbrellaItem()
 	{
-		super(Tiers.NETHERITE, 0, 0, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+		super(UnleashedTiers.CELESTIAL_JELLYFISH_UMBRELLA, 0, 0, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Umbrella Attack Damage", 7.0F, AttributeModifier.Operation.ADDITION));
-		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Umbrella Attack Speed", -3.2F, AttributeModifier.Operation.ADDITION));
+		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Umbrella Attack Speed", -3.0F, AttributeModifier.Operation.ADDITION));
 		this.attributeModifiers = builder.build();
 	}
 	
@@ -54,35 +52,27 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
 	{
 		boolean isUnfolded = isUnfolded(pStack);
-		if(pIsSelected)
+		if(pIsSelected && isUnfolded)
 		{
-			if(isUnfolded)
+			boolean flag = true;
+			if(pEntity instanceof Player player)
 			{
-				if(pEntity.getDeltaMovement().y < 0.0F)
-				{
-					pEntity.setDeltaMovement(pEntity.getDeltaMovement().multiply(1.0F, 0.65F, 1.0F));
-				}
-				pEntity.resetFallDistance();
+				flag = !player.getAbilities().flying;
 			}
+			if(pEntity.getDeltaMovement().y < 0.0F && flag)
+			{
+				pEntity.setDeltaMovement(pEntity.getDeltaMovement().multiply(1.0F, 0.3F, 1.0F));
+			}
+			pEntity.resetFallDistance();
 		}
 	}
 	
 	@Override
 	public void appendHoverText(ItemStack pStack, Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) 
 	{
-		pTooltipComponents.add(Component.translatable("item.bossesunleashed.celestial_jellyfish_umbrella.tooltip").withStyle(ChatFormatting.AQUA));
-	}
-	
-	@Override
-	public boolean isValidRepairItem(ItemStack pToRepair, ItemStack pRepair)
-	{
-		return pRepair.is(UnleashedItems.CELESTIAL_JELLY.get());
-	}
-	
-	@Override
-	public boolean canBeDepleted() 
-	{
-		return false;
+		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip1").withStyle(ChatFormatting.AQUA));
+		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip2").withStyle(ChatFormatting.AQUA));
+		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip3").withStyle(ChatFormatting.AQUA));
 	}
 	
 	@Override
@@ -94,29 +84,15 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 		{
 			setUnfolded(stack, !isUnfolded);
 		}
-		else
+		else if(pPlayer.onGround())
 		{
-			if(isUnfolded)
-			{
-				return InteractionResultHolder.consume(stack);
-			}
-			else if(pPlayer.onGround())
-			{
-				Vec3 lookPos = UnleashedUtil.getLookPos(new Vec2(0.0F, pPlayer.getYHeadRot()), pPlayer.position(), 0, 2, 100.0F);
-				pPlayer.setDeltaMovement(UnleashedUtil.getVelocityTowards(pPlayer.position(), lookPos, 4.0F).add(0.0F, 0.25F, 0.0F));
-				pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
-				UnleashedUtil.setDashTick(pPlayer, 20);
-				pPlayer.getCooldowns().addCooldown(this, 60);
-			}
+			UnleashedUtil.dashToward(pPlayer, 6.0F, 0.5F);
+			UnleashedUtil.setDashTick(pPlayer, 20);
+			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
+			pPlayer.getCooldowns().addCooldown(this, 100);
 			return InteractionResultHolder.consume(stack);
 		}
 		return InteractionResultHolder.pass(stack);
-	}
-	
-	@Override
-	public void onStopUsing(ItemStack stack, LivingEntity entity, int count) 
-	{
-		
 	}
 	
 	@Override

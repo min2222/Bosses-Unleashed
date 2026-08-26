@@ -2,23 +2,14 @@ package com.min01.unleashed.entity.living;
 
 import javax.annotation.Nullable;
 
-import com.min01.unleashed.entity.AbstractAnimatableMonster;
-import com.min01.unleashed.entity.ai.goal.BruteBiteGoal;
-import com.min01.unleashed.entity.ai.goal.BruteGrabGoal;
-import com.min01.unleashed.entity.ai.goal.BruteSmashGoal;
-import com.min01.unleashed.entity.ai.goal.BruteSweepGoal;
-import com.min01.unleashed.entity.ai.goal.LookAtTargetGoal;
-import com.min01.unleashed.entity.ai.goal.LumberjackAxeAttack1Goal;
-import com.min01.unleashed.entity.ai.goal.LumberjackAxeAttack2Goal;
-import com.min01.unleashed.entity.ai.goal.LumberjackAxeAttack3Goal;
-import com.min01.unleashed.entity.ai.goal.LumberjackBearTrapGoal;
-import com.min01.unleashed.entity.ai.goal.LumberjackPhase2Goal;
-import com.min01.unleashed.entity.ai.goal.LumberjackPhase3Goal;
-import com.min01.unleashed.entity.ai.goal.LumberjackShotgunShotGoal;
-import com.min01.unleashed.entity.ai.goal.MoveToTargetGoal;
+import com.min01.unleashed.api.animation.AnimationEntries;
+import com.min01.unleashed.api.animation.LerpingAnimationState;
+import com.min01.unleashed.api.client.ModdedBossEvent;
+import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
+import com.min01.unleashed.api.entity.MoveProperty;
+import com.min01.unleashed.api.entity.MoveProperty.MoveState;
 import com.min01.unleashed.entity.ai.navigation.NoSpinGroundPathNavigation;
-import com.min01.unleashed.misc.SmoothAnimationState;
-import com.min01.unleashed.misc.UnleashedBossEvent;
+import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -46,31 +37,34 @@ import net.minecraftforge.event.ForgeEventFactory;
 
 public class MadLumberjackEntity extends AbstractAnimatableMonster
 {
-	public static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(MadLumberjackEntity.class, EntityDataSerializers.INT);
-	public static final EntityDataAccessor<Boolean> IS_GUN = SynchedEntityData.defineId(MadLumberjackEntity.class, EntityDataSerializers.BOOLEAN);
-	
-	public final SmoothAnimationState axeIdleAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState gunIdleAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState gunWalkAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState axeSprintAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState gunSprintAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState axeAttack1AnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState axeAttack2AnimationState = new SmoothAnimationState(0.5F, true);
-	public final SmoothAnimationState axeAttack3AnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState shotgunShotAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState axeChangeAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState shotgunChangeAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieIdleAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieWalkAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieSprintAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieAttack1AnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieAttack2AnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieAttack2SuccessAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieAttack3AnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieAttack4LeftAnimationState = new SmoothAnimationState();
-	public final SmoothAnimationState zombieAttack4RightAnimationState = new SmoothAnimationState();
+	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(MadLumberjackEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> IS_GUN = SynchedEntityData.defineId(MadLumberjackEntity.class, EntityDataSerializers.BOOLEAN);
 
-	public final UnleashedBossEvent bossEvent = (UnleashedBossEvent) new UnleashedBossEvent(this.getDisplayName(), this);
+	public final LerpingAnimationState axeIdleAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState gunIdleAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState axeWalkAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState gunWalkAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState axeSprintAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState gunSprintAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState axeAttack1AnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState axeAttack2AnimationState = new LerpingAnimationState().snapRotation();
+	public final LerpingAnimationState axeAttack3AnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState shotgunShotAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState axeChangeAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState shotgunChangeAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieIdleAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieWalkAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieSprintAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieAttack1AnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieAttack2AnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieAttack2SuccessAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieAttack3AnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieAttack4LeftAnimationState = new LerpingAnimationState();
+	public final LerpingAnimationState zombieAttack4RightAnimationState = new LerpingAnimationState();
+	
+	public final AnimationEntries animationEntries = new AnimationEntries();
+
+	public final ModdedBossEvent bossEvent;
 	
 	public MadLumberjackEntity(EntityType<? extends Monster> pEntityType, Level pLevel) 
 	{
@@ -79,7 +73,29 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
 		this.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, 0.0F);
 		this.setPathfindingMalus(BlockPathTypes.BLOCKED, 0.0F);
 		this.setMaxUpStep(1.5F);
-		this.posArray = new Vec3[3];
+		this.bossEvent = new ModdedBossEvent(this);
+		 
+		this.animationEntries.addWalkEntry(this.axeWalkAnimationState, 2.5F);
+		this.animationEntries.addWalkEntry(this.gunWalkAnimationState, 2.5F);
+		this.animationEntries.addWalkEntry(this.zombieWalkAnimationState, 2.5F);
+		this.animationEntries.addWalkEntry(this.zombieSprintAnimationState, 2.5F);
+		
+		this.animationEntries.addExtraEntry(this.axeAttack1AnimationState);
+		this.animationEntries.addExtraEntry(this.axeAttack2AnimationState);
+		this.animationEntries.addExtraEntry(this.axeAttack3AnimationState);
+		this.animationEntries.addExtraEntry(this.shotgunShotAnimationState);
+		this.animationEntries.addExtraEntry(this.axeChangeAnimationState);
+		this.animationEntries.addExtraEntry(this.shotgunChangeAnimationState);
+		this.animationEntries.addExtraEntry(this.zombieAttack1AnimationState);
+		this.animationEntries.addExtraEntry(this.zombieAttack2AnimationState);
+		this.animationEntries.addExtraEntry(this.zombieAttack2SuccessAnimationState);
+		this.animationEntries.addExtraEntry(this.zombieAttack3AnimationState);
+		this.animationEntries.addExtraEntry(this.zombieAttack4LeftAnimationState);
+		this.animationEntries.addExtraEntry(this.zombieAttack4RightAnimationState);
+		
+		this.modelPartPos.addPos("axePos", Vec3.ZERO);
+		this.modelPartPos.addPos("bone8", Vec3.ZERO);
+		this.modelPartPos.addPos("bone11", Vec3.ZERO);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -98,7 +114,7 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     protected void registerGoals()
     {
     	super.registerGoals();
-    	this.goalSelector.addGoal(0, new MoveToTargetGoal<>(this));
+    	/*this.goalSelector.addGoal(0, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new LumberjackAxeAttack1Goal(this));
     	this.goalSelector.addGoal(0, new LumberjackAxeAttack2Goal(this));
@@ -110,7 +126,7 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     	this.goalSelector.addGoal(0, new BruteSmashGoal(this));
     	this.goalSelector.addGoal(0, new BruteSweepGoal(this));
     	this.goalSelector.addGoal(0, new BruteBiteGoal(this));
-    	this.goalSelector.addGoal(0, new BruteGrabGoal(this));
+    	this.goalSelector.addGoal(0, new BruteGrabGoal(this));*/
     	//this.goalSelector.addGoal(0, new BruteSprintGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, false)
@@ -122,6 +138,12 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     			//TODO roar;
     		}
     	});
+    }
+    
+    @Override
+    public MoveProperty createMoveProperty()
+    {
+    	return new MoveProperty.Builder().bodyTurnY(60).turn(MoveState.WALK, 0, 60).build();
     }
     
     @Override
@@ -141,10 +163,12 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     	{
     		this.axeIdleAnimationState.updateWhen(this.getAnimationState() == 0 && !this.isGun() && this.getPhase() < 2, this.tickCount);
     		this.gunIdleAnimationState.updateWhen(this.getAnimationState() == 0 && this.isGun() && this.getPhase() < 2, this.tickCount);
-    		this.gunWalkAnimationState.updateWhen(this.isGun() && this.getPhase() < 2, this.tickCount);
     		this.zombieIdleAnimationState.updateWhen(this.getAnimationState() == 0 && this.getPhase() >= 2 && !this.isSprinting(), this.tickCount);
+    		this.axeWalkAnimationState.updateWhen(!this.isGun() && this.getPhase() < 2, this.tickCount);
+    		this.gunWalkAnimationState.updateWhen(this.isGun() && this.getPhase() < 2, this.tickCount);
     		this.zombieWalkAnimationState.updateWhen(this.getPhase() >= 2 && !this.isSprinting(), this.tickCount);
     		this.zombieSprintAnimationState.updateWhen(this.getPhase() >= 2 && this.isSprinting(), this.tickCount);
+    		
     		this.axeAttack1AnimationState.updateWhen(this.isAnimationPlaying(1), this.tickCount);
     		this.axeAttack2AnimationState.updateWhen(this.isAnimationPlaying(2), this.tickCount);
     		this.axeAttack3AnimationState.updateWhen(this.isAnimationPlaying(3), this.tickCount);
@@ -205,8 +229,6 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
         		{
             		this.setAnimationState(9);
             		this.setAnimationTick(70);
-            		this.setStopMoveTick(this.getAnimationTick());
-            		this.setStopLookTick(this.getAnimationTick());
         		}
         		else if(this.onGround())
         		{
@@ -240,7 +262,6 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     {
     	this.setAnimationState(6);
     	this.setAnimationTick(20);
-    	this.setStopMoveTick(this.getAnimationTick());
     }
     
     @Override
@@ -299,7 +320,10 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     @Override
     public boolean hurt(DamageSource pSource, float pAmount) 
     {
-    	this.walkAnimation.setSpeed(0.0F);
+    	if(!UnleashedUtil.isMoving(this))
+    	{
+        	this.walkAnimation.setSpeed(0.0F);
+    	}
     	return super.hurt(pSource, pAmount);
     }
     
@@ -309,7 +333,6 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     	super.addAdditionalSaveData(pCompound);
     	pCompound.putInt("Phase", this.getPhase());
     	pCompound.putBoolean("isGun", this.isGun());
-    	
     }
     
     @Override
@@ -327,19 +350,7 @@ public class MadLumberjackEntity extends AbstractAnimatableMonster
     @Override
     public void push(Entity pEntity) 
     {
-    	
-    }
-    
-    @Override
-    public float maxMoveTurnY() 
-    {
-    	return 60.0F;
-    }
-    
-    @Override
-    public float maxBodyTurnY() 
-    {
-    	return 60.0F;
+
     }
     
     @Override

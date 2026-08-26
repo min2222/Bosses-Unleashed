@@ -2,7 +2,8 @@ package com.min01.unleashed.entity.ai.goal;
 
 import java.util.List;
 
-import com.min01.unleashed.entity.CameraShakeEntity;
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
 import com.min01.unleashed.util.UnleashedUtil;
 
@@ -38,7 +39,7 @@ public class LumberjackAxeAttack2Goal extends AbstractAnimationGoal<MadLumberjac
 		super.tick();
 		if(this.mob.getAnimationTick() == 58)
 		{
-			if(this.mob.getTarget() != null && UnleashedUtil.isWithinMeleeAttackRange(this.mob, this.mob.getTarget(), 3.5F))
+			if(this.mob.getTarget() != null && this.mob.isWithinMeleeAttackRange(this.mob.getTarget()))
 			{
 				this.knockback(this.mob.getTarget(), 2.0F, this.mob.getX() - this.mob.getTarget().getX(), this.mob.getZ() - this.mob.getTarget().getZ());
 				this.mob.getTarget().hurtMarked = true;
@@ -48,25 +49,22 @@ public class LumberjackAxeAttack2Goal extends AbstractAnimationGoal<MadLumberjac
 		{
 			if(this.mob.getTarget() != null)
 			{
-				UnleashedUtil.dashToward(this.mob, this.mob.distanceTo(this.mob.getTarget()) / 4.0F);
+				float dist = this.mob.distanceTo(this.mob.getTarget()) / 4.0F;
+				UnleashedUtil.dashToward(this.mob, dist, 0.0F);
 			}
-			this.mob.setStopLookTick(this.mob.getAnimationTick());
 		}
 		if(this.mob.getAnimationTick() == 24)
 		{
-			Vec3 pos = this.mob.posArray[0];
-			if(pos != null)
+			Vec3 pos = this.mob.modelPartPos.getPos("axePos");
+			float size = 5.0F;
+			DamageSource source = this.mob.damageSources().mobAttack(this.mob);
+			List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, new AABB(-size, -size, -size, size, size, size).move(pos), t -> t != this.mob && !t.isAlliedTo(this.mob));
+			list.forEach(t -> 
 			{
-				float size = 5.0F;
-				DamageSource source = this.mob.damageSources().mobAttack(this.mob);
-				List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, new AABB(-size, -size, -size, size, size, size).move(pos), t -> t != this.mob && !t.isAlliedTo(this.mob));
-				list.forEach(t -> 
-				{
-					t.hurt(source, 15.0F);
-					UnleashedUtil.disableShield(t, source, 40);
-				});
-				CameraShakeEntity.cameraShake(this.mob.level, pos, 30.0F, 0.05F, 0, 20);
-			}
+				t.hurt(source, 15.0F);
+				UnleashedUtil.disableShield(t, source, 40);
+			});
+			CameraShakeEntity.cameraShake(this.mob.level, pos, 30.0F, 0.05F, 0, 20);
 		}
 	}
 	
@@ -83,13 +81,13 @@ public class LumberjackAxeAttack2Goal extends AbstractAnimationGoal<MadLumberjac
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 70;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 60;
 	}

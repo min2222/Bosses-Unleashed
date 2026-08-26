@@ -1,0 +1,8 @@
+{
+	"loader": "bossesunleashed:java_model",
+	"model": "destroyer",
+	"textures": {
+		"texture": "bossesunleashed:item/nox"
+	},
+	"render_type": "cutout"
+}

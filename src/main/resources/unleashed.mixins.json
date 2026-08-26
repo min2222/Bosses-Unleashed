@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.min01.unleashed.mixin",
+	"plugin": "com.min01.unleashed.misc.UnleashedMixinPlugin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"LevelInvoker",
+		"MixinPlayer"
+	],
+	"client": [
+		"MixinHumanoidArmorLayer"
+	],
+	"server": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	},
+	"refmap": "unleashed.refmap.json"
+}

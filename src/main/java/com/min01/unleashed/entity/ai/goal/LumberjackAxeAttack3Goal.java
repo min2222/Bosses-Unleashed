@@ -2,12 +2,12 @@ package com.min01.unleashed.entity.ai.goal;
 
 import java.util.List;
 
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 public class LumberjackAxeAttack3Goal extends AbstractAnimationGoal<MadLumberjackEntity>
@@ -22,7 +22,6 @@ public class LumberjackAxeAttack3Goal extends AbstractAnimationGoal<MadLumberjac
 	{
 		super.start();
 		this.mob.setAnimationState(3);
-		this.mob.setStopLookTick(this.getSkillUsingTime());
 	}
 	
 	@Override
@@ -37,7 +36,7 @@ public class LumberjackAxeAttack3Goal extends AbstractAnimationGoal<MadLumberjac
 		super.tick();
 		if(this.mob.getAnimationTick() == 15)
 		{
-			Vec3 pos = UnleashedUtil.getLookPos(new Vec2(0.0F, this.mob.yBodyRot), this.mob.position(), 0, 0, 5.0F);
+			Vec3 pos = UnleashedUtil.getViewVector(this.mob.position(), 0.0F, this.mob.yBodyRot, 0, 0, 5.0F);
 			float size = 3.0F;
 			List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, new AABB(-size, -size, -size, size, size, size).move(pos), t -> t != this.mob && !t.isAlliedTo(this.mob));
 			list.forEach(t -> 
@@ -48,13 +47,13 @@ public class LumberjackAxeAttack3Goal extends AbstractAnimationGoal<MadLumberjac
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 25;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 20;
 	}

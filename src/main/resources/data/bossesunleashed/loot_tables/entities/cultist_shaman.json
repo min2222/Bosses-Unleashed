@@ -1,0 +1,29 @@
+{
+	"type": "minecraft:entity",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "bossesunleashed:mask_of_blasphemy",
+					"conditions": [
+						{
+							"condition": "minecraft:random_chance",
+							"chance": 0.5
+						}
+					],
+					"functions": [
+					]
+				}
+			],
+			"functions": [
+				{
+					"function": "minecraft:set_count",
+					"count": 1
+				}
+			]
+		}
+	],
+	"random_sequence": "bossesunleashed:entities/cultist_shaman"
+}

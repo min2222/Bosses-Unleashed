@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.IArmPoseTransformer;
 
@@ -25,7 +26,12 @@ public class UnleashedArmPoses
 		public void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm)
 		{
 			ItemStack stack = entity.getItemInHand(arm == HumanoidArm.LEFT ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-			if(entity.getDeltaMovement().y < -0.1F && CelestialJellyfishUmbrellaItem.isUnfolded(stack))
+			boolean flag = true;
+			if(entity instanceof Player player)
+			{
+				flag = !player.getAbilities().flying;
+			}
+			if(entity.getDeltaMovement().y < -0.1F && CelestialJellyfishUmbrellaItem.isUnfolded(stack) && flag)
 			{
 				ModelPart armPart = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
 				armPart.xRot += Math.toRadians(-80.0F);

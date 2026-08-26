@@ -3,22 +3,24 @@ package com.min01.unleashed.network;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-import com.min01.unleashed.misc.UnleashedBossBar;
+import com.min01.unleashed.api.client.ModdedBossBar;
+import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class UpdateBossBarPacket 
 {
-    private UUID bossID;
-    private ResourceLocation name;
-    private boolean remove;
+    private final UUID bossBarId;
+    private final ResourceLocation entityName;
+    private final boolean remove;
 	
-	public UpdateBossBarPacket(UUID bossID, ResourceLocation name, boolean remove) 
+	public UpdateBossBarPacket(UUID bossBarId, ResourceLocation entityName, boolean remove) 
 	{
-		this.bossID = bossID;
-		this.name = name;
+		this.bossBarId = bossBarId;
+		this.entityName = entityName;
 		this.remove = remove;
 	}
 
@@ -29,25 +31,17 @@ public class UpdateBossBarPacket
 
 	public void write(FriendlyByteBuf buf)
 	{
-		buf.writeUUID(this.bossID);
-		buf.writeResourceLocation(this.name);
+		buf.writeUUID(this.bossBarId);
+		buf.writeResourceLocation(this.entityName);
 		buf.writeBoolean(this.remove);
 	}
 	
-	public static boolean handle(UpdateBossBarPacket message, Supplier<NetworkEvent.Context> ctx) 
+	public static boolean handle(UpdateBossBarPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		ctx.get().enqueueWork(() ->
+		UnleashedUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
 		{
-            if(message.remove) 
-            {
-            	UnleashedBossBar.BOSS_MAP.remove(message.bossID);
-            }
-            else
-            {
-            	UnleashedBossBar.BOSS_MAP.put(message.bossID, message.name);
-            }
+			ModdedBossBar.addBoss(message.bossBarId, message.entityName, message.remove);
 		});
-		ctx.get().setPacketHandled(true);
 		return true;
 	}
 }

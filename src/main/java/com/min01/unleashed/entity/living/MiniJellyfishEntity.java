@@ -1,0 +1,125 @@
+package com.min01.unleashed.entity.living;
+
+import com.min01.unleashed.entity.AbstractOwnableCreature;
+import com.min01.unleashed.entity.UnleashedEntities;
+import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
+import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
+import com.min01.unleashed.misc.MobClassification;
+import com.min01.unleashed.util.UnleashedUtil;
+
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
+{
+	public final AnimationState swimAnimationState = new AnimationState();
+	
+	public MiniJellyfishEntity(EntityType<? extends PathfinderMob> pEntityType, Level pLevel) 
+	{
+		super(pEntityType, pLevel);
+		this.noPhysics = true;
+	}
+	
+    public static AttributeSupplier.Builder createAttributes()
+    {
+        return Mob.createMobAttributes()
+        		.add(Attributes.MAX_HEALTH, 15.0F)
+        		.add(Attributes.KNOCKBACK_RESISTANCE, 1.0F)
+    			.add(Attributes.MOVEMENT_SPEED, 0.2F)
+    			.add(Attributes.FLYING_SPEED, 0.2F);
+    }
+    
+    @Override
+    protected void registerGoals() 
+    {
+    	this.goalSelector.addGoal(0, new MiniJellyfishDashGoal(this));
+    }
+    
+    @Override
+    public boolean isPickable() 
+    {
+    	return false;
+    }
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
+		if(this.level.isClientSide)
+		{
+			this.swimAnimationState.startIfStopped(this.tickCount);
+		}
+		if(this.getOwner() == null)
+		{
+			this.discard();
+		}
+		else
+		{
+			Player player = this.getOwner();
+			LivingEntity lastHurtMob = player.getLastHurtMob();
+			LivingEntity lastHurtByMob = player.getLastHurtByMob();
+			if(lastHurtMob != null)
+			{
+				this.setTarget(lastHurtMob);
+			}
+			if(lastHurtByMob != null)
+			{
+				this.setTarget(lastHurtByMob);
+			}
+			if(this.isAnimationPlaying())
+			{
+				if(this.getAnimationTick() % 2 == 0)
+				{
+					CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
+					orb.setDamage(10.0F);
+					orb.setSize(1.5F);
+					orb.setPos(this.position().add(0.0F, 0.5F, 0.0F));
+					orb.setOwner(this);
+					this.level.addFreshEntity(orb);
+				}
+			}
+			else if(!this.isTargetValid() && this.distanceTo(player) >= 3.0F)
+			{
+				Vec3 motion = UnleashedUtil.getVelocityTowards(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
+				this.setDeltaMovement(motion);
+			}
+		}
+	}
+	
+	@Override
+	public boolean isAlliedTo(Entity pEntity) 
+	{
+		if(this.getOwner() != null && pEntity == this.getOwner())
+		{
+			return true;
+		}
+		return super.isAlliedTo(pEntity);
+	}
+	
+	@Override
+	public boolean hurt(DamageSource pSource, float pAmount) 
+	{
+		if(!pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+		{
+			return false;
+		}
+		return super.hurt(pSource, pAmount);
+	}
+	
+	@Override
+	public MobClassification getMobClassification() 
+	{
+		return MobClassification.AIR;
+	}
+}

@@ -10,17 +10,17 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CelestialJellyfishLayer extends GlowingLayer<CelestialJellyfishEntity, CelestialJellyfishModel>
 {
-	public CelestialJellyfishLayer(RenderLayerParent<CelestialJellyfishEntity, CelestialJellyfishModel> renderer, CelestialJellyfishModel model, ResourceLocation texture) 
+	public CelestialJellyfishLayer(RenderLayerParent<CelestialJellyfishEntity, CelestialJellyfishModel> renderer, ResourceLocation texture) 
 	{
-		super(renderer, model, texture);
+		super(renderer, texture, 0.3F);
 	}
-
+	
 	@Override
-	public void renderColoredGlowingModel(CelestialJellyfishModel model, ResourceLocation texture, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, CelestialJellyfishEntity entity, float r, float g, float b) 
+	public void render(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, CelestialJellyfishEntity entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		if(entity.isAlive())
 		{
-			super.renderColoredGlowingModel(model, texture, poseStack, bufferSource, packedLight, entity, 0.3F, 0.3F, 0.3F);
+			super.render(poseStack, bufferIn, packedLightIn, entity, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch);
 		}
 	}
 }

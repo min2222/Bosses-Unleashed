@@ -1,0 +1,7 @@
+{
+	"__comment": "all entities that immune to arcana laser and orb.",
+	"values": [
+		"bossesunleashed:cultist",
+		"bossesunleashed:cultist_shaman"
+	]
+}

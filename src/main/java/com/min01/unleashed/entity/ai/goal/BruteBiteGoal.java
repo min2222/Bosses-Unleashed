@@ -1,5 +1,6 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
 
 import net.minecraft.world.damagesource.DamageSource;
@@ -39,13 +40,13 @@ public class BruteBiteGoal extends AbstractAnimationGoal<MadLumberjackEntity>
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 20;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 10;
 	}

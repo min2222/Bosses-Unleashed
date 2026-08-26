@@ -4,10 +4,12 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 import com.min01.unleashed.capabilities.DashCapabilityImpl;
+import com.min01.unleashed.capabilities.IDashCapability;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class UpdateDashCapabilityPacket 
@@ -32,23 +34,17 @@ public class UpdateDashCapabilityPacket
 		buf.writeInt(this.dashTick);
 	}
 	
-	public static boolean handle(UpdateDashCapabilityPacket message, Supplier<NetworkEvent.Context> ctx) 
+	public static boolean handle(UpdateDashCapabilityPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		ctx.get().enqueueWork(() ->
+		UnleashedUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
 		{
-			if(ctx.get().getDirection().getReceptionSide().isClient())
+			UnleashedUtil.getClientLevel(level -> 
 			{
-				UnleashedUtil.getClientLevel(level -> 
-				{
-					Entity entity = UnleashedUtil.getEntityByUUID(level, message.entityUUID);
-					entity.getCapability(DashCapabilityImpl.DASH).ifPresent(cap -> 
-					{
-						cap.setDashTick(message.dashTick);
-					});
-				});
-			}
+				Entity entity = UnleashedUtil.getEntityByUUID(level, message.entityUUID);
+				IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
+				cap.setDashTick(message.dashTick);
+			});
 		});
-		ctx.get().setPacketHandled(true);
 		return true;
 	}
 }

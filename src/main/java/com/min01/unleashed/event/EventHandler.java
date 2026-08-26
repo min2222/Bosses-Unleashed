@@ -3,7 +3,10 @@ package com.min01.unleashed.event;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
-import com.min01.unleashed.entity.living.MadLumberjackEntity;
+import com.min01.unleashed.entity.living.CultistEntity;
+import com.min01.unleashed.entity.living.CultistShamanEntity;
+import com.min01.unleashed.entity.living.MiniJellyfishEntity;
+import com.min01.unleashed.entity.living.NoxEntity;
 
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
@@ -23,8 +26,12 @@ public class EventHandler
     @SubscribeEvent
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) 
     {
+    	event.put(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishEntity.createAttributes().build());
     	event.put(UnleashedEntities.CELESTIAL_JELLYFISH.get(), CelestialJellyfishEntity.createAttributes().build());
-    	event.put(UnleashedEntities.MAD_LUMBERJACK.get(), MadLumberjackEntity.createAttributes().build());
+    	//event.put(UnleashedEntities.MAD_LUMBERJACK.get(), MadLumberjackEntity.createAttributes().build());
+    	event.put(UnleashedEntities.NOX.get(), NoxEntity.createAttributes().build());
+    	event.put(UnleashedEntities.CULTIST.get(), CultistEntity.createAttributes().build());
+    	event.put(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanEntity.createAttributes().build());
     }
     
     @SubscribeEvent

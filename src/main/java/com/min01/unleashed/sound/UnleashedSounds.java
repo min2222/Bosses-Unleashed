@@ -18,6 +18,8 @@ public class UnleashedSounds
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_EXPLOSION = registerSound("celestial_jellyfish_explosion");
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_REWIND = registerSound("celestial_jellyfish_rewind");
 	
+	public static final RegistryObject<SoundEvent> LUMINESCENCE = registerSound("luminescence");
+	
 	public static RegistryObject<SoundEvent> registerSound(String name) 
 	{
 		return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, name)));

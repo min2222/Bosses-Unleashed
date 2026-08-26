@@ -9,7 +9,6 @@ import com.min01.unleashed.network.UpdateDashCapabilityPacket;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
@@ -21,12 +20,6 @@ public class DashCapabilityImpl implements IDashCapability
 	public static final Capability<IDashCapability> DASH = CapabilityManager.get(new CapabilityToken<>() {});
 	
 	private int dashTick;
-	private final Entity entity;
-	
-	public DashCapabilityImpl(Entity entity) 
-	{
-		this.entity = entity;
-	}
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -39,40 +32,33 @@ public class DashCapabilityImpl implements IDashCapability
 	@Override
 	public void deserializeNBT(CompoundTag nbt)
 	{
-		this.setDashTick(nbt.getInt("DashTick"));
+		this.dashTick = nbt.getInt("DashTick");
 	}
 
 	@Override
-	public void tick(LivingEntity entity) 
+	public void tick(Entity entity) 
 	{
-		this.setDashTick(this.getDashTick() - 1);
-	}
-
-	@Override
-	public boolean isDash() 
-	{
-		return this.dashTick > 0;
+		int prevTick = this.dashTick;
+		this.dashTick--;
+		if(this.dashTick != prevTick || entity.tickCount <= 4)
+		{
+			if(!entity.level.isClientSide)
+			{
+				UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new UpdateDashCapabilityPacket(entity.getUUID(), this.dashTick));
+			}
+		}
 	}
 
 	@Override
 	public void setDashTick(int tick) 
 	{
 		this.dashTick = tick;
-		this.sendUpdatePacket();
 	}
 
 	@Override
 	public int getDashTick() 
 	{
 		return this.dashTick;
-	}
-	
-	private void sendUpdatePacket()
-	{
-		if(!this.entity.level.isClientSide)
-		{
-			UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this.entity), new UpdateDashCapabilityPacket(this.entity.getUUID(), this.dashTick));
-		}
 	}
 	
 	@Override

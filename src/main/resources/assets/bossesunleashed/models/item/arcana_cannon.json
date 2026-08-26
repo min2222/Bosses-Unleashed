@@ -1,0 +1,18 @@
+{
+	"loader": "forge:separate_transforms",
+	"gui_light": "front",
+	"base": {
+		"parent": "bossesunleashed:item/arcana_cannon_in_hand"
+	},
+	"perspectives": {
+		"gui": {
+			"parent": "bossesunleashed:item/arcana_cannon_inventory"
+		},
+		"ground": {
+			"parent": "bossesunleashed:item/arcana_cannon_inventory"
+		},
+		"fixed": {
+			"parent": "bossesunleashed:item/arcana_cannon_inventory"
+		}
+	}
+}

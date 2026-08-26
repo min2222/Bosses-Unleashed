@@ -2,7 +2,7 @@ package com.min01.unleashed.network;
 
 import java.util.function.Supplier;
 
-import com.min01.unleashed.event.ClientEventHandlerForge;
+import com.min01.unleashed.world.UnleashedClientData;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
@@ -32,7 +32,7 @@ public class UpdateStarfieldPacket
 		{
 			if(ctx.get().getDirection().getReceptionSide().isClient()) 
 			{
-				ClientEventHandlerForge.STARFIELD.set(message.isStarfield);
+				UnleashedClientData.IS_STARFIELD = message.isStarfield;
 			}
 		});
 		ctx.get().setPacketHandled(true);

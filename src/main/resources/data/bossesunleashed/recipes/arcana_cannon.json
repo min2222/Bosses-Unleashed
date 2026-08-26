@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"D": {
+			"item": "bossesunleashed:dark_matter"
+		},
+		"O": {
+			"item": "minecraft:obsidian"
+		}
+	},
+	"pattern": [
+		" OD",
+		"ODO",
+		"OO "
+	],
+	"result": {
+		"item": "bossesunleashed:arcana_cannon"
+	},
+	"show_notification": true
+}

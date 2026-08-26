@@ -4,9 +4,8 @@ import java.util.Optional;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.min01.unleashed.world.UnleashedWorlds;
 
 import net.minecraft.core.BlockPos;
@@ -17,12 +16,13 @@ import net.minecraft.world.phys.Vec3;
 @Mixin(Player.class)
 public class MixinPlayer
 {
-    @Inject(method = "findRespawnPositionAndUseSpawnBlock", at = @At("HEAD"), cancellable = true)
-    private static void findRespawnPositionAndUseSpawnBlock(ServerLevel pServerLevel, BlockPos pSpawnBlockPos, float pPlayerOrientation, boolean pIsRespawnForced, boolean pRespawnAfterWinningTheGame, CallbackInfoReturnable<Optional<Vec3>> cir)
+    @ModifyReturnValue(method = "findRespawnPositionAndUseSpawnBlock", at = @At("RETURN"))
+    private static Optional<Vec3> bossesunleashed$findRespawnPositionAndUseSpawnBlock(Optional<Vec3> original, ServerLevel pServerLevel, BlockPos pSpawnBlockPos, float pPlayerOrientation, boolean pIsRespawnForced, boolean pRespawnAfterWinningTheGame)
     {
     	if(pServerLevel.dimension() == UnleashedWorlds.CELESTIAL_FIELD)
     	{
-    		cir.setReturnValue(Optional.of(new Vec3((double)pSpawnBlockPos.getX() + 0.5D, (double)pSpawnBlockPos.getY() + 0.1D, (double)pSpawnBlockPos.getZ() + 0.5D)));
+    		return Optional.of(new Vec3(pSpawnBlockPos.getX() + 0.5D, pSpawnBlockPos.getY() + 0.1D, pSpawnBlockPos.getZ() + 0.5D));
     	}
+    	return original;
     }
 }

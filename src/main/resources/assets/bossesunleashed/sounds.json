@@ -38,5 +38,13 @@
 				"stream": true
 			}
 		]
+	},
+	"luminescence": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:bgm/luminescence",
+				"stream": true
+			}
+		]
 	}
 }

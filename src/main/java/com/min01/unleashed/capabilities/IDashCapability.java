@@ -4,7 +4,7 @@ import com.min01.unleashed.BossesUnleashed;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.common.capabilities.AutoRegisterCapability;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 
@@ -13,9 +13,7 @@ public interface IDashCapability extends ICapabilitySerializable<CompoundTag>
 {
 	ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "dash");
 	
-	void tick(LivingEntity entity);
-	
-	boolean isDash();
+	void tick(Entity entity);
 	
 	void setDashTick(int tick);
 	

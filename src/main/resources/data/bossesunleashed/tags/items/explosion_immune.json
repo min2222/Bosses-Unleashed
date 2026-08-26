@@ -1,7 +1,17 @@
 {
+	"__comment": "all items that immune to explosion.",
 	"values": [
 		"bossesunleashed:celestial_core",
 		"bossesunleashed:celestial_jelly",
-		"bossesunleashed:celestial_jellyfish_umbrella"
+		"bossesunleashed:celestial_jellyfish_umbrella",
+		"bossesunleashed:celestial_jellyfish_mask",
+		"bossesunleashed:celestial_jellyfish_chestplate",
+		"bossesunleashed:celestial_jellyfish_leggings",
+		"bossesunleashed:celestial_jellyfish_boots",
+		"bossesunleashed:mask_of_blasphemy",
+		"bossesunleashed:dark_matter",
+		"bossesunleashed:harvester",
+		"bossesunleashed:destroyer",
+		"bossesunleashed:arcana_cannon"
 	]
 }

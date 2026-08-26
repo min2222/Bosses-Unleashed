@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"D": {
+			"item": "bossesunleashed:dark_matter"
+		},
+		"O": {
+			"item": "minecraft:obsidian"
+		}
+	},
+	"pattern": [
+		"DDD",
+		"DO ",
+		"D O"
+	],
+	"result": {
+		"item": "bossesunleashed:harvester"
+	},
+	"show_notification": true
+}

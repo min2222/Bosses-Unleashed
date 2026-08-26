@@ -1,5 +1,6 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
@@ -15,8 +16,6 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 	public float xRot;
 	public float yRot;
 	public int dir = 1;
-	public boolean isShoot;
-	public boolean isRewind;
 	
 	public CelestialJellyfishShootOrbGoal(CelestialJellyfishEntity mob) 
 	{
@@ -24,108 +23,72 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 	}
 	
 	@Override
-	public void start() 
+	public boolean canUse() 
 	{
-		super.start();
-		if(this.mob.isClone())
-		{
-			this.mob.setAnimationState(4);
-			this.mob.setAnimationTick(Integer.MAX_VALUE);
-		}
-		this.mob.setInvincible(true);
-		this.mob.doTeleport();
-		this.mob.runningGoal = this.getClass();
+		return super.canUse() && (this.mob.getSkillType() == 0 || this.mob.getSkillType() == 2);
 	}
 	
 	@Override
 	public void tick() 
 	{
 		super.tick();
-		if(this.mob.getAnimationTick() <= 10)
+		if(this.mob.getSkillType() == 2)
 		{
-			this.mob.setTeleporting(true);
+			Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getXRot(), this.mob.getYHeadRot(), 0, 0, 1);
+			Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getXRot(), this.mob.getYHeadRot(), 0, 0, 3);
+			CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
+			orb.setDamage(35.0F);
+			orb.setSize(3.0F);
+			orb.setPos(lookPos);
+			orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 1.0F));
+			orb.setOwner(this.mob);
+			this.mob.level.addFreshEntity(orb);
 		}
-		if(this.isShoot && !this.isRewind)
+		else if(this.mob.getAnimationTick() > this.getDuration() - this.getDelay())
 		{
-			if(this.mob.isClone() || this.mob.goal == this.getClass())
+			this.xRot += 5 * this.dir;
+			this.yRot += 5;
+			this.xRot = Mth.clamp(this.xRot, -45.0F, 65.0F);
+			if(this.xRot >= 65.0F)
 			{
-				Vec2 rot = new Vec2(this.mob.getXRot(), this.mob.getYHeadRot());
-				Vec3 lookPos = UnleashedUtil.getLookPos(rot, this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), 0, 0, 1);
-				Vec3 motion = UnleashedUtil.getLookPos(rot, this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), 0, 0, 3);
+				this.dir = -1;
+				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
+			}
+			if(this.xRot <= -45.0F)
+			{
+				this.dir = 1;
+				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
+			}
+			for(float i = 22.5F; i <= 360; i += 22.5F)
+			{
+				int dir = 1;
+				float index = i / 22.5F;
+				if(index % 2 == 0)
+				{
+					dir = -1;
+				}
+				Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.xRot * dir, i + (this.yRot * dir), 0, 0, 1);
+				Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.xRot * dir, i + (this.yRot * dir), 0, 0, 3);
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
+				orb.setDamage(35.0F);
+				orb.setSize(3.0F);
 				orb.setPos(lookPos);
-				orb.setDeltaMovement(UnleashedUtil.getVelocityTowards(lookPos, motion, 1.0F));
+				orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 1.0F));
 				orb.setOwner(this.mob);
-				orb.setTrail(true);
 				this.mob.level.addFreshEntity(orb);
-				this.mob.setInvincible(false);
-			}
-			else
-			{
-				this.xRot += 5 * this.dir;
-				this.yRot += 5;
-				this.xRot = Mth.clamp(this.xRot, -45.0F, 65.0F);
-				if(this.xRot >= 65.0F)
-				{
-					this.dir = -1;
-					this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
-				}
-				if(this.xRot <= -45.0F)
-				{
-					this.dir = 1;
-					this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
-				}
-				for(float i = 22.5F; i <= 360; i += 22.5F)
-				{
-					int dir = 1;
-					float index = i / 22.5F;
-					if(index % 2 == 0)
-					{
-						dir = -1;
-					}
-					Vec2 rot = new Vec2(this.xRot * dir, i + (this.yRot * dir));
-					Vec3 lookPos = UnleashedUtil.getLookPos(rot, this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), 0, 0, 1);
-					Vec3 motion = UnleashedUtil.getLookPos(rot, this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), 0, 0, 3);
-					CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
-					orb.setPos(lookPos);
-					orb.setDeltaMovement(UnleashedUtil.getVelocityTowards(lookPos, motion, 1.0F));
-					orb.setOwner(this.mob);
-					orb.setTrail(true);
-					this.mob.level.addFreshEntity(orb);
-				}
 			}
 		}
-		if(this.skillWarmupDelay == -15)
-		{
-			if(this.isRewind)
-			{
-				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 2.0F, 1.0F);
-			}
-			this.mob.setAnimationTick(this.getSkillUsingTime() - this.getSkillWarmupTime());
-		}
-	}
-	
-	@Override
-	public void onTeleport() 
-	{
-		this.mob.setAnimationState(2);
-		this.mob.setAnimationTick(Integer.MAX_VALUE);
-	}
-	
-	@Override
-	public void onTeleportEnd() 
-	{
-		this.isShoot = true;
 	}
 
 	@Override
-	public void performSkill()
+	public void run()
 	{
-		if(!this.mob.isClone())
+		if(this.mob.getSkillType() == 0)
 		{
-			this.mob.explosion();
-			this.isRewind = true;
-			this.mob.isRewind = true;
+	    	Vec3 pos = this.mob.position().add(0, 4.5F, 0);
+			CameraShakeEntity.cameraShake(this.mob.level, this.mob.position(), 100.0F, 0.1F, 0, 20);
+			this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 2.0F, 1.0F);
+			this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 2.0F, 1.0F);
 		}
 	}
 	
@@ -133,38 +96,27 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 	public void stop()
 	{
 		super.stop();
-		if(this.mob.isClone())
-		{
-			this.mob.doTeleport();
-			this.mob.setDiscard(true);
-		}
-		this.mob.setAnimationState(0);
-		this.mob.setAnimationTick(0);
-		this.mob.setInvincible(false);
-		this.mob.runningGoal = null;
-		this.mob.isRewind = false;
-		this.isRewind = false;
-		this.isShoot = false;
-		this.dir = 1;
 		this.xRot = 0.0F;
 		this.yRot = 0.0F;
+		this.dir = 1;
+		this.mob.setTeleportPos(this.mob.findTeleportPos());
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 300;
 	}
 	
 	@Override
-	public int getSkillWarmupTime() 
+	public int getDelay() 
 	{
 		return 200;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
-		return 500;
+		return 20;
 	}
 }

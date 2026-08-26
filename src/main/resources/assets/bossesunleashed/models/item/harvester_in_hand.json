@@ -1,0 +1,8 @@
+{
+	"loader": "bossesunleashed:java_model",
+	"model": "harvester",
+	"textures": {
+		"texture": "bossesunleashed:item/nox_phase2"
+	},
+	"render_type": "cutout"
+}

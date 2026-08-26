@@ -233,7 +233,7 @@ vec3 render(vec3 ro, vec3 rd, float depth) {
   
   vec2 cgalaxy = raySphere(ro, rd, vec3(0.0), 0.125);
 
-  float t;
+  float t = 0.0;
   
   if(cgalaxy.x * Scale < depth) {
 	  if (dgalaxy > depth * Scale && cgalaxy.x > depth * Scale) {

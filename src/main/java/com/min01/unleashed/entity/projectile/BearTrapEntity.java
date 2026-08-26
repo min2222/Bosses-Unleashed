@@ -2,9 +2,9 @@ package com.min01.unleashed.entity.projectile;
 
 import java.util.List;
 
-import com.min01.unleashed.entity.AbstractOwnableEntity;
+import com.min01.unleashed.api.animation.LerpingAnimationState;
+import com.min01.unleashed.api.entity.AbstractOwnableEntity;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
-import com.min01.unleashed.misc.SmoothAnimationState;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -18,9 +18,9 @@ import net.minecraft.world.phys.AABB;
 
 public class BearTrapEntity extends AbstractOwnableEntity<MadLumberjackEntity>
 {
-	public static final EntityDataAccessor<Boolean> TRIGGERED = SynchedEntityData.defineId(BearTrapEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> TRIGGERED = SynchedEntityData.defineId(BearTrapEntity.class, EntityDataSerializers.BOOLEAN);
 	
-	public final SmoothAnimationState trapAnimationState = new SmoothAnimationState();
+	public final LerpingAnimationState trapAnimationState = new LerpingAnimationState();
 	
 	public BearTrapEntity(EntityType<?> pEntityType, Level pLevel)
 	{
