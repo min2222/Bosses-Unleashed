@@ -6,6 +6,7 @@ import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.misc.UnleashedCreativeTabs;
+import com.min01.unleashed.misc.UnleashedEntityDataSerializers;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.sound.UnleashedSounds;
@@ -30,6 +31,7 @@ public class BossesUnleashed
 		UnleashedCreativeTabs.CREATIVE_MODE_TAB.register(bus);
 		UnleashedItems.ITEMS.register(bus);
 		UnleashedEntities.ENTITY_TYPES.register(bus);
+		UnleashedEntityDataSerializers.SERIALIZERS.register(bus);
 		UnleashedParticles.PARTICLES.register(bus);
 		UnleashedSounds.SOUNDS.register(bus);
 		UnleashedStructures.STRUCTURE_TYPES.register(bus);

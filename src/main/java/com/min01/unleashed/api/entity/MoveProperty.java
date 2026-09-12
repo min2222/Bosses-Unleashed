@@ -7,15 +7,15 @@ public class MoveProperty
 {
 	protected final Property body;
 	protected final Property walk;
-	protected final Property fly;
 	protected final Property swim;
+	protected final Property fly;
 	
-	public MoveProperty(Property body, Property walk, Property fly, Property swim)
+	public MoveProperty(Property body, Property walk, Property swim, Property fly)
 	{
 		this.body = body;
 		this.walk = walk;
-		this.fly = fly;
 		this.swim = swim;
+		this.fly = fly;
 	}
 	
 	public int bodyTurnY()
@@ -118,12 +118,48 @@ public class MoveProperty
 		return this.walk.radius;
 	}
 	
+	public void speedModifier(MoveState state, float speedModifier)
+	{
+		switch(state)
+		{
+		case WALK:
+			this.walk.speedModifier(speedModifier);
+			break;
+		case SWIM:
+			this.swim.speedModifier(speedModifier);
+			break;
+		case FLY:
+			this.fly.speedModifier(speedModifier);
+			break;
+		}
+	}
+	
+	public float speedModifier(MoveState state)
+	{
+		switch(state)
+		{
+		case WALK:
+			return this.walk.speedModifier;
+		case SWIM:
+			return this.swim.speedModifier;
+		case FLY:
+			return this.fly.speedModifier;
+		}
+		return this.walk.speedModifier;
+	}
+	
 	public static class Property
 	{
+		//default value of BodyRotationControl
 		protected int bodyTurnY = 75;
+		//default value of RandomStrollGoal
 		protected int interval = 120;
+		//default value of Dolphin
 		protected Vector2f turn = new Vector2f(85.0F, 10.0F);
+		//default value of RandomStrollGoal
 		protected Vector2i radius = new Vector2i(10, 7);
+
+		protected float speedModifier = 0.1F;
 		
 		public void bodyTurnY(int bodyTurnY)
 		{
@@ -144,19 +180,25 @@ public class MoveProperty
 		{
 			this.radius.set(radiusX, radiusY);
 		}
+		
+		public void speedModifier(float speedModifier)
+		{
+			this.speedModifier = speedModifier;
+		}
 	}
 	
 	public static class Builder
 	{
 		private final Property body = new Property();
 		private final Property walk = new Property();
-		private final Property fly = new Property();
 		private final Property swim = new Property();
+		private final Property fly = new Property();
 		
 		public Builder() 
 		{
-			//MoveControl (default value is 90)
+			//default value of MoveControl;
 			this.walk.turn(0.0F, 90.0F);
+			this.walk.speedModifier(1.0F);
 		}
 		
 		public Builder bodyTurnY(int turnY)
@@ -216,9 +258,26 @@ public class MoveProperty
 			return this;
 		}
 		
+		public Builder speedModifier(MoveState state, float speedModifier)
+		{
+			switch(state)
+			{
+			case WALK:
+				this.walk.speedModifier(speedModifier);
+				break;
+			case SWIM:
+				this.swim.speedModifier(speedModifier);
+				break;
+			case FLY:
+				this.fly.speedModifier(speedModifier);
+				break;
+			}
+			return this;
+		}
+		
 		public MoveProperty build()
 		{
-			return new MoveProperty(this.body, this.walk, this.fly, this.swim);
+			return new MoveProperty(this.body, this.walk, this.swim, this.fly);
 		}
 	}
 	

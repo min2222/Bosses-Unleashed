@@ -618,18 +618,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     }
     
     @Override
-    public boolean canMoveAround()
-    {
-    	return this.getPhase() <= 0 && this.getAnimationState() == 0;
-    }
-    
-    @Override
-    public boolean canLookAround() 
-    {
-    	return this.getPhase() <= 0 && this.getAnimationState() == 0;
-    }
-    
-    @Override
     public EntityDimensions getDimensions(Pose pPose) 
     {
     	if(this.getPhase() > 0)

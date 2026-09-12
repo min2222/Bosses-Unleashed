@@ -5,7 +5,6 @@ import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.animation.LerpingAnimationState;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
-import com.min01.unleashed.entity.ai.navigation.NoSpinGroundPathNavigation;
 import com.min01.unleashed.item.UnleashedItems;
 
 import net.minecraft.nbt.CompoundTag;
@@ -18,9 +17,9 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -60,8 +59,10 @@ public class CultistEntity extends AbstractAnimatableMonster
     	this.goalSelector.addGoal(0, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new CultistMeleeAttackGoal(this));
+    	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+    	this.goalSelector.addGoal(10, this.randomStrollGoal);
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
-    	this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
     
     @Override
@@ -76,12 +77,6 @@ public class CultistEntity extends AbstractAnimatableMonster
     		this.stabAnimationState.updateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
     		this.deathAnimationState.updateWhen(this.deathTime > 0, this.tickCount);
     	}
-    }
-    
-    @Override
-    protected PathNavigation createNavigation(Level pLevel) 
-    {
-		return new NoSpinGroundPathNavigation(this, pLevel, 0.25F);
     }
     
     @Override

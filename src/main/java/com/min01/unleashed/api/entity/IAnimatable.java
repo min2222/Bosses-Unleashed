@@ -32,23 +32,9 @@ public interface IAnimatable
 		return !this.isAnimationPlaying();
 	}
 	
-	default boolean canMoveAround()
-	{
-		return this.canMove() && !this.isAnimationPlaying() && (this.mob().getTarget() == null || !this.mob().getTarget().isAlive());
-	}
-	
 	default boolean canLook()
 	{
 		return true;
-	}
-	
-	default boolean canLookAround()
-	{
-		if(this.getMobClass() == MobClass.WATER || this.mob().getNavigation().isInProgress())
-		{
-			return false;
-		}
-		return this.canLook() && !this.isAnimationPlaying() && (this.mob().getTarget() == null || !this.mob().getTarget().isAlive());
 	}
 
 	void setAnimationTick(int tick);

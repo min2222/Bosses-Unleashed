@@ -45,10 +45,12 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     	this.mob.setAggressive(true);
     	this.mob.setAnimationTick(this.getDuration());
     	this.delay = this.adjustedTickDelay(this.getDelay());
-    	if(this.mob.canMove())
-    	{
-        	this.mob.getNavigation().stop();
-    	}
+    	this.stopNavigation();
+    }
+    
+    public void stopNavigation()
+    {
+    	this.mob.getNavigation().stop();
     }
 	
     @Override

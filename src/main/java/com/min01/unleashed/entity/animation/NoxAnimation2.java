@@ -935,7 +935,7 @@ public class NoxAnimation2
 			))
 			.build();
 
-		public static final AnimationDefinition TORNADO_START = AnimationDefinition.Builder.withLength(0.875F)
+		public static final AnimationDefinition TORNADO_START = AnimationDefinition.Builder.withLength(0.8333F)
 			.addAnimation("torso", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
 			))

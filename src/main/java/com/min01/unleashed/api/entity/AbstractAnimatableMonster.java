@@ -4,8 +4,6 @@ import com.min01.unleashed.api.ai.control.AnimationFlyingMoveControl;
 import com.min01.unleashed.api.ai.control.AnimationLookControl;
 import com.min01.unleashed.api.ai.control.AnimationMoveControl;
 import com.min01.unleashed.api.ai.control.AnimationSwimmingMoveControl;
-import com.min01.unleashed.api.ai.goal.AnimationLookAtPlayerGoal;
-import com.min01.unleashed.api.ai.goal.AnimationRandomLookAroundGoal;
 import com.min01.unleashed.api.ai.goal.AnimationRandomStrollGoal;
 import com.min01.unleashed.api.animation.AnimationEntries;
 import com.min01.unleashed.api.client.ModelPartPos;
@@ -20,19 +18,14 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.fluids.FluidType;
 
 public abstract class AbstractAnimatableMonster extends Monster implements IAnimatable
@@ -68,12 +61,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	protected void registerGoals()
 	{
 		this.property = this.createMoveProperty();
-		this.randomStrollGoal = new AnimationRandomStrollGoal<>(this, 1.0F, 120, true);
-		
-		this.goalSelector.addGoal(0, this.randomStrollGoal);
-		this.goalSelector.addGoal(0, new AnimationRandomLookAroundGoal<>(this));
-		this.goalSelector.addGoal(0, new AnimationLookAtPlayerGoal<>(this, Player.class, 3.0F, 1.0F));
-		this.goalSelector.addGoal(0, new AnimationLookAtPlayerGoal<>(this, Mob.class, 8.0F));
+		this.randomStrollGoal = new AnimationRandomStrollGoal<>(this, this.property.speedModifier(MoveState.WALK), this.property.interval(MoveState.WALK), true);
 	}
 	
     public void init(MobClass mobClass)
@@ -132,14 +120,14 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	MoveState state = this.getMoveState();
 		if(this.isInWater() && state == MoveState.SWIM)
 		{
-			if(this.travel(pTravelVector, ForgeMod.SWIM_SPEED.get()))
+			if(this.travel(pTravelVector, state))
 			{
 				return;
 			}
 		}
 		if(state == MoveState.FLY)
 		{
-			if(this.travel(pTravelVector, Attributes.FLYING_SPEED))
+			if(this.travel(pTravelVector, state))
 			{
 				return;
 			}
@@ -147,11 +135,11 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 		super.travel(pTravelVector);
     }
     
-    public boolean travel(Vec3 pTravelVector, Attribute speedAttribute)
+    public boolean travel(Vec3 pTravelVector, MoveState state)
     {
     	if(this.isEffectiveAi())
     	{
-    		this.moveRelative((float) (this.getSpeed() * this.getAttributeValue(speedAttribute)), pTravelVector);
+    		this.moveRelative(this.property.speedModifier(state), pTravelVector);
     		this.move(MoverType.SELF, this.getDeltaMovement());
     		this.setDeltaMovement(this.getDeltaMovement().scale(0.9F));
     	}
@@ -169,12 +157,12 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 			this.setTargetValid(this.getTarget() != null && this.getTarget().isAlive());
 		}
 		
-		//must be positive value, otherwise cause rotation bug when moving;
     	if(this.getAnimationTick() > 0)
     	{
     		this.setAnimationTick(this.getAnimationTick() - 1);
     	}
-    	else if(this.getAnimationState() != 0)
+    	
+    	if(this.getAnimationState() != 0 && this.getAnimationTick() <= 0)
 		{
 			if(this.onAnimationEnd(this.getAnimationState()))
 			{
@@ -192,6 +180,35 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 			this.randomStrollGoal.setInterval(this.property.interval(this.getMoveState()));
 		}
     }
+    
+	@Override
+	public void baseTick() 
+	{
+		int i = this.getAirSupply();
+		super.baseTick();
+		if(this.getMobClass() == MobClass.WATER)
+		{
+			this.handleAirSupply(i);
+		}
+	}
+
+	//FIXME cause rotation bug;
+	public void handleAirSupply(int pAirSupply) 
+	{
+		if(this.isAlive() && !this.isInWaterOrBubble())
+		{
+			this.setAirSupply(pAirSupply - 1);
+			if(this.getAirSupply() == -20)
+			{
+				this.setAirSupply(0);
+				this.hurt(this.damageSources().drown(), 2.0F);
+			}
+		} 
+		else 
+		{
+			this.setAirSupply(this.getMaxAirSupply());
+		}
+	}
 	
 	@Override
 	public boolean canBreatheUnderwater() 

@@ -46,7 +46,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 			{
 				NoxEntity nox = new NoxEntity(UnleashedEntities.NOX.get(), level);
 				nox.setPos(vec3);
-				UnleashedUtil.createBallParticle(level, UnleashedParticles.ARCANA_FLAME.get(), vec3.add(0, 1.5F, 0), level.random, 0.5D, 4);
+				UnleashedUtil.createSphereParticle(level, UnleashedParticles.ARCANA_FLAME.get(), vec3.add(0, 1.5F, 0), 0.5D, 4);
 				level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE, SoundSource.MASTER);
 				level.addFreshEntity(nox);
 				altar.setItem(ItemStack.EMPTY);

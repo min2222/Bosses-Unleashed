@@ -1,10 +1,10 @@
 package com.min01.unleashed.entity.living;
 
-import com.min01.unleashed.entity.AbstractOwnableCreature;
+import com.min01.unleashed.api.entity.AbstractOwnableCreature;
+import com.min01.unleashed.api.entity.MobClass;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
-import com.min01.unleashed.misc.MobClassification;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.tags.DamageTypeTags;
@@ -91,7 +91,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			}
 			else if(!this.isTargetValid() && this.distanceTo(player) >= 3.0F)
 			{
-				Vec3 motion = UnleashedUtil.getVelocityTowards(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
+				Vec3 motion = UnleashedUtil.getVectorTowards(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
 				this.setDeltaMovement(motion);
 			}
 		}
@@ -116,10 +116,10 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 		}
 		return super.hurt(pSource, pAmount);
 	}
-	
+
 	@Override
-	public MobClassification getMobClassification() 
+	public MobClass getMobClass()
 	{
-		return MobClassification.AIR;
+		return MobClass.AIR;
 	}
 }

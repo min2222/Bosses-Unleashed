@@ -1,5 +1,7 @@
 package com.min01.unleashed.api.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.unleashed.api.entity.IAnimatable;
 
 import net.minecraft.world.entity.Mob;
@@ -12,6 +14,7 @@ public class LookAtTargetGoal<T extends Mob & IAnimatable> extends Goal
 	public LookAtTargetGoal(T mob) 
 	{
 		this.mob = mob;
+		this.setFlags(EnumSet.of(Goal.Flag.LOOK));
 	}
 	
 	@Override

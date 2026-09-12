@@ -27,12 +27,6 @@ public class AnimationRandomStrollGoal<T extends PathfinderMob & IAnimatable> ex
 	}
 	
 	@Override
-	public boolean canUse() 
-	{
-		return super.canUse() && this.mob.canMoveAround();
-	}
-	
-	@Override
 	protected Vec3 getPosition()
 	{
 		MoveState state = this.mob.getMoveState();

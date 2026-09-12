@@ -8,7 +8,6 @@ import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGoal
@@ -85,7 +84,6 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 	{
 		if(this.mob.getSkillType() == 0)
 		{
-	    	Vec3 pos = this.mob.position().add(0, 4.5F, 0);
 			CameraShakeEntity.cameraShake(this.mob.level, this.mob.position(), 100.0F, 0.1F, 0, 20);
 			this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 2.0F, 1.0F);
 			this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 2.0F, 1.0F);

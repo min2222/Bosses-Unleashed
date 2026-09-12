@@ -30,12 +30,12 @@ public class JavaModelUnbakedGeometry extends SimpleUnbakedGeometry<JavaModelUnb
 	@Override
 	protected void addQuads(IGeometryBakingContext context, IModelBuilder<?> modelBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ResourceLocation modelLocation)
 	{
-		if(!JavaModels.hasLayer(this.modelName))
+		if(!JavaModelBaker.hasLayer(this.modelName))
 		{
 			return;
 		}
 		TextureAtlasSprite sprite = spriteGetter.apply(context.getMaterial("texture"));
-		for(BakedQuad quad : JavaModelBaker.bake(JavaModels.getLayer(this.modelName).get(), sprite, modelState))
+		for(BakedQuad quad : JavaModelBaker.bake(JavaModelBaker.getLayer(this.modelName).get(), sprite, modelState))
 		{
 			modelBuilder.addUnculledFace(quad);
 		}

@@ -2,6 +2,7 @@ package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.ModdedBossBar;
+import com.min01.unleashed.api.geom.JavaModelBaker;
 import com.min01.unleashed.api.geom.JavaModelUnbakedGeometry;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.block.UnleashedBlocks;
@@ -66,6 +67,8 @@ public class ClientEventHandler
 	    	ModdedBossBar.register(() -> UnleashedEntities.CELESTIAL_JELLYFISH.get(), "celestial_jellyfish_bossbar", "celestial_jellyfish_bossbar_frame", 140, 32, 15, 0, 7, 135.0F, ChatFormatting.AQUA);
 	    	ModdedBossBar.register(() -> UnleashedEntities.NOX.get(), "nox_bossbar", "nox_bossbar_frame", 141, 25, 22, 0, 7, 131.0F, ChatFormatting.RED);
 	    	BossMusicPlayer.register(UnleashedSounds.LUMINESCENCE.get());
+	    	JavaModelBaker.register("harvester", HarvesterModel::createBodyLayer);
+	    	JavaModelBaker.register("destroyer", DestroyerModel::createBodyLayer);
 		});
 	}
 	

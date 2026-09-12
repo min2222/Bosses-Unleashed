@@ -13,8 +13,9 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 	@Override
 	public void start() 
 	{
-		this.mob.setAnimationState(this.mob.getRandom().nextInt(1, 3));
 		super.start();
+		this.mob.setAnimationState(this.mob.getRandom().nextInt(1, 3));
+    	this.mob.setAnimationTick(this.getDuration());
 	}
 	
 	@Override

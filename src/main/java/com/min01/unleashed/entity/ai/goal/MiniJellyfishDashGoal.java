@@ -27,7 +27,7 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 	{
 		if(this.mob.getTarget() != null)
 		{
-			Vec3 motion = UnleashedUtil.getVelocityTowards(this.mob.position(), this.mob.getTarget().getEyePosition(), 1.5F);
+			Vec3 motion = UnleashedUtil.getVectorTowards(this.mob.position(), this.mob.getTarget().getEyePosition(), 1.5F);
 			this.mob.setDeltaMovement(motion);
 		}
 		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);

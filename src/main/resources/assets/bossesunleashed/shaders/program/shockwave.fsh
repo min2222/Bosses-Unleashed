@@ -1,5 +1,7 @@
 #version 330
 
+//i forgot origin of this code;
+
 uniform sampler2D DiffuseSampler;
 uniform sampler2D DepthSampler;
 uniform sampler2D ImageSampler;

@@ -7,7 +7,6 @@ import com.min01.unleashed.api.util.Laser.LaserHitResult;
 import com.min01.unleashed.entity.living.MadLumberjackEntity;
 import com.min01.unleashed.util.UnleashedUtil;
 
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 public class LumberjackShotgunShotGoal extends AbstractAnimationGoal<MadLumberjackEntity>
@@ -40,7 +39,7 @@ public class LumberjackShotgunShotGoal extends AbstractAnimationGoal<MadLumberja
 		int tick = this.mob.isGun() ? 0 : 20;
 		if(this.mob.getAnimationTick() == this.getDuration() - (10 + tick) || this.mob.getAnimationTick() == this.getDuration() - (28 + tick))
 		{
-			Vec3 lookPos = UnleashedUtil.getLookPos(new Vec2(this.mob.getXRot(), this.mob.yBodyRot), this.mob.getEyePosition(), 0, 0, 15.0F);
+			Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition(), this.mob.getXRot(), this.mob.yBodyRot, 0, 0, 15.0F);
 			LaserHitResult laserHit = Laser.raytrace(this.mob.level, this.mob.getEyePosition(), lookPos, 5.0F, t -> t != this.mob && !t.isAlliedTo(this.mob), this.mob);
 			laserHit.entities.forEach(t -> 
 			{

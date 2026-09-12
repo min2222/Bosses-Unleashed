@@ -1,5 +1,7 @@
 #version 330
 
+//https://www.shadertoy.com/view/XlfGRj
+
 uniform sampler2D DiffuseSampler;
 uniform sampler2D DepthSampler;
 uniform sampler2D ImageSampler;
