@@ -1,13 +1,18 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.CultistEntity;
+
+import net.minecraft.world.entity.ai.goal.Goal;
 
 public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 {
 	public CultistMeleeAttackGoal(CultistEntity mob) 
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}
 	
 	@Override

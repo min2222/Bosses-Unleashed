@@ -7,7 +7,6 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
-import com.min01.unleashed.api.animation.LerpingAnimationState;
 import com.min01.unleashed.api.client.ModdedBossEvent;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
@@ -45,6 +44,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntitySelector;
@@ -80,7 +80,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 	
 	public float effectScale;
 	
-	public final LerpingAnimationState swimAnimationState = new LerpingAnimationState();
+	public final AnimationState swimAnimationState = new AnimationState();
 	public final ModdedBossEvent bossEvent;
 	   
 	public CelestialJellyfishEntity(EntityType<? extends AbstractAnimatableMonster> pEntityType, Level pLevel)
@@ -150,7 +150,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	this.refreshDimensions();
     	if(this.level.isClientSide)
     	{
-    		this.swimAnimationState.updateWhen(this.isAlive(), this.tickCount);
+    		this.swimAnimationState.animateWhen(this.isAlive(), this.tickCount);
     	}
 
 		if(this.getAnimationState() == 1)

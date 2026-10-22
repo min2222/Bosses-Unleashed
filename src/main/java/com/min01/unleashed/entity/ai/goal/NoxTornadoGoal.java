@@ -28,14 +28,6 @@ public class NoxTornadoGoal extends AbstractAnimationGoal<NoxEntity>
 	{
 		return super.canContinueToUse() && this.mob.getAnimationState() == 11;
 	}
-	
-	@Override
-	public void stop() 
-	{
-		super.stop();
-		this.mob.setAnimationState(12);
-		this.mob.setAnimationTick(100);
-	}
 
 	@Override
 	public int getDuration() 

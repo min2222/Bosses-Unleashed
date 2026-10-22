@@ -2,11 +2,11 @@ package com.min01.unleashed.entity.living;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
-import com.min01.unleashed.api.animation.LerpingAnimationState;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.CultistShamanMeleeAttackGoal;
 import com.min01.unleashed.entity.ai.goal.CultistShamanRangedAttackGoal;
 
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -19,19 +19,14 @@ import net.minecraft.world.level.Level;
 
 public class CultistShamanEntity extends AbstractAnimatableMonster
 {
-	public final LerpingAnimationState idleAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState walkingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState swingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState shootAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState deathAnimationState = new LerpingAnimationState();
+	public final AnimationState idleAnimationState = new AnimationState();
+	public final AnimationState swingAnimationState = new AnimationState();
+	public final AnimationState shootAnimationState = new AnimationState();
+	public final AnimationState deathAnimationState = new AnimationState();
 	
 	public CultistShamanEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
-		this.animationEntries.addWalkEntry(this.walkingAnimationState, 2.5F);
-		this.animationEntries.addExtraEntry(this.swingAnimationState);
-		this.animationEntries.addExtraEntry(this.shootAnimationState);
-		this.animationEntries.addExtraEntry(this.deathAnimationState);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -61,11 +56,10 @@ public class CultistShamanEntity extends AbstractAnimatableMonster
     	super.tick();
     	if(this.level.isClientSide)
     	{
-    		this.idleAnimationState.updateWhen(this.getAnimationState() == 0 && this.isAlive(), this.tickCount);
-    		this.walkingAnimationState.updateWhen(this.isAlive(), this.tickCount);
-    		this.swingAnimationState.updateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
-    		this.shootAnimationState.updateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
-    		this.deathAnimationState.updateWhen(this.deathTime > 0, this.tickCount);
+    		this.idleAnimationState.updateWhen(this.blender, this.getAnimationState() == 0 && this.isAlive(), this.tickCount);
+    		this.swingAnimationState.updateWhen(this.blender, this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
+    		this.shootAnimationState.updateWhen(this.blender, this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
+    		this.deathAnimationState.updateWhen(this.blender, this.deathTime > 0, this.tickCount);
     	}
     }
     

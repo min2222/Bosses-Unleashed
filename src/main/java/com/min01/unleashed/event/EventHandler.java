@@ -28,7 +28,6 @@ public class EventHandler
     {
     	event.put(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishEntity.createAttributes().build());
     	event.put(UnleashedEntities.CELESTIAL_JELLYFISH.get(), CelestialJellyfishEntity.createAttributes().build());
-    	//event.put(UnleashedEntities.MAD_LUMBERJACK.get(), MadLumberjackEntity.createAttributes().build());
     	event.put(UnleashedEntities.NOX.get(), NoxEntity.createAttributes().build());
     	event.put(UnleashedEntities.CULTIST.get(), CultistEntity.createAttributes().build());
     	event.put(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanEntity.createAttributes().build());

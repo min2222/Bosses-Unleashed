@@ -8,13 +8,11 @@ import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
-import com.min01.unleashed.entity.model.BearTrapModel;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
 import com.min01.unleashed.entity.model.CultistModel;
 import com.min01.unleashed.entity.model.CultistShamanModel;
 import com.min01.unleashed.entity.model.GenericOrbModel;
 import com.min01.unleashed.entity.model.JellyfishModel;
-import com.min01.unleashed.entity.model.MadLumberjackModel;
 import com.min01.unleashed.entity.model.MiniJellyfishModel;
 import com.min01.unleashed.entity.model.NoxModel;
 import com.min01.unleashed.entity.renderer.ArcanaOrbRenderer;
@@ -101,9 +99,6 @@ public class ClientEventHandler
     	event.registerLayerDefinition(CelestialJellyfishModel.LAYER_LOCATION, CelestialJellyfishModel::createBodyLayer);
     	event.registerLayerDefinition(CelestialJellyfishArmorModel.LAYER_LOCATION, CelestialJellyfishArmorModel::createBodyLayer);
 
-    	event.registerLayerDefinition(MadLumberjackModel.LAYER_LOCATION, MadLumberjackModel::createBodyLayer);
-    	event.registerLayerDefinition(BearTrapModel.LAYER_LOCATION, BearTrapModel::createBodyLayer);
-
     	event.registerLayerDefinition(NoxModel.LAYER_LOCATION, NoxModel::createBodyLayer);
     	event.registerLayerDefinition(CultistModel.LAYER_LOCATION, CultistModel::createBodyLayer);
     	event.registerLayerDefinition(CultistShamanModel.LAYER_LOCATION, CultistShamanModel::createBodyLayer);
@@ -128,9 +123,6 @@ public class ClientEventHandler
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_BEAM.get(), pContext -> new GenericBeamRenderer<>(pContext, "celestial_beam"));
     	event.registerEntityRenderer(UnleashedEntities.WORMHOLE.get(), NoneRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_EXPLOSION.get(), CelestialExplosionRenderer::new);
-    	
-    	/*event.registerEntityRenderer(UnleashedEntities.MAD_LUMBERJACK.get(), MadLumberjackRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.BEAR_TRAP.get(), BearTrapRenderer::new);*/
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.ARCANA_ORB.get(), ArcanaOrbRenderer::new);

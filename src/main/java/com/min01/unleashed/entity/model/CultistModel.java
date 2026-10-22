@@ -1,5 +1,7 @@
 package com.min01.unleashed.entity.model;
 
+import org.joml.Vector3f;
+
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.entity.animation.CultistAnimation;
 import com.min01.unleashed.entity.living.CultistEntity;
@@ -7,6 +9,8 @@ import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.minecraft.client.animation.AnimationDefinition;
+import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -17,9 +21,11 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.AnimationState;
 
 public class CultistModel extends HierarchicalModel<CultistEntity> 
 {
+	private static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "cultist"), "main");
 
 	public final ModelPart root;
@@ -88,12 +94,22 @@ public class CultistModel extends HierarchicalModel<CultistEntity>
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
-		
-		entity.idleAnimationState.animateIdle(this, CultistAnimation.IDLE, ageInTicks, limbSwingAmount, entity.animationEntries);
-		entity.swingAnimationState.animate(this, CultistAnimation.SWING, ageInTicks);
-		entity.stabAnimationState.animate(this, CultistAnimation.STAB, ageInTicks);
-		entity.deathAnimationState.animate(this, CultistAnimation.DEATH, ageInTicks);
-		entity.walkingAnimationState.animateWalk(this, CultistAnimation.WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.animationEntries);
+
+		float weight = 1.0F - Math.min(limbSwingAmount * 2.5F, 1.0F);
+		this.animateIdle(entity.idleAnimationState, CultistAnimation.IDLE, ageInTicks, weight);
+		this.animate(entity.swingAnimationState, CultistAnimation.SWING, ageInTicks);
+		this.animate(entity.stabAnimationState, CultistAnimation.STAB, ageInTicks);
+		this.animate(entity.deathAnimationState, CultistAnimation.DEATH, ageInTicks);
+		this.animateWalk(CultistAnimation.WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F);
+	}
+	
+	public void animateIdle(AnimationState animationState, AnimationDefinition definition, float ageInTicks, float weight) 
+	{
+		animationState.updateTime(ageInTicks, 1.0F);
+		animationState.ifStarted(t -> 
+		{
+			KeyframeAnimations.animate(this, definition, animationState.getAccumulatedTime(), weight, ANIMATION_VECTOR_CACHE);
+		});
 	}
 
 	@Override

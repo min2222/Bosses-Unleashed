@@ -2,7 +2,6 @@ package com.min01.unleashed.entity.living;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
-import com.min01.unleashed.api.animation.LerpingAnimationState;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
 import com.min01.unleashed.item.UnleashedItems;
@@ -10,6 +9,7 @@ import com.min01.unleashed.item.UnleashedItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -27,20 +27,14 @@ import net.minecraft.world.level.ServerLevelAccessor;
 
 public class CultistEntity extends AbstractAnimatableMonster
 {
-	public final LerpingAnimationState idleAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState walkingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState swingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState stabAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState deathAnimationState = new LerpingAnimationState();
+	public final AnimationState idleAnimationState = new AnimationState();
+	public final AnimationState swingAnimationState = new AnimationState();
+	public final AnimationState stabAnimationState = new AnimationState();
+	public final AnimationState deathAnimationState = new AnimationState();
 	
 	public CultistEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
-		
-		this.animationEntries.addWalkEntry(this.walkingAnimationState, 2.5F);
-		this.animationEntries.addExtraEntry(this.swingAnimationState);
-		this.animationEntries.addExtraEntry(this.stabAnimationState);
-		this.animationEntries.addExtraEntry(this.deathAnimationState);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -56,7 +50,7 @@ public class CultistEntity extends AbstractAnimatableMonster
     public void registerGoals() 
     {
     	super.registerGoals();
-    	this.goalSelector.addGoal(0, new MoveToTargetGoal<>(this));
+    	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new CultistMeleeAttackGoal(this));
     	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
@@ -71,8 +65,7 @@ public class CultistEntity extends AbstractAnimatableMonster
     	super.tick();
     	if(this.level.isClientSide)
     	{
-    		this.idleAnimationState.updateWhen(this.getAnimationState() == 0 && this.isAlive(), this.tickCount);
-    		this.walkingAnimationState.updateWhen(this.isAlive(), this.tickCount);
+    		this.idleAnimationState.updateWhen(!this.isAnimationPlaying() && this.isAlive(), this.tickCount);
     		this.swingAnimationState.updateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
     		this.stabAnimationState.updateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
     		this.deathAnimationState.updateWhen(this.deathTime > 0, this.tickCount);
@@ -99,9 +92,9 @@ public class CultistEntity extends AbstractAnimatableMonster
     protected void tickDeath() 
     {
     	++this.deathTime;
-    	if(this.deathTime >= 60 && !this.level.isClientSide() && !this.isRemoved())
+    	if(this.deathTime >= 60 && !this.level.isClientSide && !this.isRemoved())
     	{
-    		this.level.broadcastEntityEvent(this, (byte)60);
+    		this.level.broadcastEntityEvent(this, (byte) 60);
     		this.remove(Entity.RemovalReason.KILLED);
     	}
     }

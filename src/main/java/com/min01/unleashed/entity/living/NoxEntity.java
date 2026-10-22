@@ -7,7 +7,6 @@ import javax.annotation.Nullable;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
-import com.min01.unleashed.api.animation.LerpingAnimationState;
 import com.min01.unleashed.api.client.ModdedBossEvent;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.NoxDashGoal;
@@ -28,6 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -48,22 +48,21 @@ public class NoxEntity extends AbstractAnimatableMonster
 
 	public final ModdedBossEvent bossEvent;
 	
-	public final LerpingAnimationState idleAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState moveAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState dashAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState swingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState hitCombo2AnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState hitCombo3AnimationState = new LerpingAnimationState().snapRotation();
-	public final LerpingAnimationState hitCombo4AnimationState = new LerpingAnimationState().snapRotation();
-	public final LerpingAnimationState smashAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState orbShootAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState laserStartAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState laserShootingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState laserEndAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState phase2AnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState tornadoStartAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState tornadoSpinningAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState deathAnimationState = new LerpingAnimationState();
+	public final AnimationState idleAnimationState = new AnimationState();
+	public final AnimationState dashAnimationState = new AnimationState();
+	public final AnimationState swingAnimationState = new AnimationState();
+	public final AnimationState hitCombo2AnimationState = new AnimationState();
+	public final AnimationState hitCombo3AnimationState = new AnimationState();
+	public final AnimationState hitCombo4AnimationState = new AnimationState();
+	public final AnimationState smashAnimationState = new AnimationState();
+	public final AnimationState orbShootAnimationState = new AnimationState();
+	public final AnimationState laserStartAnimationState = new AnimationState();
+	public final AnimationState laserShootingAnimationState = new AnimationState();
+	public final AnimationState laserEndAnimationState = new AnimationState();
+	public final AnimationState phase2AnimationState = new AnimationState();
+	public final AnimationState tornadoStartAnimationState = new AnimationState();
+	public final AnimationState tornadoSpinningAnimationState = new AnimationState();
+	public final AnimationState deathAnimationState = new AnimationState();
 	
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -71,23 +70,7 @@ public class NoxEntity extends AbstractAnimatableMonster
 		this.setPathfindingMalus(BlockPathTypes.UNPASSABLE_RAIL, 0.0F);
 		this.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, 0.0F);
 		this.setPathfindingMalus(BlockPathTypes.BLOCKED, 0.0F);
-		this.idleAnimationState.snapFactor();
 		this.bossEvent = new ModdedBossEvent(this);
-		
-		this.animationEntries.addWalkEntry(this.moveAnimationState, 2.5F);
-		this.animationEntries.addExtraEntry(this.dashAnimationState);
-		this.animationEntries.addExtraEntry(this.swingAnimationState);
-		this.animationEntries.addExtraEntry(this.hitCombo2AnimationState);
-		this.animationEntries.addExtraEntry(this.hitCombo3AnimationState);
-		this.animationEntries.addExtraEntry(this.hitCombo4AnimationState);
-		this.animationEntries.addExtraEntry(this.smashAnimationState);
-		this.animationEntries.addExtraEntry(this.orbShootAnimationState);
-		this.animationEntries.addExtraEntry(this.laserStartAnimationState);
-		this.animationEntries.addExtraEntry(this.laserShootingAnimationState);
-		this.animationEntries.addExtraEntry(this.laserEndAnimationState);
-		this.animationEntries.addExtraEntry(this.phase2AnimationState);
-		this.animationEntries.addExtraEntry(this.tornadoStartAnimationState);
-		this.animationEntries.addExtraEntry(this.tornadoSpinningAnimationState);
 
 		this.modelPartPos.addPos("weapon", Vec3.ZERO);
 		this.modelPartPos.addPos("weapon2", Vec3.ZERO);
@@ -136,22 +119,21 @@ public class NoxEntity extends AbstractAnimatableMonster
     	super.tick();
     	if(this.level.isClientSide)
     	{
-    		this.idleAnimationState.updateWhen(this.getAnimationState() == 0 && this.isAlive(), this.tickCount);
-    		this.moveAnimationState.updateWhen(this.isAlive(), this.tickCount);
-    		this.dashAnimationState.updateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
-    		this.swingAnimationState.updateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
-    		this.hitCombo2AnimationState.updateWhen(this.isAnimationPlaying(3) && this.isAlive(), this.tickCount);
-    		this.hitCombo3AnimationState.updateWhen(this.isAnimationPlaying(4) && this.isAlive(), this.tickCount);
-    		this.hitCombo4AnimationState.updateWhen(this.isAnimationPlaying(13) && this.isAlive(), this.tickCount);
-    		this.smashAnimationState.updateWhen(this.isAnimationPlaying(5) && this.isAlive(), this.tickCount);
-    		this.orbShootAnimationState.updateWhen(this.isAnimationPlaying(6) && this.isAlive(), this.tickCount);
-    		this.laserStartAnimationState.updateWhen(this.isAnimationPlaying(7) && this.isAlive(), this.tickCount);
-    		this.laserShootingAnimationState.updateWhen(this.isAnimationPlaying(8) && this.isAlive(), this.tickCount);
-    		this.laserEndAnimationState.updateWhen(this.isAnimationPlaying(9) && this.isAlive(), this.tickCount);
-    		this.phase2AnimationState.updateWhen(this.isAnimationPlaying(10) && this.isAlive(), this.tickCount);
-    		this.tornadoStartAnimationState.updateWhen(this.isAnimationPlaying(11) && this.isAlive(), this.tickCount);
-    		this.tornadoSpinningAnimationState.updateWhen(this.isAnimationPlaying(12) && this.isAlive(), this.tickCount);
-    		this.deathAnimationState.updateWhen(this.deathTime > 0, this.tickCount);
+    		this.idleAnimationState.updateWhen(this.blender, this.getAnimationState() == 0 && this.isAlive(), this.tickCount);
+    		this.dashAnimationState.updateWhen(this.blender, this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
+    		this.swingAnimationState.updateWhen(this.blender, this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
+    		this.hitCombo2AnimationState.updateWhen(this.blender, this.isAnimationPlaying(3) && this.isAlive(), this.tickCount);
+    		this.hitCombo3AnimationState.updateWhen(this.blender, this.isAnimationPlaying(4) && this.isAlive(), this.tickCount);
+    		this.hitCombo4AnimationState.updateWhen(this.blender, this.isAnimationPlaying(13) && this.isAlive(), this.tickCount);
+    		this.smashAnimationState.updateWhen(this.blender, this.isAnimationPlaying(5) && this.isAlive(), this.tickCount);
+    		this.orbShootAnimationState.updateWhen(this.blender, this.isAnimationPlaying(6) && this.isAlive(), this.tickCount);
+    		this.laserStartAnimationState.updateWhen(this.blender, this.isAnimationPlaying(7) && this.isAlive(), this.tickCount);
+    		this.laserShootingAnimationState.updateWhen(this.blender, this.isAnimationPlaying(8) && this.isAlive(), this.tickCount);
+    		this.laserEndAnimationState.updateWhen(this.blender, this.isAnimationPlaying(9) && this.isAlive(), this.tickCount);
+    		this.phase2AnimationState.updateWhen(this.blender, this.isAnimationPlaying(10) && this.isAlive(), this.tickCount);
+    		this.tornadoStartAnimationState.updateWhen(this.blender, this.isAnimationPlaying(11) && this.isAlive(), this.tickCount);
+    		this.tornadoSpinningAnimationState.updateWhen(this.blender, this.isAnimationPlaying(12) && this.isAlive(), this.tickCount);
+    		this.deathAnimationState.updateWhen(this.blender, this.deathTime > 0, this.tickCount);
     	}
     	if(this.isAnimationPlaying())
     	{
@@ -166,6 +148,16 @@ public class NoxEntity extends AbstractAnimatableMonster
 			{
 				this.doHurtTarget(t);
 			});
+    	}
+    }
+    
+    @Override
+    public void onAddedToWorld()
+    {
+    	super.onAddedToWorld();
+    	if(this.level.isClientSide)
+    	{
+    		this.idleAnimationState.startIfStopped(this.tickCount);
     	}
     }
     
@@ -194,10 +186,7 @@ public class NoxEntity extends AbstractAnimatableMonster
     @Override
     public boolean hurt(DamageSource pSource, float pAmount) 
     {
-    	if(!UnleashedUtil.isMoving(this))
-    	{
-        	this.walkAnimation.setSpeed(0.0F);
-    	}
+    	UnleashedUtil.cancelWalkAnim(this);
     	if(!pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
     	{
     		if(this.isAnimationPlaying(10))
@@ -215,6 +204,16 @@ public class NoxEntity extends AbstractAnimatableMonster
     	{
     		this.setAnimationState(9);
     		this.setAnimationTick(15);
+    		return false;
+    	}
+    	if(animationState == 11)
+    	{
+    		this.setAnimationState(12);
+    		this.setAnimationTick(100);
+    		if(this.level.isClientSide)
+    		{
+    			this.tornadoSpinningAnimationState.startIfStopped(this.tickCount);
+    		}
     		return false;
     	}
     	return super.onAnimationEnd(animationState);

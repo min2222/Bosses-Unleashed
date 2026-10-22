@@ -5,7 +5,6 @@ import com.min01.unleashed.api.ai.control.AnimationLookControl;
 import com.min01.unleashed.api.ai.control.AnimationMoveControl;
 import com.min01.unleashed.api.ai.control.AnimationSwimmingMoveControl;
 import com.min01.unleashed.api.ai.goal.AnimationRandomStrollGoal;
-import com.min01.unleashed.api.animation.AnimationEntries;
 import com.min01.unleashed.api.client.ModelPartPos;
 import com.min01.unleashed.api.entity.MoveProperty.MoveState;
 import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
@@ -36,7 +35,6 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	private static final EntityDataAccessor<Boolean> IS_TARGET_VALID = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.BOOLEAN);
 
 	public final ModelPartPos modelPartPos = new ModelPartPos();
-	public final AnimationEntries animationEntries = new AnimationEntries();
 	public MoveProperty property;
 	
 	public AnimationRandomStrollGoal<AbstractAnimatableMonster> randomStrollGoal;
