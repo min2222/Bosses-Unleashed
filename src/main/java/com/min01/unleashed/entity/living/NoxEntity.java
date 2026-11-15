@@ -1,21 +1,19 @@
 package com.min01.unleashed.entity.living;
 
 import java.util.List;
-import java.util.function.BiPredicate;
 
 import javax.annotation.Nullable;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.client.ModdedBossEvent;
+import com.min01.unleashed.api.client.TrailEffect;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
-import com.min01.unleashed.entity.ai.goal.NoxDashGoal;
-import com.min01.unleashed.entity.ai.goal.NoxPhase2Goal;
-import com.min01.unleashed.entity.ai.goal.NoxShootLaserGoal;
-import com.min01.unleashed.entity.ai.goal.NoxShootOrbGoal;
+import com.min01.unleashed.api.sound.BossMusic;
+import com.min01.unleashed.api.sound.BossMusicPlayer;
+import com.min01.unleashed.api.sound.IBossMusic;
 import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
-import com.min01.unleashed.entity.ai.goal.NoxTornadoGoal;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.nbt.CompoundTag;
@@ -42,11 +40,12 @@ import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class NoxEntity extends AbstractAnimatableMonster
+public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 {
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
 
 	public final ModdedBossEvent bossEvent;
+    public final TrailEffect trail = new TrailEffect(1.0F, 3.0F);
 	
 	public final AnimationState idleAnimationState = new AnimationState();
 	public final AnimationState dashAnimationState = new AnimationState();
@@ -62,6 +61,7 @@ public class NoxEntity extends AbstractAnimatableMonster
 	public final AnimationState phase2AnimationState = new AnimationState();
 	public final AnimationState tornadoStartAnimationState = new AnimationState();
 	public final AnimationState tornadoSpinningAnimationState = new AnimationState();
+	public final AnimationState tornadoEndAnimationState = new AnimationState();
 	public final AnimationState deathAnimationState = new AnimationState();
 	
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
@@ -72,9 +72,10 @@ public class NoxEntity extends AbstractAnimatableMonster
 		this.setPathfindingMalus(BlockPathTypes.BLOCKED, 0.0F);
 		this.bossEvent = new ModdedBossEvent(this);
 
-		this.modelPartPos.addPos("weapon", Vec3.ZERO);
-		this.modelPartPos.addPos("weapon2", Vec3.ZERO);
+		this.modelPartPos.addPos("weapon", new Vec3(0.0F, 0.0F, -1.8F));
+		this.modelPartPos.addPos("weapon2", new Vec3(0.0F, 0.0F, -2.25F));
 		this.modelPartPos.addPos("groin", Vec3.ZERO);
+		this.modelPartPos.addPos("eye", new Vec3(0.0F, -1.0F, 0.0F));
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -86,24 +87,24 @@ public class NoxEntity extends AbstractAnimatableMonster
         		.add(Attributes.ARMOR, 20.0F)
         		.add(Attributes.ARMOR_TOUGHNESS, 20.0F)
         		.add(Attributes.KNOCKBACK_RESISTANCE, 1.0F)
-    			.add(Attributes.MOVEMENT_SPEED, 0.26F);
+    			.add(Attributes.MOVEMENT_SPEED, 0.3F);
     }
     
     @Override
     protected void registerGoals()
     {
     	super.registerGoals();
-    	this.goalSelector.addGoal(0, new MoveToTargetGoal<>(this));
-    	this.goalSelector.addGoal(0, new LookAtTargetGoal<>(this));
-    	this.goalSelector.addGoal(0, new NoxDashGoal(this));
+    	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
+    	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
+    	//this.goalSelector.addGoal(0, new NoxDashGoal(this));
     	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
     	this.goalSelector.addGoal(0, new NoxSmashGoal(this));
-    	this.goalSelector.addGoal(0, new NoxShootOrbGoal(this));
-    	this.goalSelector.addGoal(0, new NoxShootLaserGoal(this));
-    	this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
-    	this.goalSelector.addGoal(0, new NoxPhase2Goal(this));
+    	//this.goalSelector.addGoal(0, new NoxShootOrbGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxShootLaserGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxPhase2Goal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
-    	this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
     
     @Override
@@ -117,28 +118,22 @@ public class NoxEntity extends AbstractAnimatableMonster
     public void tick() 
     {
     	super.tick();
-    	if(this.level.isClientSide)
-    	{
-    		this.idleAnimationState.updateWhen(this.blender, this.getAnimationState() == 0 && this.isAlive(), this.tickCount);
-    		this.dashAnimationState.updateWhen(this.blender, this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
-    		this.swingAnimationState.updateWhen(this.blender, this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
-    		this.hitCombo2AnimationState.updateWhen(this.blender, this.isAnimationPlaying(3) && this.isAlive(), this.tickCount);
-    		this.hitCombo3AnimationState.updateWhen(this.blender, this.isAnimationPlaying(4) && this.isAlive(), this.tickCount);
-    		this.hitCombo4AnimationState.updateWhen(this.blender, this.isAnimationPlaying(13) && this.isAlive(), this.tickCount);
-    		this.smashAnimationState.updateWhen(this.blender, this.isAnimationPlaying(5) && this.isAlive(), this.tickCount);
-    		this.orbShootAnimationState.updateWhen(this.blender, this.isAnimationPlaying(6) && this.isAlive(), this.tickCount);
-    		this.laserStartAnimationState.updateWhen(this.blender, this.isAnimationPlaying(7) && this.isAlive(), this.tickCount);
-    		this.laserShootingAnimationState.updateWhen(this.blender, this.isAnimationPlaying(8) && this.isAlive(), this.tickCount);
-    		this.laserEndAnimationState.updateWhen(this.blender, this.isAnimationPlaying(9) && this.isAlive(), this.tickCount);
-    		this.phase2AnimationState.updateWhen(this.blender, this.isAnimationPlaying(10) && this.isAlive(), this.tickCount);
-    		this.tornadoStartAnimationState.updateWhen(this.blender, this.isAnimationPlaying(11) && this.isAlive(), this.tickCount);
-    		this.tornadoSpinningAnimationState.updateWhen(this.blender, this.isAnimationPlaying(12) && this.isAlive(), this.tickCount);
-    		this.deathAnimationState.updateWhen(this.blender, this.deathTime > 0, this.tickCount);
-    	}
-    	if(this.isAnimationPlaying())
-    	{
-			this.yBodyRot = this.yHeadRot;
-    	}
+		if(this.level.isClientSide)
+		{
+            Vec3 modelPos = this.modelPartPos.getPos("eye");
+            this.trail.update(modelPos);
+		}
+		else
+		{
+			if(this.getTarget() instanceof Player)
+			{
+	            this.level.broadcastEntityEvent(this, (byte) 99);
+			}
+			else
+			{
+	            this.level.broadcastEntityEvent(this, (byte) 100);
+			}
+		}
     	if(this.isAnimationPlaying(12))
     	{
 			Vec3 pos = this.modelPartPos.getPos("weapon2");
@@ -148,6 +143,127 @@ public class NoxEntity extends AbstractAnimatableMonster
 			{
 				this.doHurtTarget(t);
 			});
+    	}
+    }
+    
+    @Override
+    public void onAnimationStart(int animationState)
+    {
+		this.stopAllAnimationStates();
+    	if(animationState == 0)
+    	{
+    		this.idleAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 1)
+    	{
+    		this.dashAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 2)
+    	{
+    		this.swingAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 3)
+    	{
+    		this.hitCombo2AnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 4)
+    	{
+    		this.hitCombo3AnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 5)
+    	{
+    		this.smashAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 6)
+    	{
+    		this.orbShootAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 7)
+    	{
+    		this.laserStartAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 8)
+    	{
+    		this.laserShootingAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 9)
+    	{
+    		this.laserEndAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 10)
+    	{
+    		this.phase2AnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 11)
+    	{
+    		this.tornadoStartAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 12)
+    	{
+    		this.tornadoSpinningAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 13)
+    	{
+    		this.hitCombo4AnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 14)
+    	{
+    		this.tornadoEndAnimationState.startIfStopped(this.tickCount);
+    	}
+    }
+    
+    @Override
+    public void stopAllAnimationStates()
+    {
+    	this.idleAnimationState.stop();
+    	this.dashAnimationState.stop();
+    	this.swingAnimationState.stop();
+    	this.hitCombo2AnimationState.stop();
+    	this.hitCombo3AnimationState.stop();
+    	this.smashAnimationState.stop();
+    	this.orbShootAnimationState.stop();
+    	this.laserStartAnimationState.stop();
+    	this.laserShootingAnimationState.stop();
+    	this.laserEndAnimationState.stop();
+    	this.phase2AnimationState.stop();
+    	this.tornadoStartAnimationState.stop();
+    	this.tornadoSpinningAnimationState.stop();
+    	this.tornadoEndAnimationState.stop();
+    	this.hitCombo4AnimationState.stop();
+    }
+    
+    @Override
+    public boolean onAnimationEnd(int animationState) 
+    {
+    	if(animationState == 8)
+    	{
+    		this.setAnimationState(9);
+    		this.setAnimationTick(15);
+    		return false;
+    	}
+    	if(animationState == 11)
+    	{
+    		this.setAnimationState(12);
+    		this.setAnimationTick(120);
+    		return false;
+    	}
+    	if(animationState == 12)
+    	{
+    		this.setAnimationState(14);
+    		this.setAnimationTick(6);
+    		return false;
+    	}
+    	return super.onAnimationEnd(animationState);
+    }
+    
+    @Override
+    public void die(DamageSource pDamageSource)
+    {
+    	super.die(pDamageSource);
+    	if(this.level.isClientSide)
+    	{
+    		this.stopAllAnimationStates();
+    		this.deathAnimationState.startIfStopped(this.tickCount);
     	}
     }
     
@@ -173,17 +289,6 @@ public class NoxEntity extends AbstractAnimatableMonster
     }
     
     @Override
-    public void lookAtTarget() 
-    {
-    	if(this.isAnimationPlaying(8))
-    	{
-    		this.getLookControl().setLookAt(this.getTarget(), 0.5F, 0.5F);
-    		return;
-    	}
-    	super.lookAtTarget();
-    }
-    
-    @Override
     public boolean hurt(DamageSource pSource, float pAmount) 
     {
     	UnleashedUtil.cancelWalkAnim(this);
@@ -198,37 +303,35 @@ public class NoxEntity extends AbstractAnimatableMonster
     }
     
     @Override
-    public boolean onAnimationEnd(int animationState) 
+    public void handleEntityEvent(byte pId)
     {
-    	if(animationState == 8)
+    	super.handleEntityEvent(pId);
+    	if(pId == 99)
     	{
-    		this.setAnimationState(9);
-    		this.setAnimationTick(15);
-    		return false;
+            BossMusicPlayer.play(this);
     	}
-    	if(animationState == 11)
+    	if(pId == 100)
     	{
-    		this.setAnimationState(12);
-    		this.setAnimationTick(100);
-    		if(this.level.isClientSide)
-    		{
-    			this.tornadoSpinningAnimationState.startIfStopped(this.tickCount);
-    		}
-    		return false;
+            BossMusicPlayer.stop(this);
     	}
-    	return super.onAnimationEnd(animationState);
     }
     
     @Override
     protected void tickDeath() 
     {
     	++this.deathTime;
-    	if(this.deathTime >= 20 && !this.level.isClientSide() && !this.isRemoved()) 
+    	if(this.deathTime >= 45 && !this.level.isClientSide() && !this.isRemoved()) 
     	{
     		this.level.broadcastEntityEvent(this, (byte)60);
     		this.remove(Entity.RemovalReason.KILLED);
     	}
     }
+	
+	@Override
+	public BossMusic getBossMusic()
+	{
+		return BossMusicPlayer.NOX_MUSIC;
+	}
     
     @Override
     public boolean isPushable()
@@ -293,66 +396,25 @@ public class NoxEntity extends AbstractAnimatableMonster
     
     public static enum SwingType
     {
-    	SINGLE(23, 20, 2, (animationTick, duration) -> 
-    	{
-    		return animationTick <= duration - 8 && animationTick >= duration - 10;
-    	}),
-    	COMBO2(80, 25, 3, (animationTick, duration) -> 
-    	{
-    		boolean hit1 = animationTick <= duration - 18 && animationTick >= duration - 20;
-    		boolean hit2 = animationTick <= duration - 60 && animationTick >= duration - 62;
-    		return hit1 || hit2;
-    	}),
-    	COMBO3(80, 25, 4, (animationTick, duration) -> 
-    	{
-    		boolean hit1 = animationTick <= duration - 14 && animationTick >= duration - 16;
-    		boolean hit2 = animationTick <= duration - 30 && animationTick >= duration - 32;
-    		boolean hit3 = animationTick <= duration - 52 && animationTick >= duration - 60;
-    		return hit1 || hit2 || hit3;
-    	}),
-    	COMBO4(100, 30, 13, (animationTick, duration) -> 
-    	{
-    		boolean hit1 = animationTick <= duration - 14 && animationTick >= duration - 16;
-    		boolean hit2 = animationTick <= duration - 30 && animationTick >= duration - 32;
-    		boolean hit3 = animationTick <= duration - 52 && animationTick >= duration - 60;
-    		boolean hit4 = animationTick <= duration - 80 && animationTick >= duration - 85;
-    		return hit1 || hit2 || hit3 || hit4;
-    	});
+    	SINGLE(23, 20, 40, 2, new int[][] {{6, 2}}),
+    	COMBO2(80, 25, 30, 3, new int[][] {{16, 2}, {60, 2}}),
+    	COMBO3(80, 25, 25, 4, new int[][] {{14, 4}, {30, 4}, {52, 4}}),
+    	COMBO4(100, 30, 20, 13, new int[][] {{14, 4}, {30, 4}, {52, 4}, {80, 4}});
     	
     	private final int duration;
     	private final int interval;
+    	private final int weight;
     	private final int animationState;
-    	private final BiPredicate<Integer, Integer> damagePredicate;
+    	private final int[][] tick;
     	
-    	private SwingType(int duration, int interval, int animationState, BiPredicate<Integer, Integer> damagePredicate)
+    	private SwingType(int duration, int interval, int weight, int animationState, int[][] tick)
     	{
     		this.duration = duration;
     		this.interval = interval;
+    		this.weight = weight;
     		this.animationState = animationState;
-    		this.damagePredicate = damagePredicate;
+    		this.tick = tick;
 		}
-    	
-    	public static SwingType getRandom(NoxEntity nox)
-    	{
-    		RandomSource random = nox.getRandom();
-    		if(random.nextFloat() <= 0.3F)
-    		{
-    			return SINGLE;
-    		}
-    		else if(random.nextFloat() <= 0.2F)
-    		{
-    			return COMBO2;
-    		}
-    		else if(random.nextFloat() <= 0.2F)
-    		{
-    			return COMBO3;
-    		}
-    		else if(nox.getPhase() >= 1 && random.nextFloat() <= 0.3F)
-    		{
-    			return COMBO4;
-    		}
-    		return SINGLE;
-    	}
     	
     	public int getDuration() 
     	{
@@ -369,9 +431,34 @@ public class NoxEntity extends AbstractAnimatableMonster
     		return this.animationState;
     	}
     	
-    	public boolean test(int animationTick, int duration)
+    	public int[][] getTick()
     	{
-			return this.damagePredicate.test(animationTick, duration);
-		}
+    		return this.tick;
+    	}
+    	
+    	//https://stackoverflow.com/questions/11250154/choosing-an-element-from-at-random-from-an-array-with-specific-probabilities-per
+    	public static SwingType getRandom(NoxEntity nox)
+    	{
+    		RandomSource random = nox.getRandom();
+    	    int totalWeight = 0;
+    	    for(SwingType type : SwingType.values())
+    	    {
+    	    	totalWeight += type.weight;
+    	    }
+    	    int index = random.nextInt(totalWeight);
+    	    for(SwingType type : SwingType.values())
+    	    {
+    	    	if(type == COMBO4 && nox.getPhase() < 1)
+    	    	{
+    	    		continue;
+    	    	}
+    	    	if(index < type.weight)
+    	    	{
+    	    		return type;
+    	    	}
+    	    	index -= type.weight;
+    	    }
+    		return SINGLE;
+    	}
     }
 }

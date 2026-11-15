@@ -11,7 +11,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelState;
@@ -58,7 +60,7 @@ public class JavaModelBaker
 
 		ExtendedQuadBakingVertexConsumer consumer = new ExtendedQuadBakingVertexConsumer(quads::add, sprite);
 		consumer.setSprite(sprite);
-		root.visit(poseStack, (pose, path, index, cube) -> cube.compile(pose, consumer, 0, 0, 1.0F, 1.0F, 1.0F, 1.0F));
+		root.visit(poseStack, (pose, path, index, cube) -> cube.compile(pose, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F));
 
 		return quads;
 	}

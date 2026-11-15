@@ -10,7 +10,7 @@ public class BossMusic
     protected Mob boss;
     protected final SoundEvent soundEvent;
     protected BossMusicSound sound;
-    protected VolumeControl volumeControl = new VolumeControl(40);
+    protected final VolumeControl volumeControl = new VolumeControl(40);
     
     protected boolean isPlaying;
     protected int ticksPlaying = 0;
@@ -24,12 +24,13 @@ public class BossMusic
 
     public void tick() 
     {
-        if(this.boss == null || !this.boss.isAlive() || this.boss.isSilent())
+        if(this.boss == null || !this.boss.isAlive() || this.boss.isSilent() || this.boss.isRemoved())
         {
-        	this.stop();
-        }
-    	if(!this.isPlaying)
-    	{
+            if(this.boss != null && !this.boss.isAlive())
+            {
+            	 this.timeUntilFade = 0;
+            }
+            this.boss = null;
             if(this.timeUntilFade > 0)
             {
             	this.timeUntilFade--;
@@ -38,13 +39,13 @@ public class BossMusic
             {
             	this.volumeControl.decreaseTimer();
             }
-    	}
+        }
         else 
         {
         	this.volumeControl.increaseTimer();
             this.timeUntilFade = 60;
         }
-
+        
         if(this.volumeControl.getVolumeFraction() < 0.025F) 
         {
         	this.stop();

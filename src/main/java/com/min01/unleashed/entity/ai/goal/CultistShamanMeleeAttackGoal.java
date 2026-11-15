@@ -1,13 +1,18 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
+
+import net.minecraft.world.entity.ai.goal.Goal;
 
 public class CultistShamanMeleeAttackGoal extends AbstractAnimationGoal<CultistShamanEntity>
 {
 	public CultistShamanMeleeAttackGoal(CultistShamanEntity mob) 
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 	
 	@Override
@@ -20,13 +25,13 @@ public class CultistShamanMeleeAttackGoal extends AbstractAnimationGoal<CultistS
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.isWithinMeleeAttackRange(this.mob.getTarget());
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 2.5F;
 	}
 	
 	@Override
 	public void run() 
 	{
-		if(this.mob.getTarget() != null && this.mob.isWithinMeleeAttackRange(this.mob.getTarget()))
+		if(this.mob.getTarget() != null && this.mob.distanceTo(this.mob.getTarget()) <= 2.5F)
 		{
 			this.mob.doHurtTarget(this.mob.getTarget());
 		}

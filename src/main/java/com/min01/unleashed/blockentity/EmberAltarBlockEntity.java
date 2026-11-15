@@ -5,13 +5,12 @@ import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.misc.UnleashedTags;
-import com.min01.unleashed.network.UnleashedNetwork;
-import com.min01.unleashed.network.UpdateAltarItemPacket;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
@@ -51,10 +50,6 @@ public class EmberAltarBlockEntity extends BlockEntity
 				level.addFreshEntity(nox);
 				altar.setItem(ItemStack.EMPTY);
 				altar.animationTick = 0;
-				if(!level.isClientSide)
-				{
-					UnleashedNetwork.sendToAll(new UpdateAltarItemPacket(ItemStack.EMPTY, pos));
-				}
 			}
 		}
 	}
@@ -64,6 +59,12 @@ public class EmberAltarBlockEntity extends BlockEntity
 	{
 		return INFINITE_EXTENT_AABB;
 	}
+	
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket()
+    {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 	
 	public void setItem(ItemStack stack)
 	{
@@ -81,19 +82,18 @@ public class EmberAltarBlockEntity extends BlockEntity
 	}
 	
 	@Override
-	protected void saveAdditional(CompoundTag nbt)
+	protected void saveAdditional(CompoundTag pTag)
 	{
-		super.saveAdditional(nbt);
-		if(!this.stack.isEmpty())
-		{
-			nbt.put("ItemStack", this.stack.save(new CompoundTag()));
-		}
+		super.saveAdditional(pTag);
+		pTag.put("ItemStack", this.stack.save(new CompoundTag()));
+		pTag.putInt("AnimationTick", this.animationTick);
 	}
 	
 	@Override
-	public void load(CompoundTag nbt)
+	public void load(CompoundTag pTag)
 	{
-		super.load(nbt);
-		this.stack = ItemStack.of(nbt.getCompound("ItemStack"));
+		super.load(pTag);
+		this.stack = ItemStack.of(pTag.getCompound("ItemStack"));
+		this.animationTick = pTag.getInt("AnimationTick");
 	}
 }

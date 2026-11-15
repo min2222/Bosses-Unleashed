@@ -22,6 +22,16 @@ public interface IAnimatable
     	return true;
     }
 	
+	default void onAnimationStart(int animationState)
+    {
+    	
+    }
+	
+	default void stopAllAnimationStates()
+	{
+		
+	}
+	
 	default boolean isAnimationPlaying()
 	{
 		return this.getAnimationTick() > 0;

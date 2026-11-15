@@ -101,7 +101,7 @@ public class CultistAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition SWING = AnimationDefinition.Builder.withLength(2.275F)
+	public static final AnimationDefinition SWING = AnimationDefinition.Builder.withLength(1.8F)
 		.addAnimation("cultist", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 			new Keyframe(0.45F, KeyframeAnimations.degreeVec(-15.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),

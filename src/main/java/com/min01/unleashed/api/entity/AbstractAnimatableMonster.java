@@ -170,6 +170,16 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     }
     
     @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey)
+    {
+    	super.onSyncedDataUpdated(pKey);
+    	if(pKey.equals(ANIMATION_STATE))
+    	{
+    		this.onAnimationStart(this.getAnimationState());
+    	}
+    }
+    
+    @Override
     protected void customServerAiStep() 
     {
     	super.customServerAiStep();

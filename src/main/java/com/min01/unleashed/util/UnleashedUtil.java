@@ -1,5 +1,6 @@
 package com.min01.unleashed.util;
 
+import java.util.Iterator;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -21,8 +22,10 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -39,6 +42,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -66,6 +70,43 @@ public class UnleashedUtil
 		});
 	}
 	
+	public static void spawnParticle(Level level, AABB aabb)
+	{
+		spawnParticle(level, aabb, ParticleTypes.FLAME);
+	}
+	
+	public static void spawnParticle(Level level, AABB aabb, ParticleOptions particle)
+	{
+		if(level instanceof ServerLevel serverLevel)
+		{
+			for(double x = aabb.minX; x < aabb.maxX; x++)
+			{
+				for(double y = aabb.minY; y < aabb.maxY; y++)
+				{
+					for(double z = aabb.minZ; z < aabb.maxZ; z++)
+					{
+						serverLevel.sendParticles(particle, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+					}
+				}
+			}
+		}
+	}
+	
+	public static boolean isArmorFullset(Player player, Predicate<ArmorItem> predicate)
+	{
+		Iterator<ItemStack> iterator = player.getArmorSlots().iterator();
+		int i = 0;
+		while(iterator.hasNext())
+		{
+			ItemStack stack = iterator.next();
+			if(stack.getItem() instanceof ArmorItem armor && predicate.test(armor))
+			{
+				i++;
+			}
+		}
+		return i >= 4;
+	}
+	
 	public static void tickDash(LivingEntity entity)
 	{
 		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
@@ -76,6 +117,18 @@ public class UnleashedUtil
 	{
 		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
 		cap.tick(entity);
+	}
+	
+	public static void spawnJellyfish(Player entity)
+	{
+		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
+		cap.spawnJellyfish(entity);
+	}
+	
+	public static void removeJellyfish(Player entity)
+	{
+		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
+		cap.removeJellyfish(entity);
 	}
 	
 	public static void setDashTick(LivingEntity entity, int tick)

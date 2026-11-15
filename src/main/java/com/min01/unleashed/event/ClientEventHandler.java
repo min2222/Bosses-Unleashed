@@ -4,7 +4,6 @@ import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.ModdedBossBar;
 import com.min01.unleashed.api.geom.JavaModelBaker;
 import com.min01.unleashed.api.geom.JavaModelUnbakedGeometry;
-import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -33,7 +32,6 @@ import com.min01.unleashed.item.model.HarvesterModel;
 import com.min01.unleashed.misc.UnleashedArmPoses;
 import com.min01.unleashed.particle.CelestialExplosionParticle;
 import com.min01.unleashed.particle.UnleashedParticles;
-import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.world.effects.CelestialFieldDimensionSpecialEffects;
 
 import net.minecraft.ChatFormatting;
@@ -64,9 +62,8 @@ public class ClientEventHandler
 	        });
 	    	ModdedBossBar.register(() -> UnleashedEntities.CELESTIAL_JELLYFISH.get(), "celestial_jellyfish_bossbar", "celestial_jellyfish_bossbar_frame", 140, 32, 15, 0, 7, 135.0F, ChatFormatting.AQUA);
 	    	ModdedBossBar.register(() -> UnleashedEntities.NOX.get(), "nox_bossbar", "nox_bossbar_frame", 141, 25, 22, 0, 7, 131.0F, ChatFormatting.RED);
-	    	BossMusicPlayer.register(UnleashedSounds.LUMINESCENCE.get());
-	    	JavaModelBaker.register("harvester", HarvesterModel::createBodyLayer);
 	    	JavaModelBaker.register("destroyer", DestroyerModel::createBodyLayer);
+	    	JavaModelBaker.register("harvester", HarvesterModel::createBodyLayer);
 		});
 	}
 	

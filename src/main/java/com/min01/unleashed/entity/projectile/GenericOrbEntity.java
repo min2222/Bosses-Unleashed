@@ -3,7 +3,6 @@ package com.min01.unleashed.entity.projectile;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.min01.unleashed.entity.ITrail;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +16,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 
-public class GenericOrbEntity extends ThrowableProjectile implements ITrail
+public class GenericOrbEntity extends ThrowableProjectile
 {
 	private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(GenericOrbEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 	private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(GenericOrbEntity.class, EntityDataSerializers.FLOAT);

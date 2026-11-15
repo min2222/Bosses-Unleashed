@@ -12,7 +12,7 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 	public CultistMeleeAttackGoal(CultistEntity mob) 
 	{
 		super(mob);
-		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 	
 	@Override
@@ -26,13 +26,13 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.isWithinMeleeAttackRange(this.mob.getTarget());
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 2.5F;
 	}
 	
 	@Override
 	public void run() 
 	{
-		if(this.mob.getTarget() != null && this.mob.isWithinMeleeAttackRange(this.mob.getTarget()))
+		if(this.mob.getTarget() != null && this.mob.distanceTo(this.mob.getTarget()) <= 2.5F)
 		{
 			this.mob.doHurtTarget(this.mob.getTarget());
 		}
@@ -45,7 +45,7 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 		{
 			return 20;
 		}
-		return 46;
+		return 36;
 	}
 	
 	@Override

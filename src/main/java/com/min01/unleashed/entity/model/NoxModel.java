@@ -4,6 +4,7 @@ import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.entity.animation.NoxAnimation;
 import com.min01.unleashed.entity.animation.NoxAnimation2;
 import com.min01.unleashed.entity.living.NoxEntity;
+import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -152,20 +153,18 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 	public void setupAnim(NoxEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 		boolean isPhase2 = entity.getPhase() >= 1;
 		this.weapon.visible = !isPhase2;
 		this.weapon2.visible = isPhase2;
 		
-		boolean playing = entity.isAnimationPlaying();
-		entity.blender.blend(playing, 3.0F);
-		
-		if(playing)
+		if(entity.isAnimationPlaying())
 		{
 			limbSwingAmount = 0.0F;
 		}
 		
 		float weight = 1.0F - Math.min(limbSwingAmount * 2.5F, 1.0F);
-		entity.idleAnimationState.animate(this, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
+		UnleashedClientUtil.animateIdle(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
 		this.animate(entity.dashAnimationState, isPhase2 ? NoxAnimation2.DASH_PHASE2 : NoxAnimation.DASH, ageInTicks);
 		this.animate(entity.swingAnimationState, isPhase2 ? NoxAnimation2.SWING_PHASE2 : NoxAnimation.SWING, ageInTicks);
 		this.animate(entity.hitCombo2AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO2_PHASE2 : NoxAnimation.HIT_COMBO2, ageInTicks);
@@ -179,9 +178,9 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 		this.animate(entity.phase2AnimationState, NoxAnimation.PHASE2, ageInTicks);
 		this.animate(entity.tornadoStartAnimationState, NoxAnimation2.TORNADO_START, ageInTicks);
 		this.animate(entity.tornadoSpinningAnimationState, NoxAnimation2.TORNADO_SPINNING, ageInTicks);
+		this.animate(entity.tornadoEndAnimationState, NoxAnimation2.TORNADO_END, ageInTicks);
+		this.animate(entity.deathAnimationState, NoxAnimation2.DEATH, ageInTicks);
 		this.animateWalk(isPhase2 ? NoxAnimation2.MOVE_PHASE2 : NoxAnimation.MOVE, limbSwing, limbSwingAmount, 2.5F, 2.5F);
-		
-		entity.blender.apply(this.root(), ageInTicks);
 	}
 
 	@Override

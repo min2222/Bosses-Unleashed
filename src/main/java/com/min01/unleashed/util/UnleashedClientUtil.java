@@ -3,76 +3,82 @@ package com.min01.unleashed.util;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
+import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.animation.AnimationDefinition;
+import net.minecraft.client.animation.KeyframeAnimations;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 public class UnleashedClientUtil 
 {
+	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
+	
 	public static boolean isFirstPersonPlayer(Entity entity)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
 		return entity.equals(minecraft.cameraEntity) && minecraft.options.getCameraType().isFirstPerson();
 	}
 	
-	public static void drawSphere(float radius, int latSegments, int lonSegments, float scrollSpeed, PoseStack stack, MultiBufferSource buffer, Vec3 color, float alpha, int light, RenderType renderType, double time, Vec3 center) 
+	public static void animateIdle(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float weight) 
 	{
-	    VertexConsumer vertexBuffer = buffer.getBuffer(renderType);
-	    Matrix4f matrix = stack.last().pose();
-	    float timeScroll = (float)(time * scrollSpeed);
-	    Vec3[][] ringPoints = new Vec3[latSegments + 1][lonSegments + 1];
-	    for(int lat = 0; lat <= latSegments; lat++) 
-	    {
-	        float theta = (float)(Math.PI * lat / latSegments);
-	        for(int lon = 0; lon <= lonSegments; lon++)
-	        {
-	            float phi = (float)(2 * Math.PI * lon / lonSegments);
-	            ringPoints[lat][lon] = sphericalToCartesian(radius, theta, phi).add(center);
-	        }
-	    }
-	    for(int lat = 0; lat < latSegments; lat++) 
-	    {
-	        for(int lon = 0; lon < lonSegments; lon++) 
-	        {
-	            Vec3 p0 = ringPoints[lat][lon];
-	            Vec3 p1 = ringPoints[lat][lon + 1];
-	            Vec3 p2 = ringPoints[lat + 1][lon + 1];
-	            Vec3 p3 = ringPoints[lat + 1][lon];
-	            float u0 = (float) lon / lonSegments;
-	            float u1 = (float)(lon + 1) / lonSegments;
-	            float v0 = (float) lat / latSegments + timeScroll;
-	            float v1 = (float)(lat + 1) / latSegments + timeScroll;
-	            addQuadWithUV(vertexBuffer, matrix, p0, p1, p2, p3, u0, u1, v0, v1, color, alpha, light);
-	        }
-	    }
+		animationState.updateTime(ageInTicks, 1.0F);
+		animationState.ifStarted(t -> 
+		{
+			KeyframeAnimations.animate(model, definition, animationState.getAccumulatedTime(), weight, ANIMATION_VECTOR_CACHE);
+		});
 	}
 	
-	public static void addQuadWithUV(VertexConsumer buffer, Matrix4f matrix, Vec3 v0, Vec3 v1, Vec3 v2, Vec3 v3, float u0, float u1, float v0uv, float v1uv, Vec3 color, float alpha, int light) 
-	{
-	    buffer.vertex(matrix, (float) v0.x, (float) v0.y, (float) v0.z).color((float) color.x, (float) color.y, (float) color.z, alpha).uv(u0, v0uv).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0, 1, 0).endVertex();
-	    buffer.vertex(matrix, (float) v1.x, (float) v1.y, (float) v1.z).color((float) color.x, (float) color.y, (float) color.z, alpha).uv(u1, v0uv).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0, 1, 0).endVertex();
-	    buffer.vertex(matrix, (float) v2.x, (float) v2.y, (float) v2.z).color((float) color.x, (float) color.y, (float) color.z, alpha).uv(u1, v1uv).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0, 1, 0).endVertex();
-	    buffer.vertex(matrix, (float) v3.x, (float) v3.y, (float) v3.z).color((float) color.x, (float) color.y, (float) color.z, alpha).uv(u0, v1uv).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0, 1, 0).endVertex();
-	}
+	//https://github.com/Binaris00/ElectroblobsWizardryRedux/blob/master/common/src/main/java/com/binaris/wizardry/client/particle/ParticleSphere.java
+    public static void drawSphere(PoseStack stack, BufferBuilder buffer, float radius, float latStep, float longStep, boolean inside, float r, float g, float b, float a) 
+    {
+        buffer.begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
+        
+        boolean goingUp = inside;
+        
+        buffer.vertex(stack.last().pose(), 0, goingUp ? -radius : radius, 0).color(r, g, b, a).endVertex();
+        
+        for(float longitude = -(float) Math.PI; longitude <= (float) Math.PI; longitude += longStep) 
+        {
+            for(float theta = (float) Math.PI / 2 - latStep; theta >= -(float) Math.PI / 2 + latStep; theta -= latStep)
+            {
+                float latitude = goingUp ? -theta : theta;
 
-	public static Vec3 sphericalToCartesian(float r, float theta, float phi) 
-	{
-	    float x = (float) (r * Math.sin(theta) * Math.cos(phi));
-	    float y = (float) (r * Math.cos(theta));
-	    float z = (float) (r * Math.sin(theta) * Math.sin(phi));
-	    return new Vec3(x, y, z);
-	}
+                float hRadius = radius * Mth.cos(latitude);
+                float vy = radius * Mth.sin(latitude);
+                float vx = hRadius * Mth.sin(longitude);
+                float vz = hRadius * Mth.cos(longitude);
+
+                buffer.vertex(stack.last().pose(), vx, vy, vz).color(r, g, b, a).endVertex();
+
+                vx = hRadius * Mth.sin(longitude + longStep);
+                vz = hRadius * Mth.cos(longitude + longStep);
+
+                buffer.vertex(stack.last().pose(), vx, vy, vz).color(r, g, b, a).endVertex();
+            }
+
+            buffer.vertex(stack.last().pose(), 0, goingUp ? radius : -radius, 0).color(r, g, b, a).endVertex();
+
+            goingUp = !goingUp;
+        }
+
+        BufferUploader.drawWithShader(buffer.end());
+    }
     
     public static void drawBox(AABB boundingBox, PoseStack stack, VertexConsumer consumer, Vector4f color, int light) 
     {

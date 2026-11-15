@@ -1,14 +1,15 @@
 package com.min01.unleashed.entity.renderer;
 
-import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
-import com.min01.unleashed.misc.UnleashedRenderType;
 import com.min01.unleashed.util.UnleashedClientUtil;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
 
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
@@ -24,10 +25,32 @@ public class CelestialExplosionRenderer extends EntityRenderer<CelestialExplosio
 	@Override
 	public void render(CelestialExplosionEntity pEntity, float pEntityYaw, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) 
 	{
-        float time = (Minecraft.getInstance().level.getGameTime() + pPartialTick) / 20.0F;
-        RenderType renderType = UnleashedRenderType.eyesFix(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/misc/white.png"));
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        
         pPoseStack.pushPose();
-        UnleashedClientUtil.drawSphere(pEntity.tickCount, 24, 24, 0.0F, pPoseStack, pBuffer, Vec3.fromRGB24(8364799), 1, pPackedLight, renderType, time, Vec3.ZERO);
+
+        RenderSystem.enableBlend();
+        RenderSystem.enableCull();
+        RenderSystem.enableDepthTest();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+
+        Vec3 color = Vec3.fromRGB24(8364799);
+        
+        float latStep = (float) Math.PI / 20;
+        float longStep = (float) Math.PI / 20;
+
+        float sphereRadius = 24.0F * (pEntity.tickCount + pPartialTick - 1) / 30;
+        float alpha = 0.8F * (1 - (pEntity.tickCount + pPartialTick - 1) / 30);
+
+        Tesselator tess = Tesselator.getInstance();
+        BufferBuilder buffer = tess.getBuilder();
+        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
+        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
+
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableCull();
+        RenderSystem.disableBlend();
+
         pPoseStack.popPose();
 	}
 

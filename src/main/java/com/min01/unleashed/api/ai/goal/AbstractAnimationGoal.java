@@ -73,10 +73,20 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     {
     	
     }
+    
+    public void resetDelay(int delay)
+    {
+    	this.delay = this.adjustedTickDelay(delay);
+    }
 
     public int getDelay()
     {
     	return 20;
+    }
+    
+    public int getPassedTick()
+    {
+    	return this.getDuration() - this.mob.getAnimationTick();
     }
     
     public abstract int getDuration();

@@ -1,24 +1,28 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import java.util.EnumSet;
 import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.living.NoxEntity.SwingType;
+import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 
+import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 {
-	public boolean dash;
 	public SwingType type = SwingType.SINGLE;
 	
 	public NoxSwingGoal(NoxEntity mob)
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 	
 	@Override
@@ -32,34 +36,49 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse()
 	{
-		return super.canUse() && this.mob.isWithinMeleeAttackRange(this.mob.getTarget());
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 3.5F;
 	}
 	
 	@Override
-	public void tick() 
+	public boolean requiresUpdateEveryTick()
 	{
-		if(this.type.test(this.mob.getAnimationTick(), this.getDuration()))
+		return true;
+	}
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
+		int passedTick = this.getPassedTick();
+		for(int[] hit : this.type.getTick())
 		{
-			if(!this.dash)
+			int startTick = hit[0];
+			int duration = hit[1];
+			if(passedTick == startTick)
 			{
-				UnleashedUtil.dashToward(this.mob, 0.5F, 0.0F);
-				this.dash = true;
+				UnleashedUtil.dashToward(this.mob, 1.0F, 0.0F);
+				this.mob.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
 			}
-			Vec3 pos = this.mob.modelPartPos.getPos("weapon");
-			if(this.mob.getPhase() > 0)
+			if(passedTick >= startTick && passedTick <= startTick + duration)
 			{
-				pos = this.mob.modelPartPos.getPos("weapon2");
+				Vec3 pos = this.mob.modelPartPos.getPos("weapon");
+				AABB aabb = new AABB(-1.0F, -1.0F, -1.0F, 1.0F, 1.0F, 1.0F).move(pos);
+				//debug;
+				UnleashedUtil.spawnParticle(this.mob.level, aabb);
+				
+				List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this.mob && !t.isAlliedTo(this.mob));
+				list.forEach(t -> 
+				{
+					this.mob.doHurtTarget(t);
+				});
 			}
-			float size = 2.5F;
-			List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, new AABB(-size, -size, -size, size, size, size).move(pos), t -> t != this.mob && !t.isAlliedTo(this.mob));
-			list.forEach(t -> 
+			else if(this.mob.getTarget() != null)
 			{
-				this.mob.doHurtTarget(t);
-			});
-		}
-		else
-		{
-			this.dash = false;
+				if(this.mob.distanceTo(this.mob.getTarget()) > 1.5F)
+				{
+					this.mob.lookAt(Anchor.EYES, this.mob.getTarget().getEyePosition());
+				}
+			}
 		}
 	}
 

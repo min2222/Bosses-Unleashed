@@ -20,10 +20,6 @@ import net.minecraft.world.level.storage.DimensionDataStorage;
 public class UnleashedSavedData extends SavedData
 {
 	public static final String NAME = "unleashed_data";
-	
-	private boolean isStarfield;
-	private boolean isJellyfishSpawned;
-	
 	private final Map<UUID, RespawnData> respawnData = new HashMap<>();
 	
     public static UnleashedSavedData get(Level level)
@@ -40,8 +36,6 @@ public class UnleashedSavedData extends SavedData
     public static UnleashedSavedData load(CompoundTag nbt) 
     {
     	UnleashedSavedData data = new UnleashedSavedData();
-    	data.setStarfield(nbt.getBoolean("isStarfield"));
-    	data.setJellyfishSpawned(nbt.getBoolean("isJellyfishSpawned"));
         ListTag list = nbt.getList("RespawnData", Tag.TAG_COMPOUND);
         for(int i = 0; i < list.size(); ++i) 
         {
@@ -56,8 +50,6 @@ public class UnleashedSavedData extends SavedData
 	@Override
 	public CompoundTag save(CompoundTag nbt)
 	{
-		nbt.putBoolean("isStarfield", this.isStarfield);
-		nbt.putBoolean("isJellyfishSpawned", this.isJellyfishSpawned);
 		ListTag list = new ListTag();
     	for(Map.Entry<UUID, RespawnData> entry : this.respawnData.entrySet())
     	{
@@ -68,28 +60,6 @@ public class UnleashedSavedData extends SavedData
     	}
     	nbt.put("RespawnData", list);
 		return nbt;
-	}
-	
-	public void setStarfield(boolean value)
-	{
-		this.isStarfield = value;
-		this.setDirty();
-	}
-	
-	public boolean isStarfield()
-	{
-		return this.isStarfield;
-	}
-	
-	public void setJellyfishSpawned(boolean value)
-	{
-		this.isJellyfishSpawned = value;
-		this.setDirty();
-	}
-	
-	public boolean isJellyfishSpawned()
-	{
-		return this.isJellyfishSpawned;
 	}
 
 	public void setRespawnData(UUID uuid, BlockPos prevPos, BlockPos respawnPos, ResourceKey<Level> prevDimension, ResourceKey<Level> respawnDimension)

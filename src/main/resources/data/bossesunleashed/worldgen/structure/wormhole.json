@@ -1,0 +1,7 @@
+{
+	"type": "bossesunleashed:wormhole",
+	"biomes": "#bossesunleashed:wormhole_spawnable",
+	"spawn_overrides": {
+	},
+	"step": "surface_structures"
+}

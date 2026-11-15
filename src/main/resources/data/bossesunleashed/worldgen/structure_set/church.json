@@ -1,0 +1,14 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 327582759,
+		"separation": 30,
+		"spacing": 40
+	},
+	"structures": [
+		{
+			"structure": "bossesunleashed:church",
+			"weight": 1
+		}
+	]
+}

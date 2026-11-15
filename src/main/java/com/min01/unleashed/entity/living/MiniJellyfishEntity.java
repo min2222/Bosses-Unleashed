@@ -5,6 +5,7 @@ import com.min01.unleashed.api.entity.MobClass;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
+import com.min01.unleashed.misc.UnleashedArmorMaterials;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.tags.DamageTypeTags;
@@ -43,6 +44,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
     @Override
     protected void registerGoals() 
     {
+    	super.registerGoals();
     	this.goalSelector.addGoal(0, new MiniJellyfishDashGoal(this));
     }
     
@@ -60,13 +62,18 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 		{
 			this.swimAnimationState.startIfStopped(this.tickCount);
 		}
-		if(this.getOwner() == null)
+		Player player = this.getOwner();
+		if(player == null || !player.isAlive())
 		{
 			this.discard();
 		}
 		else
 		{
-			Player player = this.getOwner();
+			if(!UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+			{
+				this.discard();
+				return;
+			}
 			LivingEntity lastHurtMob = player.getLastHurtMob();
 			LivingEntity lastHurtByMob = player.getLastHurtByMob();
 			if(lastHurtMob != null)

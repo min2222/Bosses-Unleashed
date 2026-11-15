@@ -134,6 +134,19 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    
+   	exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        forRepositories(fg.repository)
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 dependencies {
@@ -143,12 +156,18 @@ dependencies {
     // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
     // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-	compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4"))
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.4")) 
+	compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.5"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.5")) 
     {
-        jarJar.ranged(it, "[0.5.4,)")
+        jarJar.ranged(it, "[0.5.5,)")
     }
 	annotationProcessor "org.spongepowered:mixin:0.8.7:processor"
+	
+    //runtimeOnly fg.deobf("maven.modrinth:3URi5PhQ:OYhF4bvS")
+    
+    runtimeOnly fg.deobf("curse.maven:huge-structure-blocks-474114:8465155")
+    runtimeOnly fg.deobf("curse.maven:worldedit-225608:4586218")
+    runtimeOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
 	
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

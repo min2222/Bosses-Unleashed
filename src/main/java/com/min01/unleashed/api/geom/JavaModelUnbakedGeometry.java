@@ -27,6 +27,8 @@ public class JavaModelUnbakedGeometry extends SimpleUnbakedGeometry<JavaModelUnb
 		this.modelName = modelName;
 	}
 
+	//FIXME model invisible when launch game first time;
+	//manual f3 + T fix it;
 	@Override
 	protected void addQuads(IGeometryBakingContext context, IModelBuilder<?> modelBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ResourceLocation modelLocation)
 	{

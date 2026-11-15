@@ -21,7 +21,7 @@ import net.minecraft.world.item.ArmorItem;
 @Mixin(HumanoidArmorLayer.class)
 public class MixinHumanoidArmorLayer
 {
-	@WrapMethod(method = "renderModel(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/item/ArmorItem;Lnet/minecraft/client/model/Model;ZFFFLnet/minecraft/resources/ResourceLocation;)V")
+	@WrapMethod(method = "renderModel(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/item/ArmorItem;Lnet/minecraft/client/model/Model;ZFFFLnet/minecraft/resources/ResourceLocation;)V", remap = false)
 	private void bossesunleashed$renderModel(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, ArmorItem pArmorItem, Model pModel, boolean pWithGlint, float pRed, float pGreen, float pBlue, ResourceLocation armorResource, Operation<Void> original)
 	{
 		if(pArmorItem instanceof IGlowingArmor armor)

@@ -1,15 +1,20 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
 import com.min01.unleashed.entity.projectile.ArcanaOrbEntity;
+
+import net.minecraft.world.entity.ai.goal.Goal;
 
 public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<CultistShamanEntity>
 {
 	public CultistShamanRangedAttackGoal(CultistShamanEntity mob) 
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}
 	
 	@Override
@@ -22,7 +27,7 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) >= 4.0F && this.mob.distanceTo(this.mob.getTarget()) <= 10.0F;
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) >= 4.0F && this.mob.distanceTo(this.mob.getTarget()) <= 8.0F;
 	}
 	
 	@Override

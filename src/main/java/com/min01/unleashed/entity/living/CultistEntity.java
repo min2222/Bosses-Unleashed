@@ -9,6 +9,7 @@ import com.min01.unleashed.item.UnleashedItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -43,7 +44,7 @@ public class CultistEntity extends AbstractAnimatableMonster
         		.add(Attributes.MAX_HEALTH, 30.0F)
         		.add(Attributes.ATTACK_DAMAGE, 6.0F)
         		.add(Attributes.FOLLOW_RANGE, 32.0F)
-    			.add(Attributes.MOVEMENT_SPEED, 0.24F);
+    			.add(Attributes.MOVEMENT_SPEED, 0.2F);
     }
     
     @Override
@@ -51,7 +52,7 @@ public class CultistEntity extends AbstractAnimatableMonster
     {
     	super.registerGoals();
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
-    	this.goalSelector.addGoal(0, new LookAtTargetGoal<>(this));
+    	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new CultistMeleeAttackGoal(this));
     	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
     	this.goalSelector.addGoal(10, this.randomStrollGoal);
@@ -60,15 +61,63 @@ public class CultistEntity extends AbstractAnimatableMonster
     }
     
     @Override
-    public void tick() 
+    public void onAnimationStart(int animationState)
     {
-    	super.tick();
+		this.stopAllAnimationStates();
+    	if(animationState == 0)
+    	{
+    		this.idleAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 1)
+    	{
+    		this.swingAnimationState.startIfStopped(this.tickCount);
+    	}
+    	if(animationState == 2)
+    	{
+    		this.stabAnimationState.startIfStopped(this.tickCount);
+    	}
+    }
+    
+    @Override
+    public boolean onAnimationEnd(int animationState)
+    {
+    	if(!this.isAlive())
+    	{
+    		if(this.level.isClientSide)
+    		{
+        		this.stopAllAnimationStates();
+        		this.deathAnimationState.startIfStopped(this.tickCount);
+    		}
+    	}
+    	return super.onAnimationEnd(animationState);
+    }
+    
+    @Override
+    public void stopAllAnimationStates()
+    {
+    	this.idleAnimationState.stop();
+    	this.swingAnimationState.stop();
+    	this.stabAnimationState.stop();
+    }
+    
+    @Override
+    public void onAddedToWorld()
+    {
+    	super.onAddedToWorld();
     	if(this.level.isClientSide)
     	{
-    		this.idleAnimationState.updateWhen(!this.isAnimationPlaying() && this.isAlive(), this.tickCount);
-    		this.swingAnimationState.updateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
-    		this.stabAnimationState.updateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
-    		this.deathAnimationState.updateWhen(this.deathTime > 0, this.tickCount);
+    		this.idleAnimationState.startIfStopped(this.tickCount);
+    	}
+    }
+    
+    @Override
+    public void die(DamageSource pDamageSource)
+    {
+    	super.die(pDamageSource);
+    	if(this.level.isClientSide && !this.isAnimationPlaying())
+    	{
+    		this.stopAllAnimationStates();
+    		this.deathAnimationState.startIfStopped(this.tickCount);
     	}
     }
     

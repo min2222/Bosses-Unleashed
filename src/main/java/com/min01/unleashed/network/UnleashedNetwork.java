@@ -17,12 +17,10 @@ public class UnleashedNetwork
 	public static void registerMessages()
 	{
 		int id = 0;
-		CHANNEL.registerMessage(id++, UpdateAltarItemPacket.class, UpdateAltarItemPacket::write, UpdateAltarItemPacket::read, UpdateAltarItemPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateDashCapabilityPacket.class, UpdateDashCapabilityPacket::write, UpdateDashCapabilityPacket::read, UpdateDashCapabilityPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateJellyfishCapabilityPacket.class, UpdateJellyfishCapabilityPacket::write, UpdateJellyfishCapabilityPacket::read, UpdateJellyfishCapabilityPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateBossBarPacket.class, UpdateBossBarPacket::write, UpdateBossBarPacket::read, UpdateBossBarPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateModelPartPosPacket.class, UpdateModelPartPosPacket::write, UpdateModelPartPosPacket::read, UpdateModelPartPosPacket::handle);
-		CHANNEL.registerMessage(id++, UpdateStarfieldPacket.class, UpdateStarfieldPacket::write, UpdateStarfieldPacket::read, UpdateStarfieldPacket::handle);
 	}
 	
     public static <MSG> void sendToServer(MSG message) 

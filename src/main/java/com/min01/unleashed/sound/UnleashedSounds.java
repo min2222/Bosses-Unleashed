@@ -18,7 +18,11 @@ public class UnleashedSounds
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_EXPLOSION = registerSound("celestial_jellyfish_explosion");
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_REWIND = registerSound("celestial_jellyfish_rewind");
 	
+	public static final RegistryObject<SoundEvent> NOX_SMASH = registerSound("nox_smash");
+	public static final RegistryObject<SoundEvent> NOX_SWING = registerSound("nox_swing");
+	
 	public static final RegistryObject<SoundEvent> LUMINESCENCE = registerSound("luminescence");
+	public static final RegistryObject<SoundEvent> BLASPHEMY = registerSound("blasphemy");
 	
 	public static RegistryObject<SoundEvent> registerSound(String name) 
 	{

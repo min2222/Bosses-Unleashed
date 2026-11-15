@@ -25,11 +25,8 @@ import com.min01.unleashed.entity.projectile.CelestialBeamEntity;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.misc.UnleashedEntityDataSerializers;
-import com.min01.unleashed.network.UnleashedNetwork;
-import com.min01.unleashed.network.UpdateStarfieldPacket;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
-import com.min01.unleashed.world.UnleashedSavedData;
 import com.min01.unleashed.world.UnleashedWorlds;
 
 import net.minecraft.core.BlockPos;
@@ -243,7 +240,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
                 return false;
     		}
     		this.setShowEffect(false);
-    		this.setStarfield(true);
             this.bossEvent.setVisible(true);
         	this.bossEvent.setName(this.getDisplayName());
             this.setTeleportPos(this.findTeleportPos());
@@ -462,25 +458,10 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     @Override
     public void die(DamageSource pDamageSource)
     {
-    	if(!this.isClone())
-    	{
-    		this.setStarfield(false);
-    	}
     	if(this.getPhase() >= 3 || this.isClone())
     	{
         	super.die(pDamageSource);
     	}
-    }
-    
-    @Override
-    public void remove(RemovalReason pReason)
-    {
-    	if(!this.isClone() && pReason.shouldDestroy())
-    	{
-    		this.setStarfield(false);
-    		this.setJellyfishSpawned(false);
-    	}
-    	super.remove(pReason);
     }
     
     @Override
@@ -509,31 +490,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
         		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_TRANSFORM.get(), 2.0F, 1.0F);
     		}
     	}
-    }
-    
-    public void setJellyfishSpawned(boolean value)
-    {
-		if(!this.level.isClientSide && this.level.dimension() == UnleashedWorlds.CELESTIAL_FIELD)
-		{
-			UnleashedSavedData data = UnleashedSavedData.get(this.level);
-			if(data != null)
-			{
-				data.setJellyfishSpawned(value);
-			}
-		}
-    }
-    
-    public void setStarfield(boolean value)
-    {
-		if(!this.level.isClientSide && this.level.dimension() == UnleashedWorlds.CELESTIAL_FIELD)
-		{
-			UnleashedSavedData data = UnleashedSavedData.get(this.level);
-			if(data != null)
-			{
-				data.setStarfield(value);
-				UnleashedNetwork.sendToAll(new UpdateStarfieldPacket(value));	
-			}
-		}
     }
     
     public Vec3 findTeleportPos()
@@ -747,13 +703,13 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		{
 			return false;
 		}
-        return player != null && this.canAttack(player) && this.distanceTo(player) < 2500;
+        return IBossMusic.super.canHear(player);
 	}
 	
 	@Override
 	public BossMusic getBossMusic()
 	{
-		return BossMusicPlayer.BOSS_MUSICS.get(0);
+		return BossMusicPlayer.CELESTIAL_JELLYFISH_MUSIC;
 	}
     
     public void setShowEffect(boolean value)

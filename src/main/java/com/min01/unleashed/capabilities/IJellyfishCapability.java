@@ -19,4 +19,8 @@ public interface IJellyfishCapability extends ICapabilitySerializable<CompoundTa
 	void tick(Player player);
 	
 	void setJellyfishUUID(Optional<UUID> optional);
+
+	void spawnJellyfish(Player player);
+	
+	void removeJellyfish(Player player);
 }

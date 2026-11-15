@@ -1,0 +1,14 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 42312335,
+		"separation": 50,
+		"spacing": 100
+	},
+	"structures": [
+		{
+			"structure": "bossesunleashed:wormhole",
+			"weight": 1
+		}
+	]
+}

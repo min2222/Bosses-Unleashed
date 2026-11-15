@@ -17,7 +17,7 @@ public class NoxLayer extends GlowingLayer<NoxEntity, NoxModel>
 {
 	public NoxLayer(RenderLayerParent<NoxEntity, NoxModel> renderer, ResourceLocation texture) 
 	{
-		super(renderer, texture);
+		super(renderer, texture, 0.8F);
 	}
 	
 	@Override

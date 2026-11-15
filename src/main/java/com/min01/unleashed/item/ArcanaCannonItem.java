@@ -38,7 +38,7 @@ public class ArcanaCannonItem extends TooltipItem
 		orb.setDamage(Math.min(time * 2, 10.0F));
 		orb.setSize(Math.min(time, 5.0F));
 		orb.setPos(pLivingEntity.getEyePosition());
-		orb.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 1.5F - Math.min(tick / 10.0F, 0.5F), 0.0F);
+		orb.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 1.0F - Math.min(tick / 10.0F, 0.5F), 0.0F);
 		pLevel.addFreshEntity(orb);
 		if(pLivingEntity instanceof Player player)
 		{

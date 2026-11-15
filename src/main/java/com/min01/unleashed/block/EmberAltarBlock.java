@@ -2,8 +2,6 @@ package com.min01.unleashed.block;
 
 import com.min01.unleashed.blockentity.EmberAltarBlockEntity;
 import com.min01.unleashed.misc.UnleashedTags;
-import com.min01.unleashed.network.UnleashedNetwork;
-import com.min01.unleashed.network.UpdateAltarItemPacket;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -87,10 +85,6 @@ public class EmberAltarBlock extends BaseEntityBlock implements SimpleWaterlogge
 		if(current.isEmpty() && stack.is(UnleashedTags.NOX_SUMMONABLE))
 		{
 			altar.setItem(stack.copyWithCount(1));
-			if(!pLevel.isClientSide)
-			{
-				UnleashedNetwork.sendToAll(new UpdateAltarItemPacket(stack.copyWithCount(1), pPos));
-			}
 			if(!pPlayer.getAbilities().instabuild)
 			{
 				stack.shrink(1);

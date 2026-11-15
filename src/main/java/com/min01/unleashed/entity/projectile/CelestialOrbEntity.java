@@ -2,6 +2,7 @@ package com.min01.unleashed.entity.projectile;
 
 import java.util.List;
 
+import com.min01.unleashed.api.client.TrailEffect;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -10,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -17,9 +19,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class CelestialOrbEntity extends GenericOrbEntity
 {
+    public final TrailEffect trail = new TrailEffect(0.4F, 3.0F);
 	private static final EntityDataAccessor<Boolean> IS_REWIND = SynchedEntityData.defineId(CelestialOrbEntity.class, EntityDataSerializers.BOOLEAN);
 	
 	public CelestialOrbEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
@@ -43,16 +47,6 @@ public class CelestialOrbEntity extends GenericOrbEntity
 	}
 	
 	@Override
-	public void handleEntityEvent(byte pId) 
-	{
-		super.handleEntityEvent(pId);
-		if(pId == 99)
-		{
-			this.level.addAlwaysVisibleParticle(UnleashedParticles.CELESTIAL_EXPLOSION.get(), this.getX(), this.getY() + 0.5F, this.getZ(), 0, 0, 0);
-		}
-	}
-	
-	@Override
 	protected void onHitEntity(EntityHitResult pResult) 
 	{
 		super.onHitEntity(pResult);
@@ -66,6 +60,11 @@ public class CelestialOrbEntity extends GenericOrbEntity
 	public void tick() 
 	{
 		super.tick();
+		if(this.level.isClientSide)
+		{
+            Vec3 oldPos = new Vec3(this.xOld, this.yOld + (this.getBbHeight() / 2), this.zOld);
+            this.trail.update(oldPos);
+		}
 		if(this.getOwner() instanceof CelestialJellyfishEntity jellyfish)
 		{
 			int type = jellyfish.getSkillType();
@@ -123,6 +122,10 @@ public class CelestialOrbEntity extends GenericOrbEntity
 		{
 			this.playSound(SoundEvents.GENERIC_EXPLODE);
 			this.level.broadcastEntityEvent(this, (byte) 99);
+			if(this.level instanceof ServerLevel serverLevel)
+			{
+				serverLevel.sendParticles(UnleashedParticles.CELESTIAL_EXPLOSION.get(), this.getX(), this.getY() + 0.5F, this.getZ(), 1, 0.0F, 0.0F, 0.0F, 0.0F);
+			}
 		}
 		if(this.tickCount >= 40)
 		{

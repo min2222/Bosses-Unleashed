@@ -39,10 +39,34 @@
 			}
 		]
 	},
+	"nox_smash": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/nox_smash",
+				"stream": true
+			}
+		]
+	},
+	"nox_swing": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/nox_swing",
+				"stream": true
+			}
+		]
+	},
 	"luminescence": {
 		"sounds": [
 			{
 				"name": "bossesunleashed:bgm/luminescence",
+				"stream": true
+			}
+		]
+	},
+	"blasphemy": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:bgm/blasphemy",
 				"stream": true
 			}
 		]

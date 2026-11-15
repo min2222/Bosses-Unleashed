@@ -4,18 +4,14 @@ import javax.annotation.Nullable;
 
 import org.joml.Matrix4f;
 
-import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.world.UnleashedClientData;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.math.Axis;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -24,14 +20,11 @@ import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffects
 {
-	private static final ResourceLocation NEBULA_LOCATION = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/environment/nebula.png");
-	
 	@Nullable
 	private VertexBuffer skyBuffer;
 	
@@ -68,7 +61,6 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 	{
 		Minecraft minecraft = Minecraft.getInstance();
 		FogRenderer.levelFogColor();
-		BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
 		RenderSystem.depthMask(false);
 		RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
 		ShaderInstance shaderinstance = RenderSystem.getShader();
@@ -81,22 +73,6 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 		poseStack.pushPose();
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		RenderSystem.setShader(GameRenderer::getPositionTexShader);
-		float f12 = 30.0F;
-
-		if(UnleashedClientData.IS_STARFIELD)
-		{
-			poseStack.pushPose();
-			poseStack.mulPose(Axis.YP.rotationDegrees(-180.0F));
-			poseStack.mulPose(Axis.XP.rotationDegrees(70.0F));
-			RenderSystem.setShaderTexture(0, NEBULA_LOCATION);
-			bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-			bufferbuilder.vertex(poseStack.last().pose(), -f12, 100.0F, -f12).uv(0.0F, 0.0F).endVertex();
-			bufferbuilder.vertex(poseStack.last().pose(), f12, 100.0F, -f12).uv(1.0F, 0.0F).endVertex();
-			bufferbuilder.vertex(poseStack.last().pose(), f12, 100.0F, f12).uv(1.0F, 1.0F).endVertex();
-			bufferbuilder.vertex(poseStack.last().pose(), -f12, 100.0F, f12).uv(0.0F, 1.0F).endVertex();
-			BufferUploader.drawWithShader(bufferbuilder.end());
-			poseStack.popPose();
-		}
 		
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		RenderSystem.disableBlend();
@@ -115,10 +91,8 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 			poseStack.popPose();
 		}
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		if(UnleashedClientData.IS_STARFIELD)
-		{
-			this.applyStarfield(poseStack, partialTick);
-		}
+		//TODO instead of manual field, check if jellyfish is in certain distance like IBossMusic
+		//this.applyStarfield(poseStack, partialTick);
 		RenderSystem.depthMask(true);
 		return true;
 	}

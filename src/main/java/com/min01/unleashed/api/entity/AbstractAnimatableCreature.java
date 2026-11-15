@@ -170,6 +170,16 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
     }
     
     @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey)
+    {
+    	super.onSyncedDataUpdated(pKey);
+    	if(pKey.equals(ANIMATION_STATE))
+    	{
+    		this.onAnimationStart(this.getAnimationState());
+    	}
+    }
+    
+    @Override
     protected void customServerAiStep() 
     {
     	super.customServerAiStep();
