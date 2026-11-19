@@ -4,6 +4,10 @@ import javax.annotation.Nullable;
 
 import org.joml.Matrix4f;
 
+import com.min01.unleashed.api.sound.BossMusicPlayer;
+import com.min01.unleashed.shader.ExtendedPostChain;
+import com.min01.unleashed.shader.UnleashedShaders;
+import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -17,6 +21,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.DimensionSpecialEffects;
+import net.minecraft.client.renderer.EffectInstance;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -92,26 +97,30 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 		}
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		//TODO instead of manual field, check if jellyfish is in certain distance like IBossMusic
-		//this.applyStarfield(poseStack, partialTick);
+		if(BossMusicPlayer.CURRENT != null && BossMusicPlayer.CURRENT.equals(BossMusicPlayer.CELESTIAL_JELLYFISH_MUSIC))
+		{
+			//TODO
+			if(BossMusicPlayer.CURRENT.isPlaying())
+			{
+				this.applyStarfield(poseStack, partialTick);
+			}
+		}
 		RenderSystem.depthMask(true);
 		return true;
 	}
-
-	//TODO
-	public void applyStarfield(PoseStack poseStack, float partialTick)
+	
+	private void applyStarfield(PoseStack stack, float partialTick)
 	{
-		/*Minecraft minecraft = Minecraft.getInstance();
+		Minecraft minecraft = Minecraft.getInstance();
 		ExtendedPostChain shaderChain = UnleashedShaders.getStarfield();
 		EffectInstance shader = shaderChain.getMainShader();
 
 		if(shader != null)
 		{
-			shader.safeGetUniform("iResolution").set(minecraft.getWindow().getWidth(), minecraft.getWindow().getHeight());
-			shader.safeGetUniform("InverseTransformMatrix").set(UnleashedClientUtil.getInverseTransformMatrix(new Matrix4f(), poseStack.last().pose()));
-			shader.safeGetUniform("iTime").set((((float) (minecraft.level.getGameTime() % 2400000)) + partialTick) / 20.0F);
-			shaderChain.process(frameTime);
+			shader.safeGetUniform("InverseTransformMatrix").set(UnleashedClientUtil.getInverseTransformMatrix(stack.last().pose()));
+			shaderChain.process(partialTick);
 			minecraft.getMainRenderTarget().bindWrite(false);
-		}*/
+		}
 	}
 	
 	private void createDarkSky()

@@ -1,6 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.util.ForceChunkManager;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -82,6 +84,12 @@ public class EventHandlerForge
         {
         	UnleashedUtil.removeJellyfish(player);
         }
+    }
+    
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event)
+    {
+    	ForceChunkManager.tick(event);
     }
 	
     @SubscribeEvent

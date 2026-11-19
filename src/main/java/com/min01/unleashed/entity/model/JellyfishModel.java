@@ -50,7 +50,7 @@ public class JellyfishModel extends HierarchicalModel<CelestialJellyfishEntity>
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.jellyfish, netHeadYaw, headPitch + 90.0F);
-		this.animateWalk(JellyfishAnimation.JELLYFISH_SWIM, limbSwing, limbSwingAmount, 3.5F, 3.5F);
+		this.animate(entity.swimAnimationState, JellyfishAnimation.JELLYFISH_SWIM, ageInTicks);
 	}
 	
 	@Override

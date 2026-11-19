@@ -65,9 +65,9 @@ public class ModelPartChain
         PoseStack poseStack = new PoseStack();
         Minecraft minecraft = Minecraft.getInstance();
         float partialTick = minecraft.getPartialTick();
-        double x = Mth.lerp((double)partialTick, entity.xOld, entity.getX());
-        double y = Mth.lerp((double)partialTick, entity.yOld, entity.getY());
-        double z = Mth.lerp((double)partialTick, entity.zOld, entity.getZ());
+        double x = Mth.lerp(partialTick, entity.xOld, entity.getX());
+        double y = Mth.lerp(partialTick, entity.yOld, entity.getY());
+        double z = Mth.lerp(partialTick, entity.zOld, entity.getZ());
     	poseStack.translate(x, y, z);
         Quaternionf quat = new Quaternionf().rotateXYZ(0.0F, (float) Math.toRadians(-yBodyRot + 180.0F), 0.0F);
         poseStack.mulPose(quat);

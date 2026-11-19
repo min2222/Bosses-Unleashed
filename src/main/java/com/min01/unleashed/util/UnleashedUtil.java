@@ -148,29 +148,6 @@ public class UnleashedUtil
 		return getDashTick(entity) > 0;
 	}
 	
-	public static void createSphereParticle(Level level, ParticleOptions particles, Vec3 pos, double velocity, int size)
-	{
-		RandomSource random = level.random;
-		for(int y = -size; y <= size; ++y) 
-		{
-			for(int x = -size; x <= size; ++x) 
-			{
-				for(int z = -size; z <= size; ++z) 
-				{
-					double xd = (double) x + (random.nextDouble() - random.nextDouble()) * 0.5D;
-					double yd = (double) y + (random.nextDouble() - random.nextDouble()) * 0.5D;
-					double zd = (double) z + (random.nextDouble() - random.nextDouble()) * 0.5D;
-					double magnitude = Math.sqrt(xd * xd + yd * yd + zd * zd) / velocity + random.nextGaussian() * 0.05D;
-					level.addAlwaysVisibleParticle(particles, pos.x, pos.y, pos.z, xd / magnitude, yd / magnitude, zd / magnitude);
-					if(y != -size && y != size && x != -size && x != size)
-					{
-						z += size * 2 - 1;
-					}
-				}
-			}
-		}
-	}
-	
 	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, LogicalSide side, Consumer<NetworkEvent.Context> consumer)
 	{
 		NetworkEvent.Context ctx = supplier.get();

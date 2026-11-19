@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class ArcanaOrbRenderer extends EntityRenderer<ArcanaOrbEntity>
 {
-	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/misc/trail.png");
+	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/particle/trail.png");
 	public final GenericOrbModel<ArcanaOrbEntity> model;
 	
 	public ArcanaOrbRenderer(Context pContext) 
@@ -39,7 +39,7 @@ public class ArcanaOrbRenderer extends EntityRenderer<ArcanaOrbEntity>
 		pPoseStack.pushPose();
 		pPoseStack.scale(size, size, size);
 		pPoseStack.mulPose(Axis.YP.rotationDegrees(yRot));
-        pPoseStack.mulPose(Axis.XN.rotationDegrees(xRot));
+		pPoseStack.mulPose(Axis.XN.rotationDegrees(xRot));
 		pPoseStack.translate(0.0F, 1.5F, 0.0F);
 		pPoseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
 		this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.eyes(this.getTextureLocation(pEntity))), pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);

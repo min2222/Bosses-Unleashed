@@ -23,6 +23,10 @@ public class NoxLayer extends GlowingLayer<NoxEntity, NoxModel>
 	@Override
 	public void render(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, NoxEntity pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) 
 	{
+		if(pLivingEntity.isAnimationPlaying(-1))
+		{
+			return;
+		}
 		if(pLivingEntity.getPhase() < 1)
 		{
 			super.render(pPoseStack, pBuffer, pPackedLight, pLivingEntity, pLimbSwing, pLimbSwingAmount, pPartialTicks, pAgeInTicks, pNetHeadYaw, pHeadPitch);

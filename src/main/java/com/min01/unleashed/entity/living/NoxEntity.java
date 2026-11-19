@@ -150,6 +150,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     public void onAnimationStart(int animationState)
     {
 		this.stopAllAnimationStates();
+    	if(animationState == -1)
+    	{
+    		this.idleAnimationState.startIfStopped(this.tickCount);
+    	}
     	if(animationState == 0)
     	{
     		this.idleAnimationState.startIfStopped(this.tickCount);
@@ -235,6 +239,12 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     @Override
     public boolean onAnimationEnd(int animationState) 
     {
+    	if(animationState == -1)
+    	{
+        	this.bossEvent.setVisible(true);
+    		this.setNoAi(false);
+    		return false;
+    	}
     	if(animationState == 8)
     	{
     		this.setAnimationState(9);
@@ -382,6 +392,14 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
         {
         	this.bossEvent.setName(this.getDisplayName());
         }
+    }
+    
+    public void spawn()
+    {
+    	this.setAnimationState(-1);
+    	this.setAnimationTick(30);
+    	this.bossEvent.setVisible(false);
+    	this.setNoAi(true);
     }
     
     public void setPhase(int value)

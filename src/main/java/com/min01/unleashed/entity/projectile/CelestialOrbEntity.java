@@ -23,8 +23,8 @@ import net.minecraft.world.phys.Vec3;
 
 public class CelestialOrbEntity extends GenericOrbEntity
 {
-    public final TrailEffect trail = new TrailEffect(0.4F, 3.0F);
 	private static final EntityDataAccessor<Boolean> IS_REWIND = SynchedEntityData.defineId(CelestialOrbEntity.class, EntityDataSerializers.BOOLEAN);
+    public final TrailEffect trail = new TrailEffect(1.0F, 4.0F);
 	
 	public CelestialOrbEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
 	{
@@ -65,77 +65,54 @@ public class CelestialOrbEntity extends GenericOrbEntity
             Vec3 oldPos = new Vec3(this.xOld, this.yOld + (this.getBbHeight() / 2), this.zOld);
             this.trail.update(oldPos);
 		}
-		if(this.getOwner() instanceof CelestialJellyfishEntity jellyfish)
+		Entity owner = this.getOwner();
+		if(owner == null || !owner.isAlive() || this.tickCount >= 300)
 		{
-			int type = jellyfish.getSkillType();
-			int tick = jellyfish.getAnimationTick();
-			float dist = UnleashedUtil.horizontalDistanceTo(this, jellyfish);
-			if(jellyfish.getPhase() == 1 && jellyfish.isAnimationPlaying(1))
+			this.discard();
+		}
+		if(owner instanceof CelestialJellyfishEntity jellyfish)
+		{
+			int animationTick = jellyfish.getAnimationTick();
+			//state 4 = rewind orb;
+			if(jellyfish.isAnimationPlaying(4))
 			{
-				this.setDeltaMovement(this.getDeltaMovement().scale(1.05F));
+				float dist = UnleashedUtil.horizontalDistanceTo(this, jellyfish);
 				if(dist <= 3.5F)
 				{
 					this.discard();
 				}
+				if(animationTick == 80)
+				{
+					this.setDeltaMovement(this.getDeltaMovement().scale(-(dist * 0.1F)).scale(0.3F));
+				}
+				//accelerate motion;
+				this.setDeltaMovement(this.getDeltaMovement().scale(1.05F));
 			}
-			else
+    		//state 3 = orb;
+			else if(!jellyfish.isAnimationPlaying(3) && this.tickCount >= 40)
 			{
-				if(type == 0)
-				{
-					if(this.isRewind())
-					{
-						this.setDeltaMovement(this.getDeltaMovement().scale(1.05F));
-						if(dist <= 3.5F)
-						{
-							this.discard();
-						}
-					}
-					else if(tick <= 100)
-					{
-						this.setDeltaMovement(this.getDeltaMovement().scale(-(dist * 0.05F)).scale(0.1F));
-						this.setRewind(true);
-					}
-					if(this.tickCount >= 300 || this.touchingUnloadedChunk())
-					{
-						this.discard();
-					}
-				}
-				else if(type == 1)
-				{
-					this.explode();
-				}
+				this.explode();
 			}
 		}
-		else
+		else if(this.tickCount >= 40)
 		{
 			this.explode();
-		}
-		if(this.getOwner() == null || this.getOwner().isRemoved())
-		{
-			this.discard();
 		}
 	}
 	
 	public void explode()
 	{
-		if(this.tickCount == 38)
+		this.playSound(SoundEvents.GENERIC_EXPLODE, 2.0F, 1.0F);
+		if(this.level instanceof ServerLevel serverLevel)
 		{
-			this.playSound(SoundEvents.GENERIC_EXPLODE);
-			this.level.broadcastEntityEvent(this, (byte) 99);
-			if(this.level instanceof ServerLevel serverLevel)
-			{
-				serverLevel.sendParticles(UnleashedParticles.CELESTIAL_EXPLOSION.get(), this.getX(), this.getY() + 0.5F, this.getZ(), 1, 0.0F, 0.0F, 0.0F, 0.0F);
-			}
+			serverLevel.sendParticles(UnleashedParticles.CELESTIAL_EXPLOSION.get(), this.getX(), this.getY() + 0.5F, this.getZ(), 1, 0.0F, 0.0F, 0.0F, 0.0F);
 		}
-		if(this.tickCount >= 40)
+		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getSize() * 1.5F), this::canExplode);
+		list.forEach(t ->
 		{
-			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getSize() * 1.5F), this::canExplode);
-			list.forEach(t ->
-			{
-				t.hurt(this.damageSources().indirectMagic(this, this.getOwner()), this.getDamage());
-			});
-			this.discard();
-		}
+			t.hurt(this.damageSources().indirectMagic(this, this.getOwner()), this.getDamage());
+		});
+		this.discard();
 	}
 	
 	public boolean canExplode(Entity entity)

@@ -4,11 +4,9 @@
 
 uniform sampler2D DiffuseSampler;
 uniform sampler2D DepthSampler;
-uniform sampler2D ImageSampler;
 
 uniform vec3 CamForward;
 
-uniform ivec2 iResolution;
 uniform vec2 OutSize;
 uniform float iTime;
 uniform float Scale;

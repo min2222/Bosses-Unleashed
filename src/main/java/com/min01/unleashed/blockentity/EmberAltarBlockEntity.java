@@ -6,7 +6,6 @@ import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.misc.UnleashedTags;
 import com.min01.unleashed.particle.UnleashedParticles;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -24,6 +23,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 {
 	private ItemStack stack = ItemStack.EMPTY;
 	private int animationTick;
+	private float alpha;
 	
 	public EmberAltarBlockEntity(BlockPos pPos, BlockState pBlockState)
 	{
@@ -37,21 +37,64 @@ public class EmberAltarBlockEntity extends BlockEntity
 		{
 			Vec3 vec3 = Vec3.atBottomCenterOf(pos.above());
 			altar.animationTick++;
-			if(altar.animationTick >= 20 && altar.animationTick % 10 == 0)
+			altar.alpha = Math.min(altar.alpha, 1.0F);
+			if(altar.animationTick == 50)
 			{
-				CameraShakeEntity.cameraShake(level, vec3, 60.0F, 0.1F, 0, 10);
+				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.MASTER);
 			}
-			if(altar.animationTick >= 100)
+			if(altar.animationTick >= 50 && altar.animationTick <= 60)
+			{
+				altar.alpha += 0.1F;
+				for(int i = 0; i < 5; i++)
+				{
+
+					double offsetX = (level.random.nextDouble() - level.random.nextDouble()) * 0.3F;
+					double offsetZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.3F;
+					
+					double motionX = (level.random.nextDouble() - level.random.nextDouble()) * 0.03F;
+					double motionY = level.random.nextDouble() * 0.2F;
+					double motionZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.03F;
+					
+					level.addAlwaysVisibleParticle(UnleashedParticles.ARCANA_FLAME.get(), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
+				}
+			}
+			if(altar.animationTick == 120)
+			{
+				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.MASTER);
+			}
+			if(altar.animationTick >= 120)
+			{
+				CameraShakeEntity.cameraShake(level, vec3, 40.0F, 0.08F, 0, 1);
+				for(int i = 0; i < 30; i++)
+				{
+					double offsetX = (level.random.nextDouble() - level.random.nextDouble()) * 0.5F;
+					double offsetZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.5F;
+					
+					double motionX = (level.random.nextDouble() - level.random.nextDouble()) * 0.05F;
+					double motionY = level.random.nextDouble() * 0.5F;
+					double motionZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.05F;
+					level.addAlwaysVisibleParticle(UnleashedParticles.ARCANA_FLAME.get(), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
+				}
+			}
+			if(altar.animationTick == 160)
 			{
 				NoxEntity nox = new NoxEntity(UnleashedEntities.NOX.get(), level);
 				nox.setPos(vec3);
-				UnleashedUtil.createSphereParticle(level, UnleashedParticles.ARCANA_FLAME.get(), vec3.add(0, 1.5F, 0), 0.5D, 4);
-				level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE, SoundSource.MASTER);
+				nox.spawn();
 				level.addFreshEntity(nox);
-				altar.setItem(ItemStack.EMPTY);
-				altar.animationTick = 0;
+			}
+			if(altar.animationTick >= 190)
+			{
+				altar.reset();
 			}
 		}
+	}
+	
+	public void reset()
+	{
+		this.setItem(ItemStack.EMPTY);
+		this.animationTick = 0;
+		this.alpha = 0.0F;
 	}
 	
 	@Override
@@ -79,6 +122,11 @@ public class EmberAltarBlockEntity extends BlockEntity
 	public int getAnimationTick()
 	{
 		return this.animationTick;
+	}
+	
+	public float getAlpha()
+	{
+		return this.alpha;
 	}
 	
 	@Override

@@ -26,12 +26,7 @@ public class UnleashedArmPoses
 		public void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm)
 		{
 			ItemStack stack = entity.getItemInHand(arm == HumanoidArm.LEFT ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-			boolean flag = true;
-			if(entity instanceof Player player)
-			{
-				flag = !player.getAbilities().flying;
-			}
-			if(entity.getDeltaMovement().y < -0.1F && CelestialJellyfishUmbrellaItem.isUnfolded(stack) && flag)
+			if(entity.getDeltaMovement().y < -0.1F && CelestialJellyfishUmbrellaItem.isUnfolded(stack) && (!(entity instanceof Player player) || !player.getAbilities().flying))
 			{
 				ModelPart armPart = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
 				armPart.xRot += Math.toRadians(-80.0F);

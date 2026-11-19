@@ -8,6 +8,7 @@ import com.min01.unleashed.util.UnleashedUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -22,6 +23,8 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BossesUnleashed.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandlerForge
 {
+	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/particle/trail.png");
+	
     @SubscribeEvent
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) 
     {
@@ -32,13 +35,14 @@ public class ClientEventHandlerForge
     public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) 
     {
     	Player player = event.getEntity();
+    	float partialTick = event.getPartialTick();
     	if(UnleashedUtil.isDash(player))
     	{
     		PoseStack stack = event.getPoseStack();
     		float yRot = Mth.rotLerp(event.getPartialTick(), player.yBodyRotO, player.yBodyRot);
     		stack.mulPose(Axis.YP.rotationDegrees(180.0F - yRot));
     		stack.mulPose(Axis.XP.rotationDegrees(-90.0F - player.getXRot()));
-    		stack.mulPose(Axis.YP.rotationDegrees((player.tickCount + event.getPartialTick()) * -75.0F));
+    		stack.mulPose(Axis.YP.rotationDegrees((player.tickCount + partialTick) * -75.0F));
     	}
     }
     

@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class ArcanaOrbEntity extends GenericOrbEntity
 {
-    public final TrailEffect trail = new TrailEffect(0.5F, 3.0F);
+    public final TrailEffect trail = new TrailEffect(0.5F, 4.0F);
     
 	public ArcanaOrbEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
 	{
@@ -46,7 +46,6 @@ public class ArcanaOrbEntity extends GenericOrbEntity
 		{
             Vec3 oldPos = new Vec3(this.xOld, this.yOld + (this.getBbHeight() / 2), this.zOld);
             this.trail.update(oldPos);
-            this.trail.setWidth(this.getSize() * 0.5F);
 		}
     }
 	

@@ -37,7 +37,7 @@ import net.minecraftforge.common.ToolActions;
 
 public class CelestialJellyfishUmbrellaItem extends SwordItem
 {
-	public final Multimap<Attribute, AttributeModifier> attributeModifiers;
+	private final Multimap<Attribute, AttributeModifier> attributeModifiers;
 	
 	public CelestialJellyfishUmbrellaItem()
 	{
@@ -51,15 +51,9 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	@Override
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
 	{
-		boolean isUnfolded = isUnfolded(pStack);
-		if(pIsSelected && isUnfolded)
+		if(pIsSelected && isUnfolded(pStack))
 		{
-			boolean flag = true;
-			if(pEntity instanceof Player player)
-			{
-				flag = !player.getAbilities().flying;
-			}
-			if(pEntity.getDeltaMovement().y < 0.0F && flag)
+			if(pEntity.getDeltaMovement().y < 0.0F && (!(pEntity instanceof Player player) || !player.getAbilities().flying))
 			{
 				pEntity.setDeltaMovement(pEntity.getDeltaMovement().multiply(1.0F, 0.3F, 1.0F));
 			}

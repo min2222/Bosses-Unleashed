@@ -9,7 +9,6 @@ import com.min01.unleashed.entity.living.MiniJellyfishEntity;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.projectile.ArcanaLaserEntity;
 import com.min01.unleashed.entity.projectile.ArcanaOrbEntity;
-import com.min01.unleashed.entity.projectile.CelestialBeamEntity;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 
@@ -31,13 +30,12 @@ public class UnleashedEntities
 	public static final RegistryObject<EntityType<CelestialJellyfishEntity>> CELESTIAL_JELLYFISH = registerEntity("celestial_jellyfish", createBuilder(CelestialJellyfishEntity::new, MobCategory.MONSTER).sized(0.875F, 0.5F).fireImmune());
 	
 	public static final RegistryObject<EntityType<CelestialOrbEntity>> CELESTIAL_ORB = registerEntity("celestial_orb", createBuilder(CelestialOrbEntity::new, MobCategory.MISC).fireImmune().sized(0.5F, 0.5F));
-	public static final RegistryObject<EntityType<CelestialBeamEntity>> CELESTIAL_BEAM = registerEntity("celestial_beam", createBuilder(CelestialBeamEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).updateInterval(1));
 	public static final RegistryObject<EntityType<CelestialExplosionEntity>> CELESTIAL_EXPLOSION = registerEntity("celestial_explosion", createBuilder(CelestialExplosionEntity::new, MobCategory.MISC).sized(5.0F, 5.0F));
 	public static final RegistryObject<EntityType<WormholeEntity>> WORMHOLE = registerEntity("wormhole", createBuilder(WormholeEntity::new, MobCategory.MISC).sized(3.0F, 3.0F));
 	
 	public static final RegistryObject<EntityType<NoxEntity>> NOX = registerEntity("nox", createBuilder(NoxEntity::new, MobCategory.MONSTER).fireImmune().sized(1.38F, 3.31F));
-	public static final RegistryObject<EntityType<ArcanaOrbEntity>> ARCANA_ORB = registerEntity("arcana_orb", createBuilder(ArcanaOrbEntity::new, MobCategory.MISC).fireImmune().sized(0.5F, 0.5F).clientTrackingRange(100));
-	public static final RegistryObject<EntityType<ArcanaLaserEntity>> ARCANA_LASER = registerEntity("arcana_laser", createBuilder(ArcanaLaserEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).updateInterval(1));
+	public static final RegistryObject<EntityType<ArcanaOrbEntity>> ARCANA_ORB = registerEntity("arcana_orb", createBuilder(ArcanaOrbEntity::new, MobCategory.MISC).fireImmune().sized(0.5F, 0.5F));
+	public static final RegistryObject<EntityType<ArcanaLaserEntity>> ARCANA_LASER = registerEntity("arcana_laser", createBuilder(ArcanaLaserEntity::new, MobCategory.MISC).sized(0.1F, 0.1F));
 	
 	public static final RegistryObject<EntityType<CultistEntity>> CULTIST = registerEntity("cultist", createBuilder(CultistEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F));
 	public static final RegistryObject<EntityType<CultistShamanEntity>> CULTIST_SHAMAN = registerEntity("cultist_shaman", createBuilder(CultistShamanEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F));

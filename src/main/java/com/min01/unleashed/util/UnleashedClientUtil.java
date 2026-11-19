@@ -2,7 +2,6 @@ package com.min01.unleashed.util;
 
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
@@ -28,6 +27,7 @@ import net.minecraft.world.phys.AABB;
 public class UnleashedClientUtil 
 {
 	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
+	public static final Matrix4f INVERSE_MAT = new Matrix4f();
 	
 	public static boolean isFirstPersonPlayer(Entity entity)
 	{
@@ -142,12 +142,12 @@ public class UnleashedClientUtil
         consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(color.x, color.y, color.z, color.w).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, -1.0F, 0.0F).endVertex();
     }
     
-	public static Matrix4f getInverseTransformMatrix(Matrix4f outMat, Matrix4f modelView)
+	public static Matrix4f getInverseTransformMatrix(Matrix4f modelView)
     {
-		return outMat.identity().mul(RenderSystem.getProjectionMatrix()).mul(modelView).invert();
+		return INVERSE_MAT.identity().mul(RenderSystem.getProjectionMatrix()).mul(modelView).invert();
     }
     
-    public static void drawQuad(PoseStack stack, VertexConsumer consumer, Vector2f size, Vector4f color, int light) 
+    public static void drawQuad(PoseStack stack, VertexConsumer consumer, float xSize, float ySize, float red, float green, float blue, float alpha, int light) 
     {
         float minU = 0;
         float minV = 0;
@@ -156,10 +156,10 @@ public class UnleashedClientUtil
         PoseStack.Pose pose = stack.last();
         Matrix4f matrix4f = pose.pose();
         Matrix3f matrix3f = pose.normal();
-        consumer.vertex(matrix4f, size.x, size.y, 0).color(color.x, color.y, color.z, color.w).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, size.x, -size.y, 0).color(color.x, color.y, color.z, color.w).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, -size.x, -size.y, 0).color(color.x, color.y, color.z, color.w).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, -size.x, size.y, 0).color(color.x, color.y, color.z, color.w).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
+        consumer.vertex(matrix4f, xSize, ySize, 0).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
+        consumer.vertex(matrix4f, xSize, -ySize, 0).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
+        consumer.vertex(matrix4f, -xSize, -ySize, 0).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
+        consumer.vertex(matrix4f, -xSize, ySize, 0).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
     }
     
 	public static void animateHead(ModelPart head, float netHeadYaw, float headPitch)

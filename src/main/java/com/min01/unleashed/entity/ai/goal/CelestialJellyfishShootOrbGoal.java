@@ -22,28 +22,30 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 	}
 	
 	@Override
-	public boolean canUse() 
+	public void start()
 	{
-		return super.canUse() && (this.mob.getSkillType() == 0 || this.mob.getSkillType() == 2);
+		super.start();
+		this.mob.setTeleportPos(this.mob.findTeleportPos());
+		this.mob.setAnimationState(3);
 	}
 	
 	@Override
 	public void tick() 
 	{
 		super.tick();
-		if(this.mob.getSkillType() == 2)
-		{
-			Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getXRot(), this.mob.getYHeadRot(), 0, 0, 1);
-			Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getXRot(), this.mob.getYHeadRot(), 0, 0, 3);
-			CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
-			orb.setDamage(35.0F);
-			orb.setSize(3.0F);
-			orb.setPos(lookPos);
-			orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 1.0F));
-			orb.setOwner(this.mob);
-			this.mob.level.addFreshEntity(orb);
-		}
-		else if(this.mob.getAnimationTick() > this.getDuration() - this.getDelay())
+		//TODO direct shoot
+		/*Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getXRot(), this.mob.getYHeadRot(), 0, 0, 1);
+		Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getXRot(), this.mob.getYHeadRot(), 0, 0, 3);
+		CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
+		orb.setDamage(35.0F);
+		orb.setSize(3.0F);
+		orb.setPos(lookPos);
+		orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 1.0F));
+		orb.setOwner(this.mob);
+		this.mob.level.addFreshEntity(orb);*/
+		//make sure teleport is finished;
+		//TODO remove manual variables;
+		if(this.getPassedTick() < this.getDelay() && this.getPassedTick() > 32)
 		{
 			this.xRot += 5 * this.dir;
 			this.yRot += 5;
@@ -72,7 +74,7 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 				orb.setDamage(35.0F);
 				orb.setSize(3.0F);
 				orb.setPos(lookPos);
-				orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 1.0F));
+				orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 0.8F));
 				orb.setOwner(this.mob);
 				this.mob.level.addFreshEntity(orb);
 			}
@@ -82,12 +84,10 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 	@Override
 	public void run()
 	{
-		if(this.mob.getSkillType() == 0)
-		{
-			CameraShakeEntity.cameraShake(this.mob.level, this.mob.position(), 100.0F, 0.1F, 0, 20);
-			this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 2.0F, 1.0F);
-			this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 2.0F, 1.0F);
-		}
+		CameraShakeEntity.cameraShake(this.mob.level, this.mob.position(), 100.0F, 0.1F, 0, 20);
+		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 2.0F, 1.0F);
+		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 2.0F, 1.0F);
+		this.mob.setAnimationState(4);
 	}
 	
 	@Override
@@ -97,19 +97,23 @@ public class CelestialJellyfishShootOrbGoal extends AbstractCelestialJellyfishGo
 		this.xRot = 0.0F;
 		this.yRot = 0.0F;
 		this.dir = 1;
-		this.mob.setTeleportPos(this.mob.findTeleportPos());
+		//close distance due to short deal time;
+		this.mob.setTeleportPos(this.mob.findTeleportPos(5, 10));
+		this.mob.setDealTime(true);
 	}
 
 	@Override
 	public int getDuration()
 	{
-		return 300;
+		//182 tick + 80 tick (4 sec)
+		return 262;
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return 200;
+		//150 tick + 32 tick (teleport time);
+		return 182;
 	}
 
 	@Override

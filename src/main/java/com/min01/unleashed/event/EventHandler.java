@@ -1,6 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.util.ForceChunkManager;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.living.CultistEntity;
@@ -8,6 +9,7 @@ import com.min01.unleashed.entity.living.CultistShamanEntity;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
 import com.min01.unleashed.entity.living.NoxEntity;
 
+import net.minecraftforge.common.world.ForgeChunkManager;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -20,7 +22,10 @@ public class EventHandler
 	@SubscribeEvent
 	public static void onFMLCommonSetup(FMLCommonSetupEvent event)
 	{
-
+		event.enqueueWork(() -> 
+		{
+			ForgeChunkManager.setForcedChunkLoadingCallback(BossesUnleashed.MODID, ForceChunkManager::removeAllTickets);
+		});
 	}
 	
     @SubscribeEvent

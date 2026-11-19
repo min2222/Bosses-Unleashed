@@ -53,6 +53,7 @@ public class ChurchStructure extends Structure
 
 		BlockPos center = chunkPos.getMiddleBlockPosition(0);
 		
+		//corner of church entrance, not full bounding box of church_top structure;
 		BlockPos pos1 = this.offsetPos(center, new BlockPos(13, 0, 45), rotation);
 		BlockPos pos2 = this.offsetPos(center, new BlockPos(-13, 0, 45), rotation);
 		BlockPos pos3 = this.offsetPos(center, new BlockPos(13, 0, 0), rotation);

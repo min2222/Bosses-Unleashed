@@ -3,6 +3,7 @@ package com.min01.unleashed.entity;
 import java.util.List;
 import java.util.Set;
 
+import com.min01.unleashed.api.util.ForceChunkManager;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.world.UnleashedSavedData;
 import com.min01.unleashed.world.UnleashedSavedData.RespawnData;
@@ -95,14 +96,18 @@ public class WormholeEntity extends Entity
 						t.teleportTo(server.getLevel(UnleashedWorlds.CELESTIAL_FIELD), blockPos.getX(), blockPos.getY(), blockPos.getZ(), Set.of(), t.getYRot(), t.getXRot());
 						serverPlayer.setRespawnPosition(UnleashedWorlds.CELESTIAL_FIELD, blockPos, serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), false);
 					}
+					//if player is alone in dimension;
 					if(this.level.players().isEmpty())
 					{
 						this.discard();
 					}
 					else
 					{
+						//otherwise mark wormhole as disappear;
 						this.setDisappear(true);
 					}
+					//for properly tick life time;
+					ForceChunkManager.addForceChunk(this, this.chunkPosition());
 				}
 			});
 		}

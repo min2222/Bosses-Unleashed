@@ -10,7 +10,6 @@ uniform mat4 ViewMatrix;
 
 uniform ivec2 iResolution;
 uniform vec2 OutSize;
-uniform float iTime;
 
 in vec2 texCoord;
 in vec4 near_4;

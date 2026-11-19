@@ -16,12 +16,12 @@ public class WormholePiece extends TemplateStructurePiece
 {
 	public WormholePiece(StructureTemplateManager pStructureTemplateManager, ResourceLocation pLocation, BlockPos pStartPos) 
 	{
-        super(UnleashedStructures.CHURCH_PIECE.get(), 0, pStructureTemplateManager, pLocation, pLocation.toString(), new StructurePlaceSettings(), pStartPos);
+        super(UnleashedStructures.WORMHOLE_PIECE.get(), 0, pStructureTemplateManager, pLocation, pLocation.toString(), new StructurePlaceSettings(), pStartPos);
 	}
 
 	public WormholePiece(StructureTemplateManager pStructureTemplateManager, CompoundTag pTag)
 	{
-		super(UnleashedStructures.CHURCH_PIECE.get(), pTag, pStructureTemplateManager, location -> 
+		super(UnleashedStructures.WORMHOLE_PIECE.get(), pTag, pStructureTemplateManager, location -> 
 		{
 			return new StructurePlaceSettings();
 		});

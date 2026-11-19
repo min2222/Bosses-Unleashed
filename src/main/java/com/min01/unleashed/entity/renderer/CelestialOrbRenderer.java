@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class CelestialOrbRenderer extends EntityRenderer<CelestialOrbEntity>
 {
-	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/misc/trail.png");
+	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/particle/trail.png");
 	public final GenericOrbModel<CelestialOrbEntity> model;
 	
 	public CelestialOrbRenderer(Context pContext) 

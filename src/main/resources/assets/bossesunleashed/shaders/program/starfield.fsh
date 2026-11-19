@@ -4,11 +4,6 @@
 
 uniform sampler2D DiffuseSampler;
 uniform sampler2D DepthSampler;
-uniform sampler2D ImageSampler;
-
-uniform ivec2 iResolution;
-uniform vec2 OutSize;
-uniform float iTime;
 
 in vec2 texCoord;
 in vec4 near_4;

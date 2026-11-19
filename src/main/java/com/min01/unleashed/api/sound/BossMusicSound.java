@@ -93,26 +93,4 @@ public class BossMusicSound extends AbstractTickableSoundInstance
     {
         this.stop();
     }
-
-    public void fadeOut()
-    {
-    	this.shouldPlay = false;
-    }
-
-    public void fadeIn() 
-    {
-    	this.shouldPlay = true;
-    }
-
-    public void cutIn() 
-    {
-    	this.shouldPlay = true;
-        this.volumeControl.setTimer(40);
-    }
-
-    public void cutOut()
-    {
-        this.shouldPlay = false;
-        this.volumeControl.setTimer(0);
-    }
 }

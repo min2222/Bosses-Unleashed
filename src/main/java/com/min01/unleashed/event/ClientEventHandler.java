@@ -12,6 +12,7 @@ import com.min01.unleashed.entity.model.CultistModel;
 import com.min01.unleashed.entity.model.CultistShamanModel;
 import com.min01.unleashed.entity.model.GenericOrbModel;
 import com.min01.unleashed.entity.model.JellyfishModel;
+import com.min01.unleashed.entity.model.MaskModel;
 import com.min01.unleashed.entity.model.MiniJellyfishModel;
 import com.min01.unleashed.entity.model.NoxModel;
 import com.min01.unleashed.entity.renderer.ArcanaOrbRenderer;
@@ -24,6 +25,7 @@ import com.min01.unleashed.entity.renderer.GenericBeamRenderer;
 import com.min01.unleashed.entity.renderer.MiniJellyfishRenderer;
 import com.min01.unleashed.entity.renderer.NoneRenderer;
 import com.min01.unleashed.entity.renderer.NoxRenderer;
+import com.min01.unleashed.entity.renderer.WormholeRenderer;
 import com.min01.unleashed.item.CelestialJellyfishUmbrellaItem;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.item.model.CelestialJellyfishArmorModel;
@@ -31,7 +33,9 @@ import com.min01.unleashed.item.model.DestroyerModel;
 import com.min01.unleashed.item.model.HarvesterModel;
 import com.min01.unleashed.misc.UnleashedArmPoses;
 import com.min01.unleashed.particle.CelestialExplosionParticle;
+import com.min01.unleashed.particle.GatherTrailParticle;
 import com.min01.unleashed.particle.UnleashedParticles;
+import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.world.effects.CelestialFieldDimensionSpecialEffects;
 
 import net.minecraft.ChatFormatting;
@@ -41,6 +45,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -80,10 +85,17 @@ public class ClientEventHandler
 	}
 	
 	@SubscribeEvent
+	public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event)
+	{
+		event.registerReloadListener(new UnleashedShaders());
+	}
+	
+	@SubscribeEvent
 	public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event)
 	{
 		event.registerSpriteSet(UnleashedParticles.CELESTIAL_EXPLOSION.get(), CelestialExplosionParticle.Provider::new);
 		event.registerSpriteSet(UnleashedParticles.ARCANA_FLAME.get(), FlameParticle.Provider::new);
+		event.registerSpriteSet(UnleashedParticles.GATHER_TRAIL.get(), GatherTrailParticle.Provider::new);
 	}
 	
     @SubscribeEvent
@@ -97,6 +109,7 @@ public class ClientEventHandler
     	event.registerLayerDefinition(CelestialJellyfishArmorModel.LAYER_LOCATION, CelestialJellyfishArmorModel::createBodyLayer);
 
     	event.registerLayerDefinition(NoxModel.LAYER_LOCATION, NoxModel::createBodyLayer);
+    	event.registerLayerDefinition(MaskModel.LAYER_LOCATION, MaskModel::createBodyLayer);
     	event.registerLayerDefinition(CultistModel.LAYER_LOCATION, CultistModel::createBodyLayer);
     	event.registerLayerDefinition(CultistShamanModel.LAYER_LOCATION, CultistShamanModel::createBodyLayer);
     	event.registerLayerDefinition(HarvesterModel.LAYER_LOCATION, HarvesterModel::createBodyLayer);
@@ -117,8 +130,7 @@ public class ClientEventHandler
     	event.registerEntityRenderer(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_JELLYFISH.get(), CelestialJellyfishRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_ORB.get(), CelestialOrbRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_BEAM.get(), pContext -> new GenericBeamRenderer<>(pContext, "celestial_beam"));
-    	event.registerEntityRenderer(UnleashedEntities.WORMHOLE.get(), NoneRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.WORMHOLE.get(), WormholeRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_EXPLOSION.get(), CelestialExplosionRenderer::new);
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);
