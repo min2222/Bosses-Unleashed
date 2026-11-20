@@ -2,7 +2,6 @@ package com.min01.unleashed.entity.projectile;
 
 import java.util.List;
 
-import com.min01.unleashed.api.client.TrailEffect;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -19,13 +18,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.Vec3;
 
 public class CelestialOrbEntity extends GenericOrbEntity
 {
 	private static final EntityDataAccessor<Boolean> IS_REWIND = SynchedEntityData.defineId(CelestialOrbEntity.class, EntityDataSerializers.BOOLEAN);
-    public final TrailEffect trail = new TrailEffect(1.0F, 4.0F);
-	
+
 	public CelestialOrbEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
@@ -60,11 +57,6 @@ public class CelestialOrbEntity extends GenericOrbEntity
 	public void tick() 
 	{
 		super.tick();
-		if(this.level.isClientSide)
-		{
-            Vec3 oldPos = new Vec3(this.xOld, this.yOld + (this.getBbHeight() / 2), this.zOld);
-            this.trail.update(oldPos);
-		}
 		Entity owner = this.getOwner();
 		if(owner == null || !owner.isAlive() || this.tickCount >= 300)
 		{

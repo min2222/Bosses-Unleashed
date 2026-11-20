@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 
 public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 {
@@ -26,7 +25,6 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 	public static final ResourceLocation PHASE2_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox_phase2.png");
 	public static final ResourceLocation ALPHA_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox_alpha.png");
 	public static final ResourceLocation LAYER_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox_layer.png");
-	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/particle/trail.png");
 	
 	public NoxRenderer(Context pContext) 
 	{
@@ -63,17 +61,6 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 		}
 		super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
 		ModelPartChain.setPos(pEntity, this.model.root);
-
-        float x = (float) Mth.lerp(pPartialTicks, pEntity.xOld, pEntity.getX());
-        float y = (float) Mth.lerp(pPartialTicks, pEntity.yOld, pEntity.getY());
-        float z = (float) Mth.lerp(pPartialTicks, pEntity.zOld, pEntity.getZ());
-        Vec3 color = Vec3.fromRGB24(0xff00d4);
-        Vec3 modelPos = pEntity.modelPartPos.getPos("eye");
-		pPoseStack.pushPose();
-		pEntity.trail.prepareRender(modelPos, pPartialTicks);
-        pPoseStack.translate(-x, -y, -z);
-        //TrailRenderer.render(pEntity.trail, pBuffer.getBuffer(RenderType.entityTranslucent(TRAIL_TEXTURE)), pPoseStack, TrailEffect.TrailOffsetFunction.FACE_CAMERA, false, (float) color.x, (float) color.y, (float) color.z, 1, LightTexture.FULL_BRIGHT);
-        pPoseStack.popPose();
 	}
 	
 	@Override

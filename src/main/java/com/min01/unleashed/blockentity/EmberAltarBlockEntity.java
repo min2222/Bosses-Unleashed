@@ -47,7 +47,6 @@ public class EmberAltarBlockEntity extends BlockEntity
 				altar.alpha += 0.1F;
 				for(int i = 0; i < 5; i++)
 				{
-
 					double offsetX = (level.random.nextDouble() - level.random.nextDouble()) * 0.3F;
 					double offsetZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.3F;
 					

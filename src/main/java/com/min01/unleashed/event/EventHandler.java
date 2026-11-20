@@ -9,9 +9,12 @@ import com.min01.unleashed.entity.living.CultistShamanEntity;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
 import com.min01.unleashed.entity.living.NoxEntity;
 
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.common.world.ForgeChunkManager;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -41,6 +44,7 @@ public class EventHandler
     @SubscribeEvent
     public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event)
     {
-    	
+    	event.register(UnleashedEntities.CULTIST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CultistEntity::checkCultistSpawnRules, Operation.AND);
+    	event.register(UnleashedEntities.CULTIST_SHAMAN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CultistEntity::checkCultistSpawnRules, Operation.AND);
     }
 }

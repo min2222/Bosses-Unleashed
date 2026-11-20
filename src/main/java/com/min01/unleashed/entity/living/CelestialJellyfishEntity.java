@@ -9,9 +9,6 @@ import javax.annotation.Nullable;
 import com.min01.unleashed.api.client.ModdedBossEvent;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
-import com.min01.unleashed.api.entity.MobClass;
-import com.min01.unleashed.api.entity.MoveProperty;
-import com.min01.unleashed.api.entity.MoveProperty.MoveState;
 import com.min01.unleashed.api.sound.BossMusic;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.sound.IBossMusic;
@@ -20,6 +17,7 @@ import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.WormholeEntity;
 import com.min01.unleashed.entity.ai.goal.CelestialJellyfishShootOrbGoal;
+import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
 import com.min01.unleashed.misc.UnleashedEntityDataSerializers;
 import com.min01.unleashed.sound.UnleashedSounds;
@@ -47,8 +45,11 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -81,6 +82,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 	{
 		super(pEntityType, pLevel);
 		this.noCulling = true;
+		this.moveControl = new FlyingMoveControl(this, 20, true);
 		this.bossEvent = new ModdedBossEvent(this);
     	this.bossEvent.setVisible(false);
 	}
@@ -101,8 +103,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     @Override
     protected void registerGoals() 
     {
-    	super.registerGoals();
-    	this.goalSelector.addGoal(1, this.randomStrollGoal);
+    	this.goalSelector.addGoal(1, new WaterAvoidingRandomFlyingGoal(this, 1.0F));
     	//TODO it doesn't use orb goal when dash goal is added;
     	//this.goalSelector.addGoal(0, new CelestialJellyfishDashGoal(this));
     	this.goalSelector.addGoal(0, new CelestialJellyfishShootOrbGoal(this));
@@ -136,9 +137,21 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     }
     
     @Override
-    public MoveProperty createMoveProperty()
+    public void travel(Vec3 pTravelVector)
     {
-    	return new MoveProperty.Builder().interval(MoveState.FLY, 20).build();
+    	if(this.isEffectiveAi())
+    	{
+    		this.moveRelative(1.0F, pTravelVector);
+    		this.move(MoverType.SELF, this.getDeltaMovement());
+    		this.setDeltaMovement(this.getDeltaMovement().scale(0.9F));
+    	}
+    	this.calculateEntityAnimation(true);
+    }
+    
+    @Override
+    protected PathNavigation createNavigation(Level pLevel)
+    {
+    	return new NoSpinFlyingPathNavigation(this, pLevel);
     }
     
 	@Override
@@ -223,12 +236,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			this.addDeltaMovement(new Vec3(0.0F, 0.001F, 0.0F));
     		}
     	}
-    }
-    
-    @Override
-    public MobClass getMobClass() 
-    {
-    	return MobClass.AIR;
     }
     
     @Override

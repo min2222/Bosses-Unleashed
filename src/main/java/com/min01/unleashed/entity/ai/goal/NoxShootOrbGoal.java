@@ -1,15 +1,20 @@
 package com.min01.unleashed.entity.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.projectile.ArcanaOrbEntity;
+
+import net.minecraft.world.entity.ai.goal.Goal;
 
 public class NoxShootOrbGoal extends AbstractAnimationGoal<NoxEntity>
 {
 	public NoxShootOrbGoal(NoxEntity mob) 
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}
 	
 	@Override
@@ -23,6 +28,12 @@ public class NoxShootOrbGoal extends AbstractAnimationGoal<NoxEntity>
 	public boolean canUse() 
 	{
 		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 20.0F && this.mob.distanceTo(this.mob.getTarget()) >= 6.0F;
+	}
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
 	}
 	
 	@Override

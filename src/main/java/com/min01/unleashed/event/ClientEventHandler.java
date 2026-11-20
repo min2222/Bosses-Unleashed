@@ -21,7 +21,6 @@ import com.min01.unleashed.entity.renderer.CelestialJellyfishRenderer;
 import com.min01.unleashed.entity.renderer.CelestialOrbRenderer;
 import com.min01.unleashed.entity.renderer.CultistRenderer;
 import com.min01.unleashed.entity.renderer.CultistShamanRenderer;
-import com.min01.unleashed.entity.renderer.GenericBeamRenderer;
 import com.min01.unleashed.entity.renderer.MiniJellyfishRenderer;
 import com.min01.unleashed.entity.renderer.NoneRenderer;
 import com.min01.unleashed.entity.renderer.NoxRenderer;
@@ -33,7 +32,7 @@ import com.min01.unleashed.item.model.DestroyerModel;
 import com.min01.unleashed.item.model.HarvesterModel;
 import com.min01.unleashed.misc.UnleashedArmPoses;
 import com.min01.unleashed.particle.CelestialExplosionParticle;
-import com.min01.unleashed.particle.GatherTrailParticle;
+import com.min01.unleashed.particle.DustPillarParticle;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.world.effects.CelestialFieldDimensionSpecialEffects;
@@ -95,7 +94,7 @@ public class ClientEventHandler
 	{
 		event.registerSpriteSet(UnleashedParticles.CELESTIAL_EXPLOSION.get(), CelestialExplosionParticle.Provider::new);
 		event.registerSpriteSet(UnleashedParticles.ARCANA_FLAME.get(), FlameParticle.Provider::new);
-		event.registerSpriteSet(UnleashedParticles.GATHER_TRAIL.get(), GatherTrailParticle.Provider::new);
+		event.registerSpecial(UnleashedParticles.DUST_PILLAR.get(), new DustPillarParticle.Provider());
 	}
 	
     @SubscribeEvent
@@ -135,7 +134,6 @@ public class ClientEventHandler
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.ARCANA_ORB.get(), ArcanaOrbRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.ARCANA_LASER.get(), pContext -> new GenericBeamRenderer<>(pContext, "arcana_laser"));
     	event.registerEntityRenderer(UnleashedEntities.CULTIST.get(), CultistRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanRenderer::new);
     }

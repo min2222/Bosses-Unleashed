@@ -30,7 +30,7 @@ displayName="Bosses Unleashed" #mandatory
 # A file name (in the root of the mod JAR) containing a logo for display
 #logoFile="examplemod.png" #optional
 # A text field displayed in the mod UI
-credits="Art by Supreme King of Cats & pepenau, Build by OAZA00, Sounds by vistelle, Animations by Grynn78782626, Directed by hite1207 & CRAZY_Goggalcon" #optional
+credits="Art by Supreme King of Cats & pepenau, Build by OAZA00, Sounds & Music by vistelle & Hanrang, Animations by Grynn78782626, Directed by hite1207 & CRAZY_Goggalcon" #optional
 # A text field displayed in the mod UI
 authors="min01" #optional
 # Display Test controls the display for your mod in the server connection screen

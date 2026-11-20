@@ -9,7 +9,6 @@ import com.min01.unleashed.entity.living.NoxEntity.SwingType;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 
-import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.AABB;
@@ -36,13 +35,7 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse()
 	{
-		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 3.5F;
-	}
-	
-	@Override
-	public boolean requiresUpdateEveryTick()
-	{
-		return true;
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 4.0F;
 	}
 	
 	@Override
@@ -54,17 +47,22 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 		{
 			int startTick = hit[0];
 			int duration = hit[1];
-			if(passedTick == startTick)
+			if(passedTick == startTick - 3)
 			{
-				UnleashedUtil.dashToward(this.mob, 1.0F, 0.0F);
+				double speed = 1.0F;
+				if(this.mob.getTarget() != null)
+				{
+					speed = UnleashedUtil.getSpeedToward(this.mob.position(), this.mob.getTarget().position());
+				}
+				UnleashedUtil.dashToward(this.mob, Math.min(speed, 4.0F), 0.0F);
 				this.mob.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
 			}
 			if(passedTick >= startTick && passedTick <= startTick + duration)
 			{
-				Vec3 pos = this.mob.modelPartPos.getPos("weapon");
-				AABB aabb = new AABB(-1.0F, -1.0F, -1.0F, 1.0F, 1.0F, 1.0F).move(pos);
+				Vec3 pos = this.mob.modelPartPos.getPos("eye");
+				AABB aabb = AABB.ofSize(pos, 3.0F, 3.0F, 3.0F);
 				//debug;
-				UnleashedUtil.spawnParticle(this.mob.level, aabb);
+				//UnleashedUtil.spawnDebugParticle(this.mob.level, aabb);
 				
 				List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this.mob && !t.isAlliedTo(this.mob));
 				list.forEach(t -> 
@@ -74,12 +72,15 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 			}
 			else if(this.mob.getTarget() != null)
 			{
-				if(this.mob.distanceTo(this.mob.getTarget()) > 1.5F)
-				{
-					this.mob.lookAt(Anchor.EYES, this.mob.getTarget().getEyePosition());
-				}
+				this.mob.lookAtTarget();
 			}
 		}
+	}
+	
+	@Override
+	public boolean requiresUpdateEveryTick()
+	{
+		return true;
 	}
 
 	@Override

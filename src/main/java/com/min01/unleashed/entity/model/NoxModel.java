@@ -165,7 +165,6 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 		
 		float weight = 1.0F - Math.min(limbSwingAmount * 2.5F, 1.0F);
 		UnleashedClientUtil.animateIdle(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
-		this.animate(entity.dashAnimationState, isPhase2 ? NoxAnimation2.DASH_PHASE2 : NoxAnimation.DASH, ageInTicks);
 		this.animate(entity.swingAnimationState, isPhase2 ? NoxAnimation2.SWING_PHASE2 : NoxAnimation.SWING, ageInTicks);
 		this.animate(entity.hitCombo2AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO2_PHASE2 : NoxAnimation.HIT_COMBO2, ageInTicks);
 		this.animate(entity.hitCombo3AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO3_PHASE2 : NoxAnimation.HIT_COMBO3, ageInTicks);

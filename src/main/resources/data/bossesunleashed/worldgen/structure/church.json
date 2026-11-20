@@ -1,6 +1,7 @@
 {
 	"type": "bossesunleashed:church",
 	"biomes": "minecraft:plains",
+	"step": "surface_structures",
 	"spawn_overrides": {
 		"monster": {
 			"bounding_box": "piece",
@@ -12,13 +13,12 @@
 					"maxCount": 1
 				},
 				{
-					"weight": 10,
+					"weight": 20,
 					"type": "bossesunleashed:cultist",
 					"minCount": 1,
 					"maxCount": 2
 				}
 			]
 		}
-	},
-	"step": "surface_structures"
+	}
 }

@@ -1,9 +1,9 @@
 package com.min01.unleashed.entity.living;
 
 import com.min01.unleashed.api.entity.AbstractOwnableCreature;
-import com.min01.unleashed.api.entity.MobClass;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
+import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.misc.UnleashedArmorMaterials;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -15,9 +15,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -30,6 +33,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 	{
 		super(pEntityType, pLevel);
 		this.noPhysics = true;
+		this.moveControl = new FlyingMoveControl(this, 20, true);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -44,8 +48,25 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
     @Override
     protected void registerGoals() 
     {
-    	super.registerGoals();
     	this.goalSelector.addGoal(0, new MiniJellyfishDashGoal(this));
+    }
+    
+    @Override
+    public void travel(Vec3 pTravelVector)
+    {
+    	if(this.isEffectiveAi())
+    	{
+    		this.moveRelative(1.0F, pTravelVector);
+    		this.move(MoverType.SELF, this.getDeltaMovement());
+    		this.setDeltaMovement(this.getDeltaMovement().scale(0.9F));
+    	}
+    	this.calculateEntityAnimation(true);
+    }
+    
+    @Override
+    protected PathNavigation createNavigation(Level pLevel)
+    {
+    	return new NoSpinFlyingPathNavigation(this, pLevel);
     }
     
     @Override
@@ -122,11 +143,5 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			return false;
 		}
 		return super.hurt(pSource, pAmount);
-	}
-
-	@Override
-	public MobClass getMobClass()
-	{
-		return MobClass.AIR;
 	}
 }

@@ -89,12 +89,12 @@ public class CultistModel extends HierarchicalModel<CultistEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 
-		float weight = 1.0F - Math.min(limbSwingAmount * 2.5F, 1.0F);
+		float weight = 1.0F - Math.min(limbSwingAmount * 3.5F, 1.0F);
 		UnleashedClientUtil.animateIdle(this, entity.idleAnimationState, CultistAnimation.IDLE, ageInTicks, weight);
 		this.animate(entity.swingAnimationState, CultistAnimation.SWING, ageInTicks);
 		this.animate(entity.stabAnimationState, CultistAnimation.STAB, ageInTicks);
 		this.animate(entity.deathAnimationState, CultistAnimation.DEATH, ageInTicks);
-		this.animateWalk(CultistAnimation.WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F);
+		this.animateWalk(CultistAnimation.WALK, limbSwing, limbSwingAmount, 3.5F, 3.5F);
 	}
 
 	@Override

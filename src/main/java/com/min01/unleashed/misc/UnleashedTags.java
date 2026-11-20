@@ -19,6 +19,8 @@ public class UnleashedTags
 	public static final TagKey<Item> EXPLOSION_IMMUNE = createItem("explosion_immune");
 	public static final TagKey<Item> NOX_SUMMONABLE = createItem("nox_summonable");
 	
+	public static final TagKey<Block> CULTIST_SPAWNABLE = createBlock("cultist_spawnable");
+	
 	public static final TagKey<Biome> WORMHOLE_SPAWNABLE = createBiome("wormhole_spawnable");
 	
 	public static TagKey<Item> createItem(String name) 

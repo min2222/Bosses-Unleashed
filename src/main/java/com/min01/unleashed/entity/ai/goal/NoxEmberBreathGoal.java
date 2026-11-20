@@ -1,13 +1,11 @@
 package com.min01.unleashed.entity.ai.goal;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
-import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
-import com.min01.unleashed.entity.projectile.ArcanaLaserEntity;
 
-public class NoxShootLaserGoal extends AbstractAnimationGoal<NoxEntity>
+public class NoxEmberBreathGoal extends AbstractAnimationGoal<NoxEntity>
 {
-	public NoxShootLaserGoal(NoxEntity mob) 
+	public NoxEmberBreathGoal(NoxEntity mob) 
 	{
 		super(mob);
 	}
@@ -38,13 +36,6 @@ public class NoxShootLaserGoal extends AbstractAnimationGoal<NoxEntity>
     	this.cooldown = this.mob.tickCount + this.getInterval();
 		this.mob.setAnimationState(8);
 		this.mob.setAnimationTick(100);
-		
-		ArcanaLaserEntity laser = new ArcanaLaserEntity(UnleashedEntities.ARCANA_LASER.get(), this.mob.level);
-		laser.setOwner(this.mob);
-		laser.setPos(this.mob.modelPartPos.getPos("groin"));
-		laser.setDamage(4.0F);
-		laser.setSize(0.35F);
-		this.mob.level.addFreshEntity(laser);
 	}
 
 	@Override

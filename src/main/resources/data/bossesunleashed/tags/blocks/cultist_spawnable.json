@@ -1,0 +1,11 @@
+{
+	"__comment": "every blocks that cultist able to spawn.",
+	"values": [
+		"minecraft:spruce_planks",
+		"minecraft:oak_wood",
+		"minecraft:stripped_spruce_wood",
+		"minecraft:stone_bricks",
+		"minecraft:polished_andesite",
+		"minecraft:cobblestone"
+	]
+}

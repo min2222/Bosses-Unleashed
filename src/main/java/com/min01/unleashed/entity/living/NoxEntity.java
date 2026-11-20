@@ -7,15 +7,17 @@ import javax.annotation.Nullable;
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.client.ModdedBossEvent;
-import com.min01.unleashed.api.client.TrailEffect;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.sound.BossMusic;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.sound.IBossMusic;
-import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
-import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
+import com.min01.unleashed.entity.ai.goal.NoxShootOrbGoal;
+import com.min01.unleashed.entity.ai.navigation.NoSpinGroundPathNavigation;
+import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -31,8 +33,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -45,10 +49,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
 
 	public final ModdedBossEvent bossEvent;
-    public final TrailEffect trail = new TrailEffect(1.0F, 3.0F);
 	
 	public final AnimationState idleAnimationState = new AnimationState();
-	public final AnimationState dashAnimationState = new AnimationState();
 	public final AnimationState swingAnimationState = new AnimationState();
 	public final AnimationState hitCombo2AnimationState = new AnimationState();
 	public final AnimationState hitCombo3AnimationState = new AnimationState();
@@ -67,15 +69,21 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
-		this.setPathfindingMalus(BlockPathTypes.UNPASSABLE_RAIL, 0.0F);
-		this.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, 0.0F);
-		this.setPathfindingMalus(BlockPathTypes.BLOCKED, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.LAVA, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DAMAGE_OTHER, 8.0F);
+        this.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, 8.0F);
+        this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.UNPASSABLE_RAIL, 0.0F);
+        this.setMaxUpStep(1.5F);
+        
 		this.bossEvent = new ModdedBossEvent(this);
 
 		this.modelPartPos.addPos("weapon", new Vec3(0.0F, 0.0F, -1.8F));
 		this.modelPartPos.addPos("weapon2", new Vec3(0.0F, 0.0F, -2.25F));
 		this.modelPartPos.addPos("groin", Vec3.ZERO);
-		this.modelPartPos.addPos("eye", new Vec3(0.0F, -1.0F, 0.0F));
+		this.modelPartPos.addPos("eye", Vec3.ZERO);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -93,13 +101,12 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     @Override
     protected void registerGoals()
     {
-    	super.registerGoals();
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
-    	//this.goalSelector.addGoal(0, new NoxDashGoal(this));
-    	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
-    	this.goalSelector.addGoal(0, new NoxSmashGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxShootOrbGoal(this));
+    	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 1.0F));
+    	//this.goalSelector.addGoal(0, new NoxSwingGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxSmashGoal(this));
+    	this.goalSelector.addGoal(0, new NoxShootOrbGoal(this));
     	//this.goalSelector.addGoal(0, new NoxShootLaserGoal(this));
     	//this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
     	//this.goalSelector.addGoal(0, new NoxPhase2Goal(this));
@@ -118,12 +125,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     public void tick() 
     {
     	super.tick();
-		if(this.level.isClientSide)
-		{
-            Vec3 modelPos = this.modelPartPos.getPos("eye");
-            this.trail.update(modelPos);
-		}
-		else
+		if(!this.level.isClientSide)
 		{
 			if(this.getTarget() instanceof Player)
 			{
@@ -134,11 +136,16 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	            this.level.broadcastEntityEvent(this, (byte) 100);
 			}
 		}
+		//smash attack;
+    	if(this.isAnimationPlaying(5))
+    	{
+    		this.yBodyRot = this.yHeadRot;
+    	}
     	if(this.isAnimationPlaying(12))
     	{
 			Vec3 pos = this.modelPartPos.getPos("weapon2");
 			float size = 2.5F;
-			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, new AABB(-size, -size, -size, size, size, size).move(pos), t -> t != this && !t.isAlliedTo(this));
+			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(pos, size, size, size), t -> t != this && !t.isAlliedTo(this));
 			list.forEach(t -> 
 			{
 				this.doHurtTarget(t);
@@ -157,10 +164,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	if(animationState == 0)
     	{
     		this.idleAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 1)
-    	{
-    		this.dashAnimationState.startIfStopped(this.tickCount);
     	}
     	if(animationState == 2)
     	{
@@ -220,7 +223,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     public void stopAllAnimationStates()
     {
     	this.idleAnimationState.stop();
-    	this.dashAnimationState.stop();
     	this.swingAnimationState.stop();
     	this.hitCombo2AnimationState.stop();
     	this.hitCombo3AnimationState.stop();
@@ -312,10 +314,32 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	return super.hurt(pSource, pAmount);
     }
     
-    @Override
+	@Override
     public void handleEntityEvent(byte pId)
     {
     	super.handleEntityEvent(pId);
+       	if(pId == 98)
+    	{
+    		Vec3 pos = this.modelPartPos.getPos("eye");
+			for(int i = 0; i < 100; i++)
+			{
+				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
+				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
+
+				this.level.addAlwaysVisibleParticle(new BlockParticleOption(UnleashedParticles.DUST_PILLAR.get(), this.level.getBlockState(BlockPos.containing(pos).below())), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, 0.0F, 0.0F, 0.0F);
+			}
+			
+			for(int i = 0; i < 30; i++)
+			{
+				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				
+				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				
+				this.level.addAlwaysVisibleParticle(UnleashedParticles.ARCANA_FLAME.get(), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, motionX, 0.0F, motionZ);
+			}
+    	}
     	if(pId == 99)
     	{
             BossMusicPlayer.play(this);
@@ -327,7 +351,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     }
     
     @Override
-    protected void tickDeath() 
+    protected void tickDeath()
     {
     	++this.deathTime;
     	if(this.deathTime >= 45 && !this.level.isClientSide() && !this.isRemoved()) 
@@ -341,6 +365,12 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	public BossMusic getBossMusic()
 	{
 		return BossMusicPlayer.NOX_MUSIC;
+	}
+	
+	@Override
+	protected PathNavigation createNavigation(Level pLevel)
+	{
+		return new NoSpinGroundPathNavigation(this, pLevel);
 	}
     
     @Override
@@ -414,10 +444,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     
     public static enum SwingType
     {
-    	SINGLE(23, 20, 40, 2, new int[][] {{6, 2}}),
-    	COMBO2(80, 25, 30, 3, new int[][] {{16, 2}, {60, 2}}),
-    	COMBO3(80, 25, 25, 4, new int[][] {{14, 4}, {30, 4}, {52, 4}}),
-    	COMBO4(100, 30, 20, 13, new int[][] {{14, 4}, {30, 4}, {52, 4}, {80, 4}});
+    	SINGLE(23, 20, 50, 2, new int[][] {{6, 2}}),
+    	COMBO2(80, 25, 45, 3, new int[][] {{16, 2}, {60, 3}}),
+    	COMBO3(80, 25, 35, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
+    	COMBO4(100, 30, 25, 13, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
     	
     	private final int duration;
     	private final int interval;

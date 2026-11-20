@@ -70,12 +70,12 @@ public class UnleashedUtil
 		});
 	}
 	
-	public static void spawnParticle(Level level, AABB aabb)
+	public static void spawnDebugParticle(Level level, AABB aabb)
 	{
-		spawnParticle(level, aabb, ParticleTypes.FLAME);
+		spawnDebugParticle(level, aabb, ParticleTypes.FLAME);
 	}
 	
-	public static void spawnParticle(Level level, AABB aabb, ParticleOptions particle)
+	public static void spawnDebugParticle(Level level, AABB aabb, ParticleOptions particle)
 	{
 		if(level instanceof ServerLevel serverLevel)
 		{
@@ -90,6 +90,12 @@ public class UnleashedUtil
 				}
 			}
 		}
+	}
+	
+	public static double getSpeedToward(Vec3 start, Vec3 end)
+	{
+		Vec3 dir = end.subtract(start);
+		return dir.horizontalDistance() / 2.0F;
 	}
 	
 	public static boolean isArmorFullset(Player player, Predicate<ArmorItem> predicate)

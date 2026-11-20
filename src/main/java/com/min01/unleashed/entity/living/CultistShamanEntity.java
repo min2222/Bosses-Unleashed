@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
@@ -43,13 +44,12 @@ public class CultistShamanEntity extends AbstractAnimatableMonster
     @Override
     public void registerGoals() 
     {
-    	super.registerGoals();
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new CultistShamanMeleeAttackGoal(this));
     	this.goalSelector.addGoal(0, new CultistShamanRangedAttackGoal(this));
     	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
-    	this.goalSelector.addGoal(10, this.randomStrollGoal);
+    	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 1.0F));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
