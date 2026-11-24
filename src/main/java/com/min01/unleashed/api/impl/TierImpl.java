@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 
+//copied from Tiers;
 public class TierImpl implements Tier 
 {
 	private final int level;

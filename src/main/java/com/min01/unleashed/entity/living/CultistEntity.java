@@ -12,7 +12,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -57,9 +56,9 @@ public class CultistEntity extends AbstractAnimatableMonster
     {
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
-    	this.goalSelector.addGoal(0, new CultistMeleeAttackGoal(this));
     	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
     	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 1.0F));
+    	this.goalSelector.addGoal(0, new CultistMeleeAttackGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
@@ -67,6 +66,10 @@ public class CultistEntity extends AbstractAnimatableMonster
     @Override
     public void onAnimationStart(int animationState)
     {
+		if(!this.isAlive())
+		{
+			return;
+		}
 		this.stopAllAnimationStates();
     	if(animationState == 0)
     	{
@@ -80,20 +83,6 @@ public class CultistEntity extends AbstractAnimatableMonster
     	{
     		this.stabAnimationState.startIfStopped(this.tickCount);
     	}
-    }
-    
-    @Override
-    public boolean onAnimationEnd(int animationState)
-    {
-    	if(!this.isAlive())
-    	{
-    		if(this.level.isClientSide)
-    		{
-        		this.stopAllAnimationStates();
-        		this.deathAnimationState.startIfStopped(this.tickCount);
-    		}
-    	}
-    	return super.onAnimationEnd(animationState);
     }
     
     @Override
@@ -115,13 +104,18 @@ public class CultistEntity extends AbstractAnimatableMonster
     }
     
     @Override
-    public void die(DamageSource pDamageSource)
+    protected void tickDeath() 
     {
-    	super.die(pDamageSource);
-    	if(this.level.isClientSide && !this.isAnimationPlaying())
+    	if(this.level.isClientSide)
     	{
     		this.stopAllAnimationStates();
     		this.deathAnimationState.startIfStopped(this.tickCount);
+    	}
+    	++this.deathTime;
+    	if(this.deathTime >= this.convertToTick(3.0F) && !this.level.isClientSide && !this.isRemoved())
+    	{
+    		this.level.broadcastEntityEvent(this, (byte) 60);
+    		this.remove(Entity.RemovalReason.KILLED);
     	}
     }
     
@@ -146,15 +140,4 @@ public class CultistEntity extends AbstractAnimatableMonster
 		BlockState below = pLevel.getBlockState(pPos.below());
 		return pLevel.getDifficulty() != Difficulty.PEACEFUL && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom) && !pLevel.canSeeSky(pPos) && below.is(UnleashedTags.CULTIST_SPAWNABLE);
 	}
-    
-    @Override
-    protected void tickDeath() 
-    {
-    	++this.deathTime;
-    	if(this.deathTime >= 60 && !this.level.isClientSide && !this.isRemoved())
-    	{
-    		this.level.broadcastEntityEvent(this, (byte) 60);
-    		this.remove(Entity.RemovalReason.KILLED);
-    	}
-    }
 }

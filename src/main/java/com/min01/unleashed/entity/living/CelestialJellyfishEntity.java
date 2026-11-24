@@ -16,14 +16,17 @@ import com.min01.unleashed.api.util.PositionTypes;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.WormholeEntity;
+import com.min01.unleashed.entity.ai.goal.CelestialJellyfishDashGoal;
 import com.min01.unleashed.entity.ai.goal.CelestialJellyfishShootOrbGoal;
 import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
+import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.misc.UnleashedEntityDataSerializers;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 import com.min01.unleashed.world.UnleashedWorlds;
 
+import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -55,12 +58,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Level.ExplosionInteraction;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialJellyfishEntity extends AbstractAnimatableMonster implements IBossMusic
 {
-	private static final EntityDataAccessor<Boolean> SHOW_WARNING = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> IS_VISIBLE = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> IS_CLONE = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> IS_VERTICAL = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
@@ -104,8 +107,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     protected void registerGoals() 
     {
     	this.goalSelector.addGoal(1, new WaterAvoidingRandomFlyingGoal(this, 1.0F));
-    	//TODO it doesn't use orb goal when dash goal is added;
-    	//this.goalSelector.addGoal(0, new CelestialJellyfishDashGoal(this));
+    	this.goalSelector.addGoal(0, new CelestialJellyfishDashGoal(this));
     	this.goalSelector.addGoal(0, new CelestialJellyfishShootOrbGoal(this));
     	//this.goalSelector.addGoal(0, new CelestialJellyfishCloneGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
@@ -123,7 +125,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     protected void defineSynchedData() 
     {
     	super.defineSynchedData();
-    	this.entityData.define(SHOW_WARNING, false);
     	this.entityData.define(IS_VISIBLE, true);
     	this.entityData.define(IS_CLONE, false);
     	this.entityData.define(IS_VERTICAL, false);
@@ -188,7 +189,8 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     		this.setEffectTick(this.getEffectTick() + amount);
     	}
 
-		if(this.getAnimationState() == 1)
+    	//transforming;
+		if(this.isAnimationPlaying(1))
 		{
 			CameraShakeEntity.cameraShake(this.level, this.position(), 30.0F, 0.01F, 0, 10);
 			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getEffectTick() * 0.1F), EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(t -> !(t instanceof CelestialJellyfishEntity) && !t.isAlliedTo(this)));
@@ -198,6 +200,35 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 				t.push(motion.x, motion.y, motion.z);
 			});
 		}
+    	
+    	//dash;
+    	if(this.isAnimationPlaying(2))
+    	{
+    		if(this.getAnimationTick() <= 10)
+    		{
+    			UnleashedUtil.lookAtDirection(this, Anchor.EYES);
+    			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.75F), t -> !(t instanceof CelestialJellyfishEntity) && !t.isAlliedTo(this));
+    			list.forEach(t -> 
+    			{
+    				this.doHurtTarget(t);
+    			});
+				Vec3 lookPos = UnleashedUtil.getViewVector(this.position(), 0.0F, this.getYHeadRot(), 0, 0, -15.0F);
+				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
+				orb.setDamage(35.0F);
+				orb.setSize(3.0F);
+				orb.setPos(lookPos);
+				orb.setOwner(this);
+				this.level.addFreshEntity(orb);
+    		}
+    		else if(this.getTarget() != null)
+    		{
+        		if(this.getAnimationTick() >= 20 && this.getAnimationTick() <= 40)
+        		{
+        			UnleashedUtil.syncBodyToHead(this);
+        			this.lookAtTarget();
+        		}
+    		}
+    	}
 		
 		if(this.getTarget() instanceof Player && this.getPhase() > 0)
 		{
@@ -221,11 +252,12 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			}
     		}
     		
-    		if(this.isVertical())
+    		if(this.isDealTime())
     		{
     			this.setYBodyRot(0.0F);
     			this.setYHeadRot(0.0F);
     			this.setYRot(0.0F);
+    			this.setXRot(0.0F);
     		}
     	}
     	else
@@ -259,6 +291,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
         	this.setPhase(1);
         	this.setScaleDir(-1);
 			this.setHealth(this.getMaxHealth());
+    		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 2.0F, 1.0F);
     	}
     	return super.onAnimationEnd(animationState);
     }
@@ -313,21 +346,16 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     }
     
     @Override
+    public void lookAtTarget()
+    {
+		this.lookAt(this.getTarget(), 30.0F, 0.0F);
+		this.getLookControl().setLookAt(this.getTarget(), 30.0F, 0.0F);
+    }
+    
+    @Override
     public boolean canCollideWith(Entity pEntity) 
     {
     	return false;
-    }
-    
-    @Override
-    protected void doPush(Entity pEntity) 
-    {
-    	
-    }
-    
-    @Override
-    public void push(Entity pEntity) 
-    {
-    	
     }
     
     @Override
@@ -349,11 +377,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			{
     				this.setPos(pos);
             		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 2.0F, 1.0F);
-            		//state 2 = dash;
-            		if(this.isAnimationPlaying(2))
-            		{
-        				this.setShowWarning(true);
-            		}
             		//state 3 = orb;
     				if(this.isAnimationPlaying(3))
     				{
@@ -466,18 +489,36 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     }
     
     @Override
+    public boolean removeWhenFarAway(double pDistanceToClosestPlayer)
+    {
+    	return false;
+    }
+    
+    @Override
+    protected SoundEvent getHurtSound(DamageSource pDamageSource) 
+    {
+    	return UnleashedSounds.CELESTIAL_JELLYFISH_HURT.get();
+    }
+    
+    @Override
+    protected SoundEvent getDeathSound() 
+    {
+    	return UnleashedSounds.CELESTIAL_JELLYFISH_HURT.get();
+    }
+    
+    @Override
+    protected float getSoundVolume() 
+    {
+    	return 1.5F;
+    }
+    
+    @Override
     public void die(DamageSource pDamageSource)
     {
     	if(this.getPhase() >= 3 || this.isClone())
     	{
         	super.die(pDamageSource);
     	}
-    }
-    
-    @Override
-    public boolean removeWhenFarAway(double pDistanceToClosestPlayer)
-    {
-    	return false;
     }
     
     @Override
@@ -499,55 +540,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
         		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_TRANSFORM.get(), 2.0F, 1.0F);
     		}
     	}
-    }
-    
-    public Vec3 findDashPos()
-    {
-		if(this.getTarget() != null)
-		{
-			this.setScaleDir(1);
-			this.setEffectTick(0);
-			float yRot = this.random.nextFloat() * 360.0F;
-			BlockPos groundPos = UnleashedUtil.getPosition(this.level, this.getTarget().position(), PositionTypes.GROUND).above();
-			Vec3 targetPos = Vec3.atBottomCenterOf(groundPos);
-			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(10, 20));
-		}
-		return Vec3.ZERO;
-    }
-    
-    public Vec3 findTeleportPos()
-    {
-    	return this.findTeleportPos(10, 20);
-    }
-    
-    public Vec3 findTeleportPos(int minDist, int maxDist)
-    {
-		if(this.getTarget() != null)
-		{
-			this.setScaleDir(1);
-			this.setEffectTick(0);
-			float yRot = this.random.nextFloat() * 360.0F;
-			return UnleashedUtil.getViewVector(this.getTarget().position().add(0.0F, 4.5F, 0.0F), 0.0F, this.getTarget().getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(minDist, maxDist));
-		}
-		return Vec3.ZERO;
-    }
-    
-    @Override
-    protected SoundEvent getHurtSound(DamageSource pDamageSource) 
-    {
-    	return UnleashedSounds.CELESTIAL_JELLYFISH_HURT.get();
-    }
-    
-    @Override
-    protected SoundEvent getDeathSound() 
-    {
-    	return UnleashedSounds.CELESTIAL_JELLYFISH_HURT.get();
-    }
-    
-    @Override
-    protected float getSoundVolume() 
-    {
-    	return 1.5F;
     }
     
     @Override
@@ -579,12 +571,47 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     {
     	return false;
     }
+    
+    @Override
+    public void setCustomName(@Nullable Component pName) 
+    {
+    	super.setCustomName(pName);
+    	this.bossEvent.setName(this.getDisplayName());
+    }
+
+    @Override
+    public void startSeenByPlayer(ServerPlayer pServerPlayer)
+    {
+        super.startSeenByPlayer(pServerPlayer);
+        if(!this.isClone())
+        {
+            this.bossEvent.addPlayer(pServerPlayer);
+        }
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer pServerPlayer)
+    {
+    	super.stopSeenByPlayer(pServerPlayer);
+    	this.bossEvent.removePlayer(pServerPlayer);
+    }
+    
+	@Override
+	protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos)
+	{
+
+	}
+    
+	@Override
+	public boolean onClimbable()
+	{
+		return false;
+	}
      
     @Override
     public void readAdditionalSaveData(CompoundTag pCompound) 
     {
     	super.readAdditionalSaveData(pCompound);
-    	this.setShowWarning(pCompound.getBoolean("ShowWarning"));
     	this.setVisible(pCompound.getBoolean("isVisible"));
     	this.setClone(pCompound.getBoolean("isClone"));
     	this.setVertical(pCompound.getBoolean("isVertical"));
@@ -609,7 +636,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     public void addAdditionalSaveData(CompoundTag pCompound)
     {
     	super.addAdditionalSaveData(pCompound);
-    	pCompound.putBoolean("ShowWarning", this.showWarning());
     	pCompound.putBoolean("isVisible", this.isVisible());
     	pCompound.putBoolean("isClone", this.isClone());
     	pCompound.putBoolean("isVertical", this.isVertical());
@@ -638,45 +664,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     {
     	return new Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z"));
     }
-    
-    @Override
-    public void setCustomName(@Nullable Component pName) 
-    {
-    	super.setCustomName(pName);
-    	this.bossEvent.setName(this.getDisplayName());
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer pServerPlayer)
-    {
-        super.startSeenByPlayer(pServerPlayer);
-        if(!this.isClone())
-        {
-            this.bossEvent.addPlayer(pServerPlayer);
-        }
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer pServerPlayer)
-    {
-    	super.stopSeenByPlayer(pServerPlayer);
-    	this.bossEvent.removePlayer(pServerPlayer);
-    }
-    
-	public void setOwner(CelestialJellyfishEntity owner)
-	{
-		this.entityData.set(OWNER_UUID, Optional.of(owner.getUUID()));
-	}
-	
-	@Nullable
-	public CelestialJellyfishEntity getOwner() 
-	{
-		if(this.entityData.get(OWNER_UUID).isPresent()) 
-		{
-			return (CelestialJellyfishEntity) UnleashedUtil.getEntityByUUID(this.level, this.entityData.get(OWNER_UUID).get());
-		}
-		return null;
-	}
 	
 	@Override
 	public boolean canHear(Player player)
@@ -694,15 +681,51 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		return BossMusicPlayer.CELESTIAL_JELLYFISH_MUSIC;
 	}
     
-    public void setShowWarning(boolean value)
+    public Vec3 findDashPos()
     {
-    	this.entityData.set(SHOW_WARNING, value);
+		if(this.getTarget() != null)
+		{
+			this.setScaleDir(1);
+			this.setEffectTick(0);
+			float yRot = this.random.nextFloat() * 360.0F;
+			BlockPos groundPos = UnleashedUtil.getPosition(this.level, this.getTarget().position(), PositionTypes.GROUND).above();
+			Vec3 targetPos = Vec3.atCenterOf(groundPos);
+			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(10, 20));
+		}
+		return Vec3.ZERO;
     }
     
-    public boolean showWarning()
+    public Vec3 findTeleportPos()
     {
-    	return this.entityData.get(SHOW_WARNING);
+    	return this.findTeleportPos(10, 20);
     }
+    
+    public Vec3 findTeleportPos(int minDist, int maxDist)
+    {
+		if(this.getTarget() != null)
+		{
+			this.setScaleDir(1);
+			this.setEffectTick(0);
+			float yRot = this.random.nextFloat() * 360.0F;
+			return UnleashedUtil.getViewVector(this.getTarget().position().add(0.0F, 4.5F, 0.0F), 0.0F, this.getTarget().getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(minDist, maxDist));
+		}
+		return Vec3.ZERO;
+    }
+    
+	public void setOwner(CelestialJellyfishEntity owner)
+	{
+		this.entityData.set(OWNER_UUID, Optional.of(owner.getUUID()));
+	}
+	
+	@Nullable
+	public CelestialJellyfishEntity getOwner() 
+	{
+		if(this.entityData.get(OWNER_UUID).isPresent()) 
+		{
+			return (CelestialJellyfishEntity) UnleashedUtil.getEntityByUUID(this.level, this.entityData.get(OWNER_UUID).get());
+		}
+		return null;
+	}
     
     public void setVisible(boolean value)
     {

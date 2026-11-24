@@ -7,6 +7,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 
+//copied from ArmorMaterials;
 public class ArmorMaterialImpl implements ArmorMaterial
 {
 	private final String name;

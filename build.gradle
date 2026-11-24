@@ -163,11 +163,8 @@ dependencies {
     }
 	annotationProcessor "org.spongepowered:mixin:0.8.7:processor"
 	
-    //runtimeOnly fg.deobf("maven.modrinth:3URi5PhQ:OYhF4bvS")
-    
     runtimeOnly fg.deobf("curse.maven:huge-structure-blocks-474114:8465155")
     runtimeOnly fg.deobf("curse.maven:worldedit-225608:4586218")
-    runtimeOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
 	
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

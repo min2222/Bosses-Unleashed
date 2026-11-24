@@ -7,7 +7,8 @@ import com.min01.unleashed.entity.living.CultistEntity;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
 import com.min01.unleashed.entity.living.NoxEntity;
-import com.min01.unleashed.entity.projectile.ArcanaOrbEntity;
+import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
+import com.min01.unleashed.entity.projectile.ArcanaFlamePillarEntity;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 
@@ -33,7 +34,8 @@ public class UnleashedEntities
 	public static final RegistryObject<EntityType<WormholeEntity>> WORMHOLE = registerEntity("wormhole", createBuilder(WormholeEntity::new, MobCategory.MISC).sized(3.0F, 3.0F));
 	
 	public static final RegistryObject<EntityType<NoxEntity>> NOX = registerEntity("nox", createBuilder(NoxEntity::new, MobCategory.MONSTER).fireImmune().sized(1.38F, 3.31F));
-	public static final RegistryObject<EntityType<ArcanaOrbEntity>> ARCANA_ORB = registerEntity("arcana_orb", createBuilder(ArcanaOrbEntity::new, MobCategory.MISC).fireImmune().sized(0.5F, 0.5F));
+	public static final RegistryObject<EntityType<ArcanaFireballEntity>> ARCANA_FIREBALL = registerEntity("arcana_fireball", createBuilder(ArcanaFireballEntity::new, MobCategory.MISC).fireImmune().sized(0.5F, 0.5F));
+	public static final RegistryObject<EntityType<ArcanaFlamePillarEntity>> ARCANA_FLAME_PILLAR = registerEntity("arcana_flame_pillar", createBuilder(ArcanaFlamePillarEntity::new, MobCategory.MISC).fireImmune().sized(1.5F, 0.1F));
 	
 	public static final RegistryObject<EntityType<CultistEntity>> CULTIST = registerEntity("cultist", createBuilder(CultistEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F));
 	public static final RegistryObject<EntityType<CultistShamanEntity>> CULTIST_SHAMAN = registerEntity("cultist_shaman", createBuilder(CultistShamanEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F));

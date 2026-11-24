@@ -1,5 +1,5 @@
 {
-	"__comment": "every blocks that cultist able to spawn.",
+	"comment": "every blocks that cultist able to spawn on.",
 	"values": [
 		"minecraft:spruce_planks",
 		"minecraft:oak_wood",

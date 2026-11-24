@@ -96,14 +96,14 @@ public class WormholeEntity extends Entity
 						t.teleportTo(server.getLevel(UnleashedWorlds.CELESTIAL_FIELD), blockPos.getX(), blockPos.getY(), blockPos.getZ(), Set.of(), t.getYRot(), t.getXRot());
 						serverPlayer.setRespawnPosition(UnleashedWorlds.CELESTIAL_FIELD, blockPos, serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), false);
 					}
-					//if player is alone in dimension;
+					//if player is alone in dimension, discard immediately;
 					if(this.level.players().isEmpty())
 					{
 						this.discard();
 					}
 					else
 					{
-						//otherwise mark wormhole as disappear;
+						//otherwise mark wormhole as a disappear;
 						this.setDisappear(true);
 					}
 					//for properly tick life time;

@@ -41,8 +41,18 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 			float yHeadRot = Mth.rotLerp(pPartialTicks, pEntity.yHeadRotO, pEntity.yHeadRot);
 			float yRot = yHeadRot - yBodyRot;
 			
-			float alpha = Math.max(pEntity.getAnimationTick() / 30.0F, 0.0F);
-			
+			int animationTick = pEntity.getAnimationTick();
+			float alpha = Math.max(animationTick / 120.0F, 0.0F);
+			//mask appear;
+			if(animationTick < 80 && animationTick >= 40)
+			{
+				alpha = Math.max(80.0F / 120.0F, 0.0F);
+			}
+			//body appear;
+			if(animationTick < 40)
+			{
+				alpha = Math.max(animationTick / 50.0F, 0.0F);
+			}
 			pPoseStack.pushPose();
 			pPoseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yRot));
 			pPoseStack.scale(-1.0F, -1.0F, 1.0F);

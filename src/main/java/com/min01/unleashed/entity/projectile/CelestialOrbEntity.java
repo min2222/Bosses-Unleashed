@@ -19,7 +19,7 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 
-public class CelestialOrbEntity extends GenericOrbEntity
+public class CelestialOrbEntity extends GenericProjectileEntity
 {
 	private static final EntityDataAccessor<Boolean> IS_REWIND = SynchedEntityData.defineId(CelestialOrbEntity.class, EntityDataSerializers.BOOLEAN);
 

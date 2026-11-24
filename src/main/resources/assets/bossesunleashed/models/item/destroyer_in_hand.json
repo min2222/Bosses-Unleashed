@@ -1,6 +1,6 @@
 {
 	"loader": "bossesunleashed:java_model",
-	"model": "destroyer",
+	"model": "bossesunleashed:destroyer",
 	"render_type": "cutout",
 	"textures": {
 		"texture": "bossesunleashed:item/nox"

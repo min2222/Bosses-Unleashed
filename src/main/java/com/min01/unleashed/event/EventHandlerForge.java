@@ -2,6 +2,7 @@ package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.util.ForceChunkManager;
+import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
@@ -10,6 +11,9 @@ import com.min01.unleashed.util.UnleashedUtil;
 import com.min01.unleashed.world.UnleashedWorlds;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -20,6 +24,7 @@ import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
@@ -116,6 +121,25 @@ public class EventHandlerForge
 			if(/*data != null && data.isJellyfishSpawned() && */event.getSource().getEntity() instanceof CelestialJellyfishEntity)
 			{
 				player.setRespawnPosition(UnleashedWorlds.CELESTIAL_FIELD, player.blockPosition(), player.getRespawnAngle(), player.isRespawnForced(), false);
+			}
+		}
+	}
+	
+	@SubscribeEvent
+	public static void onLivingHurt(LivingHurtEvent event)
+	{
+		LivingEntity entity = event.getEntity();
+		DamageSource source = event.getSource();
+		float amount = event.getAmount();
+		if(source.is(DamageTypeTags.IS_FIRE))
+		{
+			if(entity.hasEffect(UnleashedMobEffects.CURSE_OF_EMBER.get()))
+			{
+				MobEffectInstance instance = entity.getEffect(UnleashedMobEffects.CURSE_OF_EMBER.get());
+				//+ 1 since mob effect start from 0;
+				int amplifier = instance.getAmplifier() + 1;
+				//base amount + 10% of base amount per amplifier;
+				event.setAmount((float) (amount + UnleashedUtil.percent(amount, amplifier * 10.0F)));
 			}
 		}
 	}

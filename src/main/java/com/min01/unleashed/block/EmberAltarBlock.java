@@ -1,7 +1,7 @@
 package com.min01.unleashed.block;
 
 import com.min01.unleashed.blockentity.EmberAltarBlockEntity;
-import com.min01.unleashed.misc.UnleashedTags;
+import com.min01.unleashed.item.UnleashedItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -82,7 +82,8 @@ public class EmberAltarBlock extends BaseEntityBlock implements SimpleWaterlogge
 		ItemStack current = altar.getItem();
 		ItemStack stack = pPlayer.getItemInHand(pHand);
 
-		if(current.isEmpty() && stack.is(UnleashedTags.NOX_SUMMONABLE))
+		//only allow mask to prevent accidentally put other items;
+		if(current.isEmpty() && stack.is(UnleashedItems.MASK_OF_BLASPHEMY.get()))
 		{
 			altar.setItem(stack.copyWithCount(1));
 			if(!pPlayer.getAbilities().instabuild)

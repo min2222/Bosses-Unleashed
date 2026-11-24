@@ -1,7 +1,7 @@
 package com.min01.unleashed.entity.renderer;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.entity.model.GenericOrbModel;
+import com.min01.unleashed.entity.model.CubeModel;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.misc.UnleashedRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,12 +16,12 @@ import net.minecraft.util.Mth;
 
 public class CelestialOrbRenderer extends EntityRenderer<CelestialOrbEntity>
 {
-	public final GenericOrbModel<CelestialOrbEntity> model;
+	public final CubeModel<CelestialOrbEntity> model;
 	
 	public CelestialOrbRenderer(Context pContext) 
 	{
 		super(pContext);
-		this.model = new GenericOrbModel<>(pContext.bakeLayer(GenericOrbModel.LAYER_LOCATION));
+		this.model = new CubeModel<>(pContext.bakeLayer(CubeModel.LAYER_LOCATION));
 	}
 	
 	@Override

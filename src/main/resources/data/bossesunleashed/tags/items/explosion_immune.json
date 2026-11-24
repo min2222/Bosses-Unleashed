@@ -1,5 +1,5 @@
 {
-	"__comment": "all items that immune to explosion.",
+	"comment": "all items that immune to explosion.",
 	"values": [
 		"bossesunleashed:celestial_core",
 		"bossesunleashed:celestial_jelly",

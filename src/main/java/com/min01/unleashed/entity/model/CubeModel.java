@@ -16,14 +16,14 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
-public class GenericOrbModel<T extends Entity> extends EntityModel<T>
+public class CubeModel<T extends Entity> extends EntityModel<T>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "generic_orb"), "main");
-	public final ModelPart orb;
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "cube"), "main");
+	public final ModelPart cube;
 
-	public GenericOrbModel(ModelPart root) 
+	public CubeModel(ModelPart root) 
 	{
-		this.orb = root.getChild("orb");
+		this.cube = root.getChild("cube");
 	}
 
 	public static LayerDefinition createBodyLayer()
@@ -31,7 +31,7 @@ public class GenericOrbModel<T extends Entity> extends EntityModel<T>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		partdefinition.addOrReplaceChild("orb", CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, -5.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F))
+		partdefinition.addOrReplaceChild("cube", CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, -5.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 0).addBox(-4.0F, -7.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(-7.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 32, 32);
@@ -46,6 +46,6 @@ public class GenericOrbModel<T extends Entity> extends EntityModel<T>
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) 
 	{
-		orb.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		cube.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

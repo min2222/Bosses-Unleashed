@@ -19,7 +19,7 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 	public void tick() 
 	{
 		super.tick();
-		this.mob.lookAt(Anchor.EYES, this.mob.position().add(this.mob.getDeltaMovement().scale(100)));
+		UnleashedUtil.lookAtDirection(this.mob, Anchor.EYES);
 	}
 
 	@Override
@@ -31,12 +31,6 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 			this.mob.setDeltaMovement(motion);
 		}
 		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
-	}
-
-	@Override
-	public int getDuration()
-	{
-		return 20;
 	}
 	
 	@Override

@@ -1,11 +1,16 @@
 package com.min01.unleashed.api.geom;
 
+import java.util.Map;
 import java.util.function.Function;
 
+import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 
+import net.minecraft.client.model.geom.LayerDefinitions;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.Material;
@@ -20,24 +25,24 @@ import net.minecraftforge.client.model.geometry.SimpleUnbakedGeometry;
 
 public class JavaModelUnbakedGeometry extends SimpleUnbakedGeometry<JavaModelUnbakedGeometry>
 {
-	private final String modelName;
+	//copied from EntityModelSet;
+	//directly using Minecraft.getInstance().getEntityModels() doesn't work and throw IllegalArgumentException;
+	//not sure why but seems like order issue;
+	private Map<ModelLayerLocation, LayerDefinition> roots = ImmutableMap.of();
+	private final ModelLayerLocation layerLocation;
 
 	public JavaModelUnbakedGeometry(String modelName)
 	{
-		this.modelName = modelName;
+		this.roots = ImmutableMap.copyOf(LayerDefinitions.createRoots());
+		this.layerLocation = new ModelLayerLocation(ResourceLocation.parse(modelName), "main");
 	}
 
-	//FIXME model invisible when launch game first time;
-	//manual f3 + T fix it;
 	@Override
 	protected void addQuads(IGeometryBakingContext context, IModelBuilder<?> modelBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ResourceLocation modelLocation)
 	{
-		if(!JavaModelBaker.hasLayer(this.modelName))
-		{
-			return;
-		}
+		LayerDefinition layerDefinition = this.roots.get(this.layerLocation);
 		TextureAtlasSprite sprite = spriteGetter.apply(context.getMaterial("texture"));
-		for(BakedQuad quad : JavaModelBaker.bake(JavaModelBaker.getLayer(this.modelName).get(), sprite, modelState))
+		for(BakedQuad quad : JavaModelBaker.bake(layerDefinition.bakeRoot(), sprite, modelState))
 		{
 			modelBuilder.addUnculledFace(quad);
 		}

@@ -32,11 +32,13 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     	}
 		return false;
     }
-    
+
+    //if there is animation that supposed to play after this goal stopped (with onAnimationEnd);
+    //using isAnimationPlaying (tick > 0) make goal doesn't stop, since last execution is at tick == 2;
     @Override
     public boolean canContinueToUse() 
     {
-    	return this.mob.isAnimationPlaying();
+    	return this.mob.getAnimationTick() > 2;
     }
     
     @Override
@@ -46,11 +48,6 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     	this.mob.setAnimationTick(this.getDuration());
     	this.delay = this.adjustedTickDelay(this.getDelay());
     	this.stopNavigation();
-    }
-    
-    public void stopNavigation()
-    {
-    	this.mob.getNavigation().stop();
     }
 	
     @Override
@@ -74,6 +71,11 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     	
     }
     
+    public void stopNavigation()
+    {
+    	this.mob.getNavigation().stop();
+    }
+    
     public void resetDelay(int delay)
     {
     	this.delay = this.adjustedTickDelay(delay);
@@ -83,13 +85,24 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     {
     	return 20;
     }
+
+    public int getDuration()
+    {
+    	return 20;
+    }
+
+    public int getInterval()
+    {
+    	return 20;
+    }
     
     public int getPassedTick()
     {
     	return this.getDuration() - this.mob.getAnimationTick();
     }
     
-    public abstract int getDuration();
-
-    public abstract int getInterval();
+    public int convertToTick(float seconds)
+    {
+    	return (int) Math.round(seconds * 20);
+    }
 }

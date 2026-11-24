@@ -16,22 +16,27 @@ import net.minecraft.world.phys.Vec3;
 //https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/entity/effects/EntitySolarBeam.java
 public class Laser
 {
-    public static LaserHitResult raytrace(Level world, Vec3 from, Vec3 to, double radius, Predicate<? super Entity> predicate, Entity entity) 
+    public static LaserHitResult raytrace(Level world, Vec3 start, float xRot, float yRot, double length, double radius, Predicate<? super Entity> predicate, Entity entity) 
     {
-    	return raytrace(world, from, to, radius, predicate, false, entity);
+    	return raytrace(world, start, calculateEndPos(start, (float) Math.toRadians(-xRot), (float) Math.toRadians(yRot + 90.0F), length), radius, predicate, false, entity);
     }
     
-    public static LaserHitResult raytrace(Level world, Vec3 from, Vec3 to, double radius, Predicate<? super Entity> predicate, boolean ignoreBlocks, Entity entity) 
+    public static LaserHitResult raytrace(Level world, Vec3 start, Vec3 end, double radius, Predicate<? super Entity> predicate, Entity entity) 
     {
-    	BlockHitResult blockHit = world.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
-    	Vec3 collidePos = !ignoreBlocks ? blockHit.getLocation() : to;
+    	return raytrace(world, start, end, radius, predicate, false, entity);
+    }
+    
+    public static LaserHitResult raytrace(Level world, Vec3 start, Vec3 end, double radius, Predicate<? super Entity> predicate, boolean ignoreBlocks, Entity entity) 
+    {
+    	BlockHitResult blockHit = world.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
+    	Vec3 collidePos = !ignoreBlocks ? blockHit.getLocation() : end;
     	LaserHitResult result = new LaserHitResult(blockHit, collidePos);
-        List<LivingEntity> list = world.getEntitiesOfClass(LivingEntity.class, new AABB(from, result.collidePos).inflate(radius), predicate);
+        List<LivingEntity> list = world.getEntitiesOfClass(LivingEntity.class, new AABB(start, result.collidePos).inflate(radius), predicate);
         for(LivingEntity living : list)
         {
             AABB aabb = living.getBoundingBox().inflate(living.getPickRadius() + radius);
-            Optional<Vec3> hit = aabb.clip(from, to);
-            if(aabb.contains(from))
+            Optional<Vec3> hit = aabb.clip(start, end);
+            if(aabb.contains(start))
             {
                 result.addEntityHit(living);
             }
@@ -42,7 +47,12 @@ public class Laser
         }
         return result;
     }
-	
+    
+    public static Vec3 calculateEndPos(Vec3 pos, float xRot, float yRot, double radius)
+    {
+        return pos.add(radius * Math.cos(yRot) * Math.cos(xRot), radius * Math.sin(xRot), radius * Math.sin(yRot) * Math.cos(xRot));
+    }
+    
     public static class LaserHitResult
     {
     	public final List<LivingEntity> entities = new ArrayList<>();

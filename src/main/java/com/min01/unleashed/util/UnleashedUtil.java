@@ -69,12 +69,13 @@ public class UnleashedUtil
 			consumer.accept(level);
 		});
 	}
-	
+
 	public static void spawnDebugParticle(Level level, AABB aabb)
 	{
 		spawnDebugParticle(level, aabb, ParticleTypes.FLAME);
 	}
-	
+
+	//for visualize attack AABB;
 	public static void spawnDebugParticle(Level level, AABB aabb, ParticleOptions particle)
 	{
 		if(level instanceof ServerLevel serverLevel)
@@ -92,10 +93,17 @@ public class UnleashedUtil
 		}
 	}
 	
+	public static void syncBodyToHead(LivingEntity entity)
+	{
+		entity.yBodyRot = entity.yHeadRot;
+	}
+	
 	public static double getSpeedToward(Vec3 start, Vec3 end)
 	{
+		//why 2.2F?
+		//idk but it work perfectly somehow;
 		Vec3 dir = end.subtract(start);
-		return dir.horizontalDistance() / 2.0F;
+		return dir.horizontalDistance() / 2.2F;
 	}
 	
 	public static boolean isArmorFullset(Player player, Predicate<ArmorItem> predicate)

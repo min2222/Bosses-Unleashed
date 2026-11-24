@@ -3,6 +3,7 @@ package com.min01.unleashed;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
 import com.min01.unleashed.config.UnleashedConfig;
+import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.misc.UnleashedCreativeTabs;
@@ -31,6 +32,7 @@ public class BossesUnleashed
 		UnleashedCreativeTabs.CREATIVE_MODE_TAB.register(bus);
 		UnleashedItems.ITEMS.register(bus);
 		UnleashedEntities.ENTITY_TYPES.register(bus);
+		UnleashedMobEffects.MOB_EFFECTS.register(bus);
 		UnleashedEntityDataSerializers.SERIALIZERS.register(bus);
 		UnleashedParticles.PARTICLES.register(bus);
 		UnleashedSounds.SOUNDS.register(bus);

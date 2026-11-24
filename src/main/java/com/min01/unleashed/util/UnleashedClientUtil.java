@@ -34,8 +34,18 @@ public class UnleashedClientUtil
 		Minecraft minecraft = Minecraft.getInstance();
 		return entity.equals(minecraft.cameraEntity) && minecraft.options.getCameraType().isFirstPerson();
 	}
-	
-	public static void animateIdle(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float weight) 
+
+	//fix conflict with walk anim;
+	//if mob use multiple walk anim in different condition, pAnimationScaleFactor should be value of one that currently playing;
+	//idle animation use weight with this method to prevent idle anim playing;
+	//other animations use entity.isAnimationPlaying() check to prevent walk anim playing;
+	/*float limb = Math.min(limbSwingAmount * pAnimationScaleFactor, 1.0F);
+	float weight = 1.0F - limb;
+	if(entity.isAnimationPlaying())
+	{
+		limbSwingAmount = Math.max(limb - 1.0F, 0.0F);
+	}*/
+	public static void animate(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float weight) 
 	{
 		animationState.updateTime(ageInTicks, 1.0F);
 		animationState.ifStarted(t -> 

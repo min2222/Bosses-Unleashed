@@ -1,16 +1,12 @@
 package com.min01.unleashed.api.geom;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -21,31 +17,9 @@ import net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer;
 
 public class JavaModelBaker
 {
-	private static final Map<String, Supplier<LayerDefinition>> LAYERS = new HashMap<>();
-
-	public static void register(String name, Supplier<LayerDefinition> layer)
+	public static List<BakedQuad> bake(ModelPart root, TextureAtlasSprite sprite)
 	{
-		LAYERS.put(name, layer);
-	}
-
-	public static Supplier<LayerDefinition> getLayer(String name)
-	{
-		return LAYERS.get(name);
-	}
-
-	public static boolean hasLayer(String name)
-	{
-		return LAYERS.containsKey(name);
-	}
-	
-	public static List<BakedQuad> bake(LayerDefinition layer, TextureAtlasSprite sprite)
-	{
-		return bake(layer, sprite, BlockModelRotation.X0_Y0);
-	}
-
-	public static List<BakedQuad> bake(LayerDefinition layer, TextureAtlasSprite sprite, ModelState modelState)
-	{
-		return bake(layer.bakeRoot(), sprite, modelState);
+		return bake(root, sprite, BlockModelRotation.X0_Y0);
 	}
 
 	public static List<BakedQuad> bake(ModelPart root, TextureAtlasSprite sprite, ModelState modelState)

@@ -38,14 +38,15 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	public void tick()
 	{
 		super.tick();
-		if(this.getPassedTick() < 10)
+		UnleashedUtil.syncBodyToHead(this.mob);
+		if(this.getPassedTick() < this.convertToTick(0.5F))
 		{
 			if(this.mob.getTarget() != null)
 			{
 				this.mob.lookAtTarget();
 			}
 		}
-		if(this.getPassedTick() == 8)
+		if(this.getPassedTick() == this.convertToTick(0.2F))
 		{
 			double speed = 0.5F;
 			if(this.mob.getTarget() != null)
@@ -55,7 +56,8 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 			UnleashedUtil.dashToward(this.mob, Math.min(speed, 1.0F), 0.0F);
 		}
 	}
-	
+
+	//required for lookAtTarget ig?
 	@Override
 	public boolean requiresUpdateEveryTick()
 	{
@@ -87,13 +89,13 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public int getDuration()
 	{
-		return 38;
+		return this.convertToTick(1.875F);
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return 14;
+		return this.convertToTick(0.7F);
 	}
 
 	@Override

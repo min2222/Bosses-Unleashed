@@ -2,20 +2,19 @@ package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.ModdedBossBar;
-import com.min01.unleashed.api.geom.JavaModelBaker;
 import com.min01.unleashed.api.geom.JavaModelUnbakedGeometry;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
+import com.min01.unleashed.entity.model.CubeModel;
 import com.min01.unleashed.entity.model.CultistModel;
 import com.min01.unleashed.entity.model.CultistShamanModel;
-import com.min01.unleashed.entity.model.GenericOrbModel;
 import com.min01.unleashed.entity.model.JellyfishModel;
 import com.min01.unleashed.entity.model.MaskModel;
 import com.min01.unleashed.entity.model.MiniJellyfishModel;
 import com.min01.unleashed.entity.model.NoxModel;
-import com.min01.unleashed.entity.renderer.ArcanaOrbRenderer;
+import com.min01.unleashed.entity.renderer.ArcanaFireballRenderer;
 import com.min01.unleashed.entity.renderer.CelestialExplosionRenderer;
 import com.min01.unleashed.entity.renderer.CelestialJellyfishRenderer;
 import com.min01.unleashed.entity.renderer.CelestialOrbRenderer;
@@ -31,6 +30,7 @@ import com.min01.unleashed.item.model.CelestialJellyfishArmorModel;
 import com.min01.unleashed.item.model.DestroyerModel;
 import com.min01.unleashed.item.model.HarvesterModel;
 import com.min01.unleashed.misc.UnleashedArmPoses;
+import com.min01.unleashed.particle.ArcanaFlameParticle;
 import com.min01.unleashed.particle.CelestialExplosionParticle;
 import com.min01.unleashed.particle.DustPillarParticle;
 import com.min01.unleashed.particle.UnleashedParticles;
@@ -38,7 +38,6 @@ import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.world.effects.CelestialFieldDimensionSpecialEffects;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -66,8 +65,6 @@ public class ClientEventHandler
 	        });
 	    	ModdedBossBar.register(() -> UnleashedEntities.CELESTIAL_JELLYFISH.get(), "celestial_jellyfish_bossbar", "celestial_jellyfish_bossbar_frame", 140, 32, 15, 0, 7, 135.0F, ChatFormatting.AQUA);
 	    	ModdedBossBar.register(() -> UnleashedEntities.NOX.get(), "nox_bossbar", "nox_bossbar_frame", 141, 25, 22, 0, 7, 131.0F, ChatFormatting.RED);
-	    	JavaModelBaker.register("destroyer", DestroyerModel::createBodyLayer);
-	    	JavaModelBaker.register("harvester", HarvesterModel::createBodyLayer);
 		});
 	}
 	
@@ -93,14 +90,14 @@ public class ClientEventHandler
 	public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event)
 	{
 		event.registerSpriteSet(UnleashedParticles.CELESTIAL_EXPLOSION.get(), CelestialExplosionParticle.Provider::new);
-		event.registerSpriteSet(UnleashedParticles.ARCANA_FLAME.get(), FlameParticle.Provider::new);
+		event.registerSpriteSet(UnleashedParticles.ARCANA_FLAME.get(), ArcanaFlameParticle.Provider::new);
 		event.registerSpecial(UnleashedParticles.DUST_PILLAR.get(), new DustPillarParticle.Provider());
 	}
 	
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event)
     {
-    	event.registerLayerDefinition(GenericOrbModel.LAYER_LOCATION, GenericOrbModel::createBodyLayer);
+    	event.registerLayerDefinition(CubeModel.LAYER_LOCATION, CubeModel::createBodyLayer);
 
     	event.registerLayerDefinition(MiniJellyfishModel.LAYER_LOCATION, MiniJellyfishModel::createBodyLayer);
     	event.registerLayerDefinition(JellyfishModel.LAYER_LOCATION, JellyfishModel::createBodyLayer);
@@ -133,7 +130,8 @@ public class ClientEventHandler
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_EXPLOSION.get(), CelestialExplosionRenderer::new);
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.ARCANA_ORB.get(), ArcanaOrbRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.ARCANA_FIREBALL.get(), ArcanaFireballRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), NoneRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST.get(), CultistRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanRenderer::new);
     }

@@ -158,22 +158,28 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 		this.weapon.visible = !isPhase2;
 		this.weapon2.visible = isPhase2;
 		
-		if(entity.isAnimationPlaying())
+		if(entity.deathTime >= 20)
 		{
-			limbSwingAmount = 0.0F;
+			this.weapon2.visible = false;
 		}
 		
-		float weight = 1.0F - Math.min(limbSwingAmount * 2.5F, 1.0F);
-		UnleashedClientUtil.animateIdle(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
+		float limb = Math.min(limbSwingAmount * 2.5F, 1.0F);
+		float weight = 1.0F - limb;
+		if(entity.isAnimationPlaying())
+		{
+			limbSwingAmount = Math.max(limb - 1.0F, 0.0F);
+		}
+		
+		UnleashedClientUtil.animate(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
 		this.animate(entity.swingAnimationState, isPhase2 ? NoxAnimation2.SWING_PHASE2 : NoxAnimation.SWING, ageInTicks);
 		this.animate(entity.hitCombo2AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO2_PHASE2 : NoxAnimation.HIT_COMBO2, ageInTicks);
 		this.animate(entity.hitCombo3AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO3_PHASE2 : NoxAnimation.HIT_COMBO3, ageInTicks);
 		this.animate(entity.hitCombo4AnimationState, NoxAnimation2.HIT_COMBO4, ageInTicks);
 		this.animate(entity.smashAnimationState, NoxAnimation.SMASH, ageInTicks);
 		this.animate(entity.orbShootAnimationState, isPhase2 ? NoxAnimation2.ORB_SHOOT_PHASE2 : NoxAnimation.ORB_SHOOT, ageInTicks);
-		this.animate(entity.laserStartAnimationState, NoxAnimation2.LASER_START_PHASE2, ageInTicks);
-		this.animate(entity.laserShootingAnimationState, NoxAnimation2.LASER_SHOOTING_PHASE2, ageInTicks);
-		this.animate(entity.laserEndAnimationState, NoxAnimation2.LASER_END_PHASE2, ageInTicks);
+		this.animate(entity.laserStartAnimationState, isPhase2 ? NoxAnimation2.LASER_START_PHASE2 : NoxAnimation.LASER_START, ageInTicks);
+		this.animate(entity.laserShootingAnimationState, isPhase2 ? NoxAnimation2.LASER_SHOOTING_PHASE2 : NoxAnimation.LASER_SHOOTING, ageInTicks);
+		this.animate(entity.laserEndAnimationState, isPhase2 ? NoxAnimation2.LASER_END_PHASE2 : NoxAnimation.LASER_END, ageInTicks);
 		this.animate(entity.phase2AnimationState, NoxAnimation.PHASE2, ageInTicks);
 		this.animate(entity.tornadoStartAnimationState, NoxAnimation2.TORNADO_START, ageInTicks);
 		this.animate(entity.tornadoSpinningAnimationState, NoxAnimation2.TORNADO_SPINNING, ageInTicks);

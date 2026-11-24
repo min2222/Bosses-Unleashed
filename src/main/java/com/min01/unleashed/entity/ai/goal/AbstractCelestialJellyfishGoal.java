@@ -15,7 +15,7 @@ public abstract class AbstractCelestialJellyfishGoal extends AbstractAnimationGo
 	@Override
 	public boolean canUse()
 	{
-		if(this.mob.getPhase() <= 0 || !this.mob.isAlive() || !this.mob.getTeleportPos().equals(Vec3.ZERO))
+		if(this.mob.getPhase() <= 0 || !this.mob.getTeleportPos().equals(Vec3.ZERO) || this.mob.isDealTime() || this.mob.getPhase() >= 3)
 		{
 			return false;
 		}

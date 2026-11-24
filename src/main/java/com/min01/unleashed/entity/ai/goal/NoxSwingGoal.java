@@ -35,7 +35,7 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse()
 	{
-		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 4.0F;
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 6.0F;
 	}
 	
 	@Override
@@ -47,15 +47,22 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 		{
 			int startTick = hit[0];
 			int duration = hit[1];
-			if(passedTick == startTick - 3)
+			if(passedTick == startTick - 4)
 			{
 				double speed = 1.0F;
 				if(this.mob.getTarget() != null)
 				{
 					speed = UnleashedUtil.getSpeedToward(this.mob.position(), this.mob.getTarget().position());
 				}
-				UnleashedUtil.dashToward(this.mob, Math.min(speed, 4.0F), 0.0F);
+				UnleashedUtil.dashToward(this.mob, Math.min(speed, 3.0F), 0.0F);
 				this.mob.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
+			}
+			if(passedTick <= startTick)
+			{
+				if(this.mob.getTarget() != null)
+				{
+					this.mob.lookAtTarget();
+				}
 			}
 			if(passedTick >= startTick && passedTick <= startTick + duration)
 			{
@@ -70,13 +77,10 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 					this.mob.doHurtTarget(t);
 				});
 			}
-			else if(this.mob.getTarget() != null)
-			{
-				this.mob.lookAtTarget();
-			}
 		}
 	}
 	
+	//required for lookAtTarget ig?
 	@Override
 	public boolean requiresUpdateEveryTick()
 	{

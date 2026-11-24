@@ -17,7 +17,6 @@ public class UnleashedTags
 	public static final TagKey<EntityType<?>> NOX_CULTISTS = createEntityType("nox_cultists");
 	
 	public static final TagKey<Item> EXPLOSION_IMMUNE = createItem("explosion_immune");
-	public static final TagKey<Item> NOX_SUMMONABLE = createItem("nox_summonable");
 	
 	public static final TagKey<Block> CULTIST_SPAWNABLE = createBlock("cultist_spawnable");
 	

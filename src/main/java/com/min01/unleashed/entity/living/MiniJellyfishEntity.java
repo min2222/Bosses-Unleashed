@@ -3,11 +3,11 @@ package com.min01.unleashed.entity.living;
 import com.min01.unleashed.api.entity.AbstractOwnableCreature;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
-import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.misc.UnleashedArmorMaterials;
 import com.min01.unleashed.util.UnleashedUtil;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
@@ -20,9 +20,9 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
@@ -63,11 +63,17 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
     	this.calculateEntityAnimation(true);
     }
     
-    @Override
-    protected PathNavigation createNavigation(Level pLevel)
-    {
-    	return new NoSpinFlyingPathNavigation(this, pLevel);
-    }
+	@Override
+	protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos)
+	{
+
+	}
+    
+	@Override
+	public boolean onClimbable()
+	{
+		return false;
+	}
     
     @Override
     public boolean isPickable() 

@@ -33,7 +33,7 @@ public interface IAnimatable
 	
 	default boolean canMove()
 	{
-		return !this.isAnimationPlaying();
+		return true;
 	}
 	
 	default boolean canLook()
@@ -42,10 +42,15 @@ public interface IAnimatable
 	}
 
 	void setAnimationTick(int tick);
-
+	
 	int getAnimationTick();
 	
 	ModelPartPos getModelPartPos();
+	
+	default int convertToTick(float seconds)
+	{
+    	return (int) Math.round(seconds * 20);
+	}
 	
 	default void moveToTarget()
 	{

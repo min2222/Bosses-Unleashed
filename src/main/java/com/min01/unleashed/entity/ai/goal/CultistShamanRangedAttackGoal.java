@@ -5,7 +5,7 @@ import java.util.EnumSet;
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
-import com.min01.unleashed.entity.projectile.ArcanaOrbEntity;
+import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
 
 import net.minecraft.world.entity.ai.goal.Goal;
 
@@ -33,29 +33,18 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 	@Override
 	public void run() 
 	{
-		ArcanaOrbEntity orb = new ArcanaOrbEntity(UnleashedEntities.ARCANA_ORB.get(), this.mob.level);
-		orb.setOwner(this.mob);
-		orb.setDamage(8.0F);
-		orb.setPos(this.mob.getEyePosition());
-		orb.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.0F, 1.0F);
-		this.mob.level.addFreshEntity(orb);
-	}
-
-	@Override
-	public int getDuration() 
-	{
-		return 20;
+		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), this.mob.level);
+		fireball.setOwner(this.mob);
+		fireball.setDamage(8.0F);
+		fireball.setPos(this.mob.getEyePosition());
+		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.0F, 1.0F);
+		fireball.setSpawnPillar(false);
+		this.mob.level.addFreshEntity(fireball);
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return 12;
-	}
-
-	@Override
-	public int getInterval() 
-	{
-		return 20;
+		return this.convertToTick(0.6F);
 	}
 }

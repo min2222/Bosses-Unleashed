@@ -16,13 +16,13 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 
-public class GenericOrbEntity extends ThrowableProjectile
+public class GenericProjectileEntity extends ThrowableProjectile
 {
-	private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(GenericOrbEntity.class, EntityDataSerializers.OPTIONAL_UUID);
-	private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(GenericOrbEntity.class, EntityDataSerializers.FLOAT);
-	private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(GenericOrbEntity.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(GenericProjectileEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+	private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(GenericProjectileEntity.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(GenericProjectileEntity.class, EntityDataSerializers.FLOAT);
 	
-	public GenericOrbEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
+	public GenericProjectileEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
 	}

@@ -4,6 +4,8 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import org.joml.Quaternionf;
+
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.client.ModdedBossEvent;
@@ -11,12 +13,22 @@ import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.sound.BossMusic;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.sound.IBossMusic;
-import com.min01.unleashed.entity.ai.goal.NoxShootOrbGoal;
+import com.min01.unleashed.api.util.Laser;
+import com.min01.unleashed.api.util.Laser.LaserHitResult;
+import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
+import com.min01.unleashed.entity.ai.goal.NoxFireballGoal;
+import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
+import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
+import com.min01.unleashed.entity.ai.goal.NoxTornadoGoal;
 import com.min01.unleashed.entity.ai.navigation.NoSpinGroundPathNavigation;
+import com.min01.unleashed.misc.UnleashedDamageTypes;
+import com.min01.unleashed.misc.UnleashedTags;
+import com.min01.unleashed.particle.OverrideParticleOption;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -33,7 +45,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -42,6 +53,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
@@ -80,9 +92,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
         
 		this.bossEvent = new ModdedBossEvent(this);
 
-		this.modelPartPos.addPos("weapon", new Vec3(0.0F, 0.0F, -1.8F));
-		this.modelPartPos.addPos("weapon2", new Vec3(0.0F, 0.0F, -2.25F));
-		this.modelPartPos.addPos("groin", Vec3.ZERO);
+		this.modelPartPos.addPos("groin", new Vec3(0.0F, 0.0F, -0.5625F));
 		this.modelPartPos.addPos("eye", Vec3.ZERO);
 	}
 	
@@ -95,7 +105,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
         		.add(Attributes.ARMOR, 20.0F)
         		.add(Attributes.ARMOR_TOUGHNESS, 20.0F)
         		.add(Attributes.KNOCKBACK_RESISTANCE, 1.0F)
-    			.add(Attributes.MOVEMENT_SPEED, 0.3F);
+    			.add(Attributes.MOVEMENT_SPEED, 0.36F);
     }
     
     @Override
@@ -103,13 +113,11 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     {
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
-    	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 1.0F));
-    	//this.goalSelector.addGoal(0, new NoxSwingGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxSmashGoal(this));
-    	this.goalSelector.addGoal(0, new NoxShootOrbGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxShootLaserGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxPhase2Goal(this));
+    	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
+    	this.goalSelector.addGoal(0, new NoxSmashGoal(this));
+    	this.goalSelector.addGoal(0, new NoxFireballGoal(this));
+    	this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
+    	this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
@@ -136,16 +144,90 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	            this.level.broadcastEntityEvent(this, (byte) 100);
 			}
 		}
-		//smash attack;
-    	if(this.isAnimationPlaying(5))
-    	{
-    		this.yBodyRot = this.yHeadRot;
-    	}
+		//phase2 transition;
+		if(!this.isAnimationPlaying(10))
+		{
+			if(this.getPhase() < 1 && this.getHealth() <= this.getMaxHealth() / 2.0F)
+			{
+				this.setHealth(this.getMaxHealth() / 2.0F);
+				this.setAnimationState(10);
+				this.setAnimationTick(this.convertToTick(7.0F));
+			}
+		}
+		else if(this.getAnimationTick() == 55)
+		{
+			this.setPhase(1);
+			this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0D);
+		}
+		//breath attack;
+		if(this.isAnimationPlaying(8))
+		{
+    		UnleashedUtil.syncBodyToHead(this);
+       		Vec3 start = this.modelPartPos.getPos("groin");
+       		LaserHitResult laserHit = Laser.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, this::canHurt, this);
+       		laserHit.entities.forEach(t ->
+       		{
+       			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), 2.5F))
+       			{
+       				t.setSecondsOnFire(2);
+       			}
+       		});
+       		//TODO improvement;
+			if(this.level.isClientSide)
+			{
+				Vec3 collidePos = laserHit.collidePos;
+				BlockHitResult blockHit = laserHit.blockHit;
+				Direction direction = blockHit.getDirection();
+				Quaternionf rotation = direction.getRotation();
+				float xRot = (float) Math.toRadians(rotation.x);
+				float yRot = (float) Math.toRadians(rotation.y);
+				float zRot = (float) Math.toRadians(rotation.z);
+				
+				for(int i = 0; i < 60; i++)
+				{
+    				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
+    				double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
+    				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
+
+    				Vec3 pos = start.add(offsetX, offsetY + 0.5F, offsetZ);
+    				Vec3 motion = UnleashedUtil.getVectorTowards(start, collidePos, 2.0F);
+    				
+    				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x, pos.y, pos.z, motion.x, motion.y, motion.z);
+				}
+				
+				if(this.tickCount % 5 == 0)
+				{
+					for(int i = 0; i < 30; i++)
+					{
+						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+						
+						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+						double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+						
+						Vec3 motion = new Vec3(motionX, 0.0F, motionZ).zRot(zRot).yRot(yRot).xRot(xRot);
+						Vec3 offset = new Vec3(offsetX, 0, offsetZ);
+						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), collidePos.x + offset.x, collidePos.y + 0.1F + offset.y, collidePos.z + offset.z, motion.x, motion.y, motion.z);
+					}
+				}
+			}
+		}
+    	//tornado attack;
     	if(this.isAnimationPlaying(12))
     	{
-			Vec3 pos = this.modelPartPos.getPos("weapon2");
-			float size = 2.5F;
-			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(pos, size, size, size), t -> t != this && !t.isAlliedTo(this));
+    		if(this.tickCount % 5 == 0)
+    		{
+    			double speed = 0.1F;
+    			if(this.getTarget() != null)
+    			{
+    				speed = UnleashedUtil.getSpeedToward(this.position(), this.getTarget().position());
+    			}
+        		UnleashedUtil.dashToward(this, Math.min(speed, 0.75F), 0);
+    		}
+    		AABB aabb = AABB.ofSize(this.getEyePosition().subtract(0.0F, 1.0F, 0.0F), 3.5F, 3.5F, 3.5F);
+    		//debug
+    		//UnleashedUtil.spawnDebugParticle(this.level, aabb);
+			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this && !t.isAlliedTo(this));
 			list.forEach(t -> 
 			{
 				this.doHurtTarget(t);
@@ -153,9 +235,18 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	}
     }
     
+	public boolean canHurt(Entity entity)
+	{
+		return !entity.getType().is(UnleashedTags.NOX_CULTISTS) && entity != this && !entity.isAlliedTo(this);
+	}
+    
     @Override
     public void onAnimationStart(int animationState)
     {
+		if(!this.isAlive())
+		{
+			return;
+		}
 		this.stopAllAnimationStates();
     	if(animationState == -1)
     	{
@@ -226,6 +317,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	this.swingAnimationState.stop();
     	this.hitCombo2AnimationState.stop();
     	this.hitCombo3AnimationState.stop();
+    	this.hitCombo4AnimationState.stop();
     	this.smashAnimationState.stop();
     	this.orbShootAnimationState.stop();
     	this.laserStartAnimationState.stop();
@@ -235,48 +327,47 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	this.tornadoStartAnimationState.stop();
     	this.tornadoSpinningAnimationState.stop();
     	this.tornadoEndAnimationState.stop();
-    	this.hitCombo4AnimationState.stop();
     }
     
     @Override
     public boolean onAnimationEnd(int animationState) 
     {
+    	//spawning;
     	if(animationState == -1)
     	{
         	this.bossEvent.setVisible(true);
     		this.setNoAi(false);
     		return false;
     	}
+    	//breath start;
+    	if(animationState == 7)
+    	{
+    		this.setAnimationState(8);
+    		this.setAnimationTick(this.convertToTick(6.25F));
+    		return false;
+    	}
+    	//breath end;
     	if(animationState == 8)
     	{
     		this.setAnimationState(9);
-    		this.setAnimationTick(15);
+    		this.setAnimationTick(this.convertToTick(0.75F));
     		return false;
     	}
+    	//tornado start;
     	if(animationState == 11)
     	{
     		this.setAnimationState(12);
-    		this.setAnimationTick(120);
+    		this.setAnimationTick(this.convertToTick(6.0F));
     		return false;
     	}
+    	//tornado end;
     	if(animationState == 12)
     	{
     		this.setAnimationState(14);
-    		this.setAnimationTick(6);
+    		this.setAnimationTick(this.convertToTick(0.3F));
     		return false;
     	}
     	return super.onAnimationEnd(animationState);
-    }
-    
-    @Override
-    public void die(DamageSource pDamageSource)
-    {
-    	super.die(pDamageSource);
-    	if(this.level.isClientSide)
-    	{
-    		this.stopAllAnimationStates();
-    		this.deathAnimationState.startIfStopped(this.tickCount);
-    	}
     }
     
     @Override
@@ -287,6 +378,69 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	{
     		this.idleAnimationState.startIfStopped(this.tickCount);
     	}
+    }
+    
+    @Override
+    public void die(DamageSource pDamageSource)
+    {
+    	super.die(pDamageSource);
+    	this.setAnimationState(0);
+    	this.setAnimationTick(0);
+    }
+    
+    @Override
+    protected void tickDeath()
+    {
+    	if(this.level.isClientSide)
+    	{
+    		this.stopAllAnimationStates();
+    		this.deathAnimationState.startIfStopped(this.tickCount);
+    	}
+    	++this.deathTime;
+    	if(this.deathTime >= this.convertToTick(2.25F) && !this.level.isClientSide() && !this.isRemoved()) 
+    	{
+    		this.level.broadcastEntityEvent(this, (byte) 60);
+    		this.remove(Entity.RemovalReason.KILLED);
+    	}
+    }
+    
+    @Override
+    public boolean removeWhenFarAway(double pDistanceToClosestPlayer)
+    {
+    	return false;
+    }
+    
+    @Override
+    public boolean canMove()
+    {
+    	if(this.isAnimationPlaying())
+    	{
+    		return false;
+    	}
+    	return super.canMove();
+    }
+    
+    @Override
+    public boolean canLook()
+    {
+    	if(this.isAnimationPlaying(10))
+    	{
+    		return false;
+    	}
+    	return super.canLook();
+    }
+    
+    @Override
+    public void lookAtTarget()
+    {
+		if(this.isAnimationPlaying(8))
+		{
+			float maxRot = 1.0F;
+			this.lookAt(this.getTarget(), maxRot, maxRot);
+			this.getLookControl().setLookAt(this.getTarget(), maxRot, maxRot);
+			return;
+		}
+    	super.lookAtTarget();
     }
     
     @Override
@@ -306,6 +460,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	UnleashedUtil.cancelWalkAnim(this);
     	if(!pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
     	{
+    		//phase2;
     		if(this.isAnimationPlaying(10))
     		{
         		return false;
@@ -318,6 +473,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     public void handleEntityEvent(byte pId)
     {
     	super.handleEntityEvent(pId);
+    	//smash attack;
        	if(pId == 98)
     	{
     		Vec3 pos = this.modelPartPos.getPos("eye");
@@ -337,7 +493,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 				
-				this.level.addAlwaysVisibleParticle(UnleashedParticles.ARCANA_FLAME.get(), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, motionX, 0.0F, motionZ);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, motionX, 0.0F, motionZ);
 			}
     	}
     	if(pId == 99)
@@ -347,17 +503,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	if(pId == 100)
     	{
             BossMusicPlayer.stop(this);
-    	}
-    }
-    
-    @Override
-    protected void tickDeath()
-    {
-    	++this.deathTime;
-    	if(this.deathTime >= 45 && !this.level.isClientSide() && !this.isRemoved()) 
-    	{
-    		this.level.broadcastEntityEvent(this, (byte)60);
-    		this.remove(Entity.RemovalReason.KILLED);
     	}
     }
 	
@@ -427,7 +572,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     public void spawn()
     {
     	this.setAnimationState(-1);
-    	this.setAnimationTick(30);
+    	this.setAnimationTick(120);
     	this.bossEvent.setVisible(false);
     	this.setNoAi(true);
     }
@@ -444,10 +589,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     
     public static enum SwingType
     {
-    	SINGLE(23, 20, 50, 2, new int[][] {{6, 2}}),
-    	COMBO2(80, 25, 45, 3, new int[][] {{16, 2}, {60, 3}}),
-    	COMBO3(80, 25, 35, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
-    	COMBO4(100, 30, 25, 13, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
+    	SINGLE(30, 15, 50, 2, new int[][] {{14, 2}}),
+    	COMBO2(80, 15, 45, 3, new int[][] {{16, 2}, {60, 2}}),
+    	COMBO3(80, 15, 35, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
+    	COMBO4(100, 15, 25, 13, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
     	
     	private final int duration;
     	private final int interval;

@@ -30,6 +30,7 @@ public class ChurchPiece extends TemplateStructurePiece
 		});
 	}
 
+	//setKeepLiquids(false) = fix waterlogging inside structure;
 	private static StructurePlaceSettings makeSettings(Rotation pRotation)
 	{
 		return new StructurePlaceSettings().setRotation(pRotation).setMirror(Mirror.NONE).setKeepLiquids(false);

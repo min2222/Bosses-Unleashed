@@ -61,6 +61,7 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 		return null;
 	}
 
+	//copied from LevelRenderer#renderSky
 	@Override
 	public boolean renderSky(ClientLevel level, int ticks, float partialTick, PoseStack poseStack, Camera camera, Matrix4f projectionMatrix, boolean isFoggy, Runnable setupFog)
 	{

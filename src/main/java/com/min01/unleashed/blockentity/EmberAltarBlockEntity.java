@@ -4,7 +4,8 @@ import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
-import com.min01.unleashed.misc.UnleashedTags;
+import com.min01.unleashed.item.UnleashedItems;
+import com.min01.unleashed.particle.OverrideParticleOption;
 import com.min01.unleashed.particle.UnleashedParticles;
 
 import net.minecraft.core.BlockPos;
@@ -32,8 +33,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 	
 	public static void tick(Level level, BlockPos pos, BlockState state, EmberAltarBlockEntity altar)
 	{
-		ItemStack stack = altar.stack;
-		if(stack.is(UnleashedTags.NOX_SUMMONABLE))
+		if(altar.isMask())
 		{
 			Vec3 vec3 = Vec3.atBottomCenterOf(pos.above());
 			altar.animationTick++;
@@ -54,7 +54,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 					double motionY = level.random.nextDouble() * 0.2F;
 					double motionZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.03F;
 					
-					level.addAlwaysVisibleParticle(UnleashedParticles.ARCANA_FLAME.get(), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
+					level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
 				}
 			}
 			if(altar.animationTick == 120)
@@ -72,7 +72,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 					double motionX = (level.random.nextDouble() - level.random.nextDouble()) * 0.05F;
 					double motionY = level.random.nextDouble() * 0.5F;
 					double motionZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.05F;
-					level.addAlwaysVisibleParticle(UnleashedParticles.ARCANA_FLAME.get(), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
+					level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
 				}
 			}
 			if(altar.animationTick == 160)
@@ -82,18 +82,11 @@ public class EmberAltarBlockEntity extends BlockEntity
 				nox.spawn();
 				level.addFreshEntity(nox);
 			}
-			if(altar.animationTick >= 190)
+			if(altar.animationTick >= 280)
 			{
 				altar.reset();
 			}
 		}
-	}
-	
-	public void reset()
-	{
-		this.setItem(ItemStack.EMPTY);
-		this.animationTick = 0;
-		this.alpha = 0.0F;
 	}
 	
 	@Override
@@ -106,6 +99,34 @@ public class EmberAltarBlockEntity extends BlockEntity
     public ClientboundBlockEntityDataPacket getUpdatePacket()
     {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+	
+	@Override
+	protected void saveAdditional(CompoundTag pTag)
+	{
+		super.saveAdditional(pTag);
+		pTag.put("ItemStack", this.stack.save(new CompoundTag()));
+		pTag.putInt("AnimationTick", this.animationTick);
+	}
+	
+	@Override
+	public void load(CompoundTag pTag)
+	{
+		super.load(pTag);
+		this.stack = ItemStack.of(pTag.getCompound("ItemStack"));
+		this.animationTick = pTag.getInt("AnimationTick");
+	}
+	
+	public void reset()
+	{
+		this.setItem(ItemStack.EMPTY);
+		this.animationTick = 0;
+		this.alpha = 0.0F;
+	}
+    
+    public boolean isMask()
+    {
+    	return this.getItem().is(UnleashedItems.MASK_OF_BLASPHEMY.get());
     }
 	
 	public void setItem(ItemStack stack)
@@ -126,21 +147,5 @@ public class EmberAltarBlockEntity extends BlockEntity
 	public float getAlpha()
 	{
 		return this.alpha;
-	}
-	
-	@Override
-	protected void saveAdditional(CompoundTag pTag)
-	{
-		super.saveAdditional(pTag);
-		pTag.put("ItemStack", this.stack.save(new CompoundTag()));
-		pTag.putInt("AnimationTick", this.animationTick);
-	}
-	
-	@Override
-	public void load(CompoundTag pTag)
-	{
-		super.load(pTag);
-		this.stack = ItemStack.of(pTag.getCompound("ItemStack"));
-		this.animationTick = pTag.getInt("AnimationTick");
 	}
 }

@@ -20,24 +20,18 @@ public class NoxTornadoGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.getPhase() >= 1 && this.mob.isWithinMeleeAttackRange(this.mob.getTarget());
-	}
-	
-	@Override
-	public boolean canContinueToUse() 
-	{
-		return super.canContinueToUse() && this.mob.getAnimationState() == 11;
+		return super.canUse() && this.mob.getPhase() >= 1 && this.mob.distanceTo(this.mob.getTarget()) <= 8.0F;
 	}
 
 	@Override
 	public int getDuration() 
 	{
-		return 16;
+		return this.convertToTick(0.8F);
 	}
 
 	@Override
 	public int getInterval() 
 	{
-		return 200;
+		return 600;
 	}
 }

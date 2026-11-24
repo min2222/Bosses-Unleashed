@@ -40,13 +40,13 @@ public class CultistShamanMeleeAttackGoal extends AbstractAnimationGoal<CultistS
 	@Override
 	public int getDuration() 
 	{
-		return 37;
+		return this.convertToTick(1.825F);
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return 12;
+		return this.convertToTick(0.6F);
 	}
 
 	@Override

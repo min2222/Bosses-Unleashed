@@ -3,7 +3,6 @@ package com.min01.unleashed.blockentity.renderer;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.blockentity.EmberAltarBlockEntity;
 import com.min01.unleashed.entity.model.MaskModel;
-import com.min01.unleashed.misc.UnleashedTags;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -14,7 +13,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 
 public class EmberAltarRenderer implements BlockEntityRenderer<EmberAltarBlockEntity>
 {
@@ -30,8 +28,7 @@ public class EmberAltarRenderer implements BlockEntityRenderer<EmberAltarBlockEn
 	@Override
 	public void render(EmberAltarBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) 
 	{
-		ItemStack stack = pBlockEntity.getItem();
-		if(stack.is(UnleashedTags.NOX_SUMMONABLE))
+		if(pBlockEntity.isMask())
 		{
 			float animationTick = pBlockEntity.getAnimationTick() + pPartialTick;
 			if(animationTick > 60)

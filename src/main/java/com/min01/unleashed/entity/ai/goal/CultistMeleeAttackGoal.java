@@ -41,17 +41,17 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 	@Override
 	public int getDuration() 
 	{
-		if(this.mob.getAnimationState() == 2)
+		if(this.mob.getAnimationState() == 1)
 		{
-			return 20;
+			return this.convertToTick(1.8F);
 		}
-		return 36;
+		return super.getDuration();
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return 12;
+		return this.convertToTick(0.6F);
 	}
 
 	@Override

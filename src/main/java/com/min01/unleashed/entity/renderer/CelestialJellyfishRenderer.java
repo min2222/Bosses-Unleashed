@@ -53,10 +53,11 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 		if(pEntity.getPhase() > 0)
 		{
 			this.model = this.celestialJellyfishModel;
-			if(pEntity.showWarning() && pEntity.isVisible())
+			boolean isWarning = pEntity.isAnimationPlaying(2) && pEntity.getAnimationTick() <= 40 && pEntity.getAnimationTick() > 10;
+			if(isWarning && pEntity.isVisible())
 			{
 		        double y = Mth.lerp(pPartialTicks, pEntity.yOld, pEntity.getY());
-		        float scale = (float) pEntity.getBoundingBox().inflate(1.85F).getSize() / 2.0F;
+		        float scale = (float) pEntity.getBoundingBox().inflate(1.75F).getSize() / 2.0F;
 		    	Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 		        pPoseStack.pushPose();
                 BlockPos groundPos = UnleashedUtil.getPosition(pEntity.level, pEntity.position(), PositionTypes.GROUND).above();
@@ -85,7 +86,6 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 			pPoseStack.pushPose();
 			pPoseStack.translate(0, offset, 0);
 	        
-			//TODO depth issue, it hides jellyfish;
 	        RenderSystem.enableBlend();
 	        RenderSystem.enableCull();
 	        RenderSystem.enableDepthTest();

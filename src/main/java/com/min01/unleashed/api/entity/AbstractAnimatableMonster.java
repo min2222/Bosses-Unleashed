@@ -31,7 +31,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 		this.entityData.define(ANIMATION_TICK, 0);
 		this.entityData.define(IS_TARGET_VALID, false);
 	}
-	
+    
     @Override
     public void tick()
     {

@@ -1,5 +1,5 @@
 {
-	"__comment": "all entities that immune to arcana orb.",
+	"__comment": "all entities that immune to arcana flame.",
 	"values": [
 		"bossesunleashed:cultist",
 		"bossesunleashed:cultist_shaman"
