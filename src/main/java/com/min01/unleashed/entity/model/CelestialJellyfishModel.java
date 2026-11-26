@@ -26,7 +26,6 @@ public class CelestialJellyfishModel extends HierarchicalModel<CelestialJellyfis
 	private final ModelPart jellyfish;
 	private final ModelPart umbrella;
 	private final ModelPart top_umbrella;
-	private CelestialJellyfishEntity entity;
 
 	public CelestialJellyfishModel(ModelPart root) 
 	{
@@ -244,7 +243,6 @@ public class CelestialJellyfishModel extends HierarchicalModel<CelestialJellyfis
 	@Override
 	public void setupAnim(CelestialJellyfishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
 	{
-		this.entity = entity;
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		this.animate(entity.swimAnimationState, CelestialJellyfishAnimation.JELLYFISH_SWIM, ageInTicks);
 		if(entity.isVertical())
@@ -274,12 +272,6 @@ public class CelestialJellyfishModel extends HierarchicalModel<CelestialJellyfis
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		if(this.entity != null && this.entity.isClone())
-		{
-			red = 0.25F;
-			green = 0.25F;
-			alpha = 0.25F;
-		}
 		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

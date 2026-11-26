@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.min01.unleashed.api.entity.AbstractOwnableEntity;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
-import com.min01.unleashed.misc.UnleashedTags;
 import com.min01.unleashed.particle.OverrideParticleOption;
 import com.min01.unleashed.particle.UnleashedParticles;
 
@@ -90,21 +89,11 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 	
 	public boolean canHurt(Entity entity)
 	{
-		boolean flag = !entity.getType().is(UnleashedTags.NOX_CULTISTS);
 		if(this.getOwner() != null)
 		{
-			flag &= entity != this.getOwner() && !entity.isAlliedTo(this.getOwner());
+			return entity != this.getOwner() && !this.getOwner().isAlliedTo(entity);
 		}
-		return flag;
-	}
-	
-	@Override
-	public void readAdditionalSaveData(CompoundTag pCompound)
-	{
-		super.readAdditionalSaveData(pCompound);
-		this.setMaxLifeTick(pCompound.getInt("MaxLifeTick"));
-		this.setFireSecond(pCompound.getInt("FireSecond"));
-		this.setDamage(pCompound.getFloat("Damage"));
+		return true;
 	}
 	
 	@Override
@@ -114,6 +103,15 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 		pCompound.putInt("MaxLifeTick", this.getMaxLifeTick());
 		pCompound.putInt("FireSecond", this.getFireSecond());
 		pCompound.putFloat("Damage", this.getDamage());
+	}
+	
+	@Override
+	public void readAdditionalSaveData(CompoundTag pCompound)
+	{
+		super.readAdditionalSaveData(pCompound);
+		this.setMaxLifeTick(pCompound.getInt("MaxLifeTick"));
+		this.setFireSecond(pCompound.getInt("FireSecond"));
+		this.setDamage(pCompound.getFloat("Damage"));
 	}
 	
 	public void setMaxLifeTick(int tick)

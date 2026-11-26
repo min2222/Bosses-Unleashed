@@ -4,6 +4,7 @@ import org.joml.Vector3f;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.util.PositionTypes;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
 import com.min01.unleashed.entity.model.JellyfishModel;
@@ -47,6 +48,27 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 		this.jellyfishModel = new JellyfishModel(pContext.bakeLayer(JellyfishModel.LAYER_LOCATION));
 	}
 	
+	//copied from CreeperRenderer;
+	@Override
+	protected void scale(CelestialJellyfishEntity pLivingEntity, PoseStack pPoseStack, float pPartialTickTime) 
+	{
+		if(pLivingEntity.isAnimationPlaying(-2))
+		{
+			//make sure teleport is finished (32 tick passed);
+			if(pLivingEntity.getAnimationTick() <= UnleashedConfig.explosionTime.get())
+			{
+				float f = pLivingEntity.getSwelling(pPartialTickTime);
+				float f1 = 1.0F + Mth.sin(f * 20.0F) * f * 0.001F;
+				f = Mth.clamp(f, 0.0F, 1.0F);
+				f *= f;
+				f *= f;
+				float f2 = (1.0F + f * 0.4F) * f1;
+				float f3 = (1.0F + f * 0.1F) / f1;
+				pPoseStack.scale(f2, f3, f2);
+			}
+		}
+	}
+	
 	@Override
 	public void render(CelestialJellyfishEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) 
 	{
@@ -66,7 +88,7 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
                 pPoseStack.translate(0, 0.01F, 0);
                 pPoseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
                 pPoseStack.mulPose(Axis.ZP.rotationDegrees(Mth.rotLerp(pPartialTicks, pEntity.yHeadRotO, pEntity.getYHeadRot())));
-                pPoseStack.scale(1.0F, scale * 2.0F, 1.0F);
+                pPoseStack.scale(1.0F, 100.0F, 1.0F);
                 pPoseStack.translate(0, scale, 0);
                 UnleashedClientUtil.drawQuad(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(WHITE)), scale, scale, 1.0F, 0.0F, 0.0F, 0.5F, pPackedLight);
                 pPoseStack.popPose();

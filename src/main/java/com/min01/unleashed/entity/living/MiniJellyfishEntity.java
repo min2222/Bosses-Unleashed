@@ -1,6 +1,8 @@
 package com.min01.unleashed.entity.living;
 
 import com.min01.unleashed.api.entity.AbstractOwnableCreature;
+import com.min01.unleashed.api.util.ForceChunkManager;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
@@ -32,8 +34,8 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 	public MiniJellyfishEntity(EntityType<? extends PathfinderMob> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
-		this.noPhysics = true;
 		this.moveControl = new FlyingMoveControl(this, 20, true);
+		this.noPhysics = true;
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -90,33 +92,32 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			this.swimAnimationState.startIfStopped(this.tickCount);
 		}
 		Player player = this.getOwner();
-		if(player == null || !player.isAlive())
+		if(player == null || !player.isAlive() || !UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			this.discard();
 		}
 		else
 		{
-			if(!UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
-			{
-				this.discard();
-				return;
-			}
 			LivingEntity lastHurtMob = player.getLastHurtMob();
 			LivingEntity lastHurtByMob = player.getLastHurtByMob();
-			if(lastHurtMob != null)
+			if(lastHurtMob != null && lastHurtMob.isAlive())
 			{
 				this.setTarget(lastHurtMob);
 			}
-			if(lastHurtByMob != null)
+			if(lastHurtByMob != null && lastHurtByMob.isAlive())
 			{
 				this.setTarget(lastHurtByMob);
+			}
+			if(this.getTarget() != null && !this.getTarget().isAlive())
+			{
+				this.setTarget(null);
 			}
 			if(this.isAnimationPlaying())
 			{
 				if(this.getAnimationTick() % 2 == 0)
 				{
 					CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
-					orb.setDamage(10.0F);
+					orb.setDamage(UnleashedConfig.miniJellyfishOrbDamage.get().floatValue());
 					orb.setSize(1.5F);
 					orb.setPos(this.position().add(0.0F, 0.5F, 0.0F));
 					orb.setOwner(this);
@@ -129,6 +130,8 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 				this.setDeltaMovement(motion);
 			}
 		}
+		//prevent being unloaded for fix dupe bug;
+		ForceChunkManager.addForceChunk(this, this.chunkPosition());
 	}
 	
 	@Override

@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.misc.UnleashedArmPoses;
 import com.min01.unleashed.misc.UnleashedTiers;
 import com.min01.unleashed.sound.UnleashedSounds;
@@ -31,6 +32,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
@@ -55,18 +57,10 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 		{
 			if(pEntity.getDeltaMovement().y < 0.0F && (!(pEntity instanceof Player player) || !player.getAbilities().flying))
 			{
-				pEntity.setDeltaMovement(pEntity.getDeltaMovement().multiply(1.0F, 0.3F, 1.0F));
+				pEntity.setDeltaMovement(pEntity.getDeltaMovement().multiply(1.0F, UnleashedConfig.umbrellaFallingMultiplier.get(), 1.0F));
 			}
 			pEntity.resetFallDistance();
 		}
-	}
-	
-	@Override
-	public void appendHoverText(ItemStack pStack, Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) 
-	{
-		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip1").withStyle(ChatFormatting.AQUA));
-		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip2").withStyle(ChatFormatting.AQUA));
-		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip3").withStyle(ChatFormatting.AQUA));
 	}
 	
 	@Override
@@ -77,16 +71,30 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 		if(pPlayer.isShiftKeyDown())
 		{
 			setUnfolded(stack, !isUnfolded);
+			return InteractionResultHolder.consume(stack);
 		}
 		else if(pPlayer.onGround())
 		{
-			UnleashedUtil.dashToward(pPlayer, 6.0F, 0.5F);
-			UnleashedUtil.setDashTick(pPlayer, 20);
-			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
-			pPlayer.getCooldowns().addCooldown(this, 100);
+			Vec3 start = pPlayer.position();
+			Vec3 end = UnleashedUtil.getViewVector(start, 0.0F, pPlayer.getYHeadRot(), 0, 0, UnleashedConfig.umbrellaDistance.get());
+			double dist = UnleashedUtil.getSpeedToward(start, end);
+			
+			UnleashedUtil.dashToward(pPlayer, dist, UnleashedConfig.umbrellaYDistance.get());
+			UnleashedUtil.setDashTick(pPlayer, UnleashedConfig.umbrellaDashTick.get());
+			
+			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
+			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.umbrellaDashCooldown.get());
 			return InteractionResultHolder.consume(stack);
 		}
 		return InteractionResultHolder.pass(stack);
+	}
+	
+	@Override
+	public void appendHoverText(ItemStack pStack, Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) 
+	{
+		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip1").withStyle(ChatFormatting.AQUA));
+		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip2").withStyle(ChatFormatting.AQUA));
+		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip3").withStyle(ChatFormatting.AQUA));
 	}
 	
 	@Override
@@ -112,12 +120,6 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	public boolean canPerformAction(ItemStack stack, ToolAction toolAction) 
 	{
 		return super.canPerformAction(stack, toolAction) && toolAction != ToolActions.SWORD_SWEEP;
-	}
-	
-	@Override
-	public int getUseDuration(ItemStack pStack)
-	{
-		return 60;
 	}
 	
 	@Override

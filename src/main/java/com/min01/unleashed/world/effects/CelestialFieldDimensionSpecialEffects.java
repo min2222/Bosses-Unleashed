@@ -4,7 +4,7 @@ import javax.annotation.Nullable;
 
 import org.joml.Matrix4f;
 
-import com.min01.unleashed.api.sound.BossMusicPlayer;
+import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.util.UnleashedClientUtil;
@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffects
@@ -97,22 +98,30 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 			poseStack.popPose();
 		}
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		//TODO instead of manual field, check if jellyfish is in certain distance like IBossMusic
-		if(BossMusicPlayer.CURRENT != null && BossMusicPlayer.CURRENT.equals(BossMusicPlayer.CELESTIAL_JELLYFISH_MUSIC))
-		{
-			//TODO
-			if(BossMusicPlayer.CURRENT.isPlaying())
-			{
-				this.applyStarfield(poseStack, partialTick);
-			}
-		}
 		RenderSystem.depthMask(true);
+		this.applyStarfield(poseStack, partialTick);
 		return true;
 	}
 	
 	private void applyStarfield(PoseStack stack, float partialTick)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
+		boolean isJellyfish = false;
+		
+		for(Entity entity : minecraft.level.entitiesForRendering())
+		{
+			if(entity instanceof CelestialJellyfishEntity jellyfish && jellyfish.isAlive() && jellyfish.getPhase() > 0)
+			{
+				isJellyfish = true;
+				break;
+			}
+		}
+		
+		if(!isJellyfish)
+		{
+			return;
+		}
+		
 		ExtendedPostChain shaderChain = UnleashedShaders.getStarfield();
 		EffectInstance shader = shaderChain.getMainShader();
 

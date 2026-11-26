@@ -3,6 +3,7 @@ package com.min01.unleashed.event;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.util.ForceChunkManager;
 import com.min01.unleashed.entity.UnleashedEntities;
+import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.living.CultistEntity;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
@@ -34,8 +35,10 @@ public class EventHandler
     @SubscribeEvent
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) 
     {
-    	event.put(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishEntity.createAttributes().build());
     	event.put(UnleashedEntities.CELESTIAL_JELLYFISH.get(), CelestialJellyfishEntity.createAttributes().build());
+    	event.put(UnleashedEntities.CELESTIAL_JELLYFISH_CLONE.get(), CelestialJellyfishCloneEntity.createAttributes().build());
+    	event.put(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishEntity.createAttributes().build());
+    	
     	event.put(UnleashedEntities.NOX.get(), NoxEntity.createAttributes().build());
     	event.put(UnleashedEntities.CULTIST.get(), CultistEntity.createAttributes().build());
     	event.put(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanEntity.createAttributes().build());

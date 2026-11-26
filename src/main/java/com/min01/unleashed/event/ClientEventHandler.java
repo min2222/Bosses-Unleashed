@@ -6,6 +6,7 @@ import com.min01.unleashed.api.geom.JavaModelUnbakedGeometry;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
+import com.min01.unleashed.entity.model.CelestialJellyfishCloneModel;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
 import com.min01.unleashed.entity.model.CubeModel;
 import com.min01.unleashed.entity.model.CultistModel;
@@ -16,6 +17,7 @@ import com.min01.unleashed.entity.model.MiniJellyfishModel;
 import com.min01.unleashed.entity.model.NoxModel;
 import com.min01.unleashed.entity.renderer.ArcanaFireballRenderer;
 import com.min01.unleashed.entity.renderer.CelestialExplosionRenderer;
+import com.min01.unleashed.entity.renderer.CelestialJellyfishCloneRenderer;
 import com.min01.unleashed.entity.renderer.CelestialJellyfishRenderer;
 import com.min01.unleashed.entity.renderer.CelestialOrbRenderer;
 import com.min01.unleashed.entity.renderer.CultistRenderer;
@@ -58,11 +60,11 @@ public class ClientEventHandler
 	{
 		event.enqueueWork(() ->
 		{
-			UnleashedArmPoses.registerArmPoses();
 	        ItemProperties.register(UnleashedItems.CELESTIAL_JELLYFISH_UMBRELLA.get(), ResourceLocation.parse("folded"), (pStack, pLevel, pEntity, pSeed) ->
 	        {
 	        	return CelestialJellyfishUmbrellaItem.isUnfolded(pStack) ? 0.0F : 1.0F;
 	        });
+			UnleashedArmPoses.registerArmPoses();
 	    	ModdedBossBar.register(() -> UnleashedEntities.CELESTIAL_JELLYFISH.get(), "celestial_jellyfish_bossbar", "celestial_jellyfish_bossbar_frame", 140, 32, 15, 0, 7, 135.0F, ChatFormatting.AQUA);
 	    	ModdedBossBar.register(() -> UnleashedEntities.NOX.get(), "nox_bossbar", "nox_bossbar_frame", 141, 25, 22, 0, 7, 131.0F, ChatFormatting.RED);
 		});
@@ -99,9 +101,10 @@ public class ClientEventHandler
     {
     	event.registerLayerDefinition(CubeModel.LAYER_LOCATION, CubeModel::createBodyLayer);
 
-    	event.registerLayerDefinition(MiniJellyfishModel.LAYER_LOCATION, MiniJellyfishModel::createBodyLayer);
     	event.registerLayerDefinition(JellyfishModel.LAYER_LOCATION, JellyfishModel::createBodyLayer);
+    	event.registerLayerDefinition(MiniJellyfishModel.LAYER_LOCATION, MiniJellyfishModel::createBodyLayer);
     	event.registerLayerDefinition(CelestialJellyfishModel.LAYER_LOCATION, CelestialJellyfishModel::createBodyLayer);
+    	event.registerLayerDefinition(CelestialJellyfishCloneModel.LAYER_LOCATION, CelestialJellyfishCloneModel::createBodyLayer);
     	event.registerLayerDefinition(CelestialJellyfishArmorModel.LAYER_LOCATION, CelestialJellyfishArmorModel::createBodyLayer);
 
     	event.registerLayerDefinition(NoxModel.LAYER_LOCATION, NoxModel::createBodyLayer);
@@ -123,10 +126,11 @@ public class ClientEventHandler
     {
     	event.registerEntityRenderer(UnleashedEntities.CAMERA_SHAKE.get(), NoneRenderer::new);
 
-    	event.registerEntityRenderer(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_JELLYFISH.get(), CelestialJellyfishRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_ORB.get(), CelestialOrbRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.WORMHOLE.get(), WormholeRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_JELLYFISH.get(), CelestialJellyfishRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_JELLYFISH_CLONE.get(), CelestialJellyfishCloneRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.MINI_JELLYFISH.get(), MiniJellyfishRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_ORB.get(), CelestialOrbRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_EXPLOSION.get(), CelestialExplosionRenderer::new);
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);

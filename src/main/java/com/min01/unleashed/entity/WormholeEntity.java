@@ -5,6 +5,8 @@ import java.util.Set;
 
 import com.min01.unleashed.api.util.ForceChunkManager;
 import com.min01.unleashed.config.UnleashedConfig;
+import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
+import com.min01.unleashed.util.UnleashedUtil;
 import com.min01.unleashed.world.UnleashedSavedData;
 import com.min01.unleashed.world.UnleashedSavedData.RespawnData;
 import com.min01.unleashed.world.UnleashedWorlds;
@@ -17,11 +19,13 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
 public class WormholeEntity extends Entity
@@ -69,7 +73,7 @@ public class WormholeEntity extends Entity
 		if(this.canDisappear())
 		{
 			this.setLifeTime(this.getLifeTime() + 1);
-			if(this.getLifeTime() >= UnleashedConfig.wormholeLifeTick.get())
+			if(this.getLifeTime() >= UnleashedConfig.wormholeLifeTime.get())
 			{
 				this.discard();
 			}
@@ -93,8 +97,22 @@ public class WormholeEntity extends Entity
 					{
 						data.setRespawnData(serverPlayer.getUUID(), serverPlayer.blockPosition(), serverPlayer.getRespawnPosition(), serverPlayer.level.dimension(), serverPlayer.getRespawnDimension());
 						BlockPos blockPos = BlockPos.containing(0, 64, 0);
-						t.teleportTo(server.getLevel(UnleashedWorlds.CELESTIAL_FIELD), blockPos.getX(), blockPos.getY(), blockPos.getZ(), Set.of(), t.getYRot(), t.getXRot());
+						ServerLevel serverLevel = server.getLevel(UnleashedWorlds.CELESTIAL_FIELD);
+						t.teleportTo(serverLevel, blockPos.getX(), blockPos.getY(), blockPos.getZ(), Set.of(), t.getYRot(), t.getXRot());
 						serverPlayer.setRespawnPosition(UnleashedWorlds.CELESTIAL_FIELD, blockPos, serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), false);
+						//jellyfish spawning;
+						if(UnleashedConfig.spawnJellyfish.get())
+						{
+							if(!data.isJellyfishSpawned())
+							{
+								CelestialJellyfishEntity jellyfish = new CelestialJellyfishEntity(UnleashedEntities.CELESTIAL_JELLYFISH.get(), serverLevel);
+								float yRot = this.random.nextFloat() * 360.0F;
+								Vec3 lookPos = UnleashedUtil.getViewVector(serverPlayer.position(), 0.0F, serverPlayer.getYHeadRot() + yRot, 0, 4.5F, this.random.nextInt(10, 20));
+								jellyfish.setPos(lookPos);
+								serverLevel.addFreshEntity(jellyfish);
+								data.setJellyfishSpawned(true);
+							}
+						}
 					}
 					//if player is alone in dimension, discard immediately;
 					if(this.level.players().isEmpty())
@@ -106,7 +124,7 @@ public class WormholeEntity extends Entity
 						//otherwise mark wormhole as a disappear;
 						this.setDisappear(true);
 					}
-					//for properly tick life time;
+					//prevent being unloaded for tick life time;
 					ForceChunkManager.addForceChunk(this, this.chunkPosition());
 				}
 			});

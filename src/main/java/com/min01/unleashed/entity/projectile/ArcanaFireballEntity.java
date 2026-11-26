@@ -23,6 +23,8 @@ import net.minecraft.world.phys.HitResult;
 
 public class ArcanaFireballEntity extends GenericProjectileEntity
 {
+	private static final EntityDataAccessor<Integer> MAX_LIFE_TICK = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> FIRE_SECOND = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> SPAWN_PILLAR = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.BOOLEAN);
 	
 	public ArcanaFireballEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
@@ -34,6 +36,8 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 	protected void defineSynchedData()
 	{
 		super.defineSynchedData();
+		this.entityData.define(MAX_LIFE_TICK, 100);
+		this.entityData.define(FIRE_SECOND, 3);
 		this.entityData.define(SPAWN_PILLAR, true);
 	}
 	
@@ -55,12 +59,16 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 	{
 		super.addAdditionalSaveData(pCompound);
 		pCompound.putBoolean("SpawnPillar", this.spawnPillar());
+		pCompound.putInt("MaxLifeTick", this.getMaxLifeTick());
+		pCompound.putInt("FireSecond", this.getFireSecond());
 	}
 	
 	@Override
 	protected void readAdditionalSaveData(CompoundTag pCompound)
 	{
 		super.readAdditionalSaveData(pCompound);
+		this.setMaxLifeTick(pCompound.getInt("MaxLifeTick"));
+		this.setFireSecond(pCompound.getInt("FireSecond"));
 		this.setSpawnPillar(pCompound.getBoolean("SpawnPillar"));
 	}
 	
@@ -70,6 +78,8 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 		{
 			ArcanaFlamePillarEntity pillar = new ArcanaFlamePillarEntity(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), this.level);
 			pillar.setPos(pResult.getLocation());
+			pillar.setMaxLifeTick(this.getMaxLifeTick());
+			pillar.setFireSecond(this.getFireSecond());
 			if(this.getOwner() != null)
 			{
 				pillar.setOwner(this.getOwner());
@@ -91,24 +101,49 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 			}
 		}
 
-		this.playSound(SoundEvents.GENERIC_EXPLODE);
-		this.playSound(SoundEvents.FIRECHARGE_USE);
 		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getSize() / 2.0F), this::canExplode);
 		list.forEach(t ->
 		{
 			t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), this.getDamage());
 		});
+		
+		this.playSound(SoundEvents.GENERIC_EXPLODE);
+		this.playSound(SoundEvents.FIRECHARGE_USE);
 		this.discard();
 	}
 	
 	public boolean canExplode(Entity entity)
 	{
-		boolean flag = !entity.getType().is(UnleashedTags.NOX_CULTISTS);
 		if(this.getOwner() != null)
 		{
-			flag &= entity != this.getOwner() && !entity.isAlliedTo(this.getOwner());
+			Entity owner = this.getOwner();
+			if(entity.getType().is(UnleashedTags.NOX_CULTISTS) && owner.getType().is(UnleashedTags.NOX_CULTISTS))
+			{
+				return false;
+			}
+			return entity != owner && !entity.isAlliedTo(owner);
 		}
-		return flag;
+		return true;
+	}
+	
+	public void setMaxLifeTick(int tick)
+	{
+		this.entityData.set(MAX_LIFE_TICK, tick);
+	}
+	
+	public int getMaxLifeTick()
+	{
+		return this.entityData.get(MAX_LIFE_TICK);
+	}
+	
+	public void setFireSecond(int second)
+	{
+		this.entityData.set(FIRE_SECOND, second);
+	}
+	
+	public int getFireSecond()
+	{
+		return this.entityData.get(FIRE_SECOND);
 	}
 	
 	public boolean spawnPillar()

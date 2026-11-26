@@ -22,7 +22,6 @@ import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
 import com.min01.unleashed.entity.ai.goal.NoxTornadoGoal;
 import com.min01.unleashed.entity.ai.navigation.NoSpinGroundPathNavigation;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
-import com.min01.unleashed.misc.UnleashedTags;
 import com.min01.unleashed.particle.OverrideParticleOption;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -75,7 +74,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	public final AnimationState phase2AnimationState = new AnimationState();
 	public final AnimationState tornadoStartAnimationState = new AnimationState();
 	public final AnimationState tornadoSpinningAnimationState = new AnimationState();
-	public final AnimationState tornadoEndAnimationState = new AnimationState();
 	public final AnimationState deathAnimationState = new AnimationState();
 	
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
@@ -144,6 +142,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 	            this.level.broadcastEntityEvent(this, (byte) 100);
 			}
 		}
+		else
+		{
+			this.idleAnimationState.animateWhen(!this.walkAnimation.isMoving() && !this.isAnimationPlaying(), this.tickCount);
+		}
 		//phase2 transition;
 		if(!this.isAnimationPlaying(10))
 		{
@@ -164,7 +166,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 		{
     		UnleashedUtil.syncBodyToHead(this);
        		Vec3 start = this.modelPartPos.getPos("groin");
-       		LaserHitResult laserHit = Laser.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, this::canHurt, this);
+       		LaserHitResult laserHit = Laser.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, t -> t != this && !t.isAlliedTo(this), this);
        		laserHit.entities.forEach(t ->
        		{
        			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), 2.5F))
@@ -235,30 +237,13 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	}
     }
     
-	public boolean canHurt(Entity entity)
-	{
-		return !entity.getType().is(UnleashedTags.NOX_CULTISTS) && entity != this && !entity.isAlliedTo(this);
-	}
-    
     @Override
     public void onAnimationStart(int animationState)
     {
-		if(!this.isAlive())
-		{
-			return;
-		}
-		this.stopAllAnimationStates();
-    	if(animationState == -1)
-    	{
-    		this.idleAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 0)
-    	{
-    		this.idleAnimationState.startIfStopped(this.tickCount);
-    	}
     	if(animationState == 2)
     	{
     		this.swingAnimationState.startIfStopped(this.tickCount);
+    		//TODO must stop after start;
     	}
     	if(animationState == 3)
     	{
@@ -304,16 +289,12 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	{
     		this.hitCombo4AnimationState.startIfStopped(this.tickCount);
     	}
-    	if(animationState == 14)
-    	{
-    		this.tornadoEndAnimationState.startIfStopped(this.tickCount);
-    	}
+		this.stopAllAnimationStates();
     }
     
     @Override
     public void stopAllAnimationStates()
     {
-    	this.idleAnimationState.stop();
     	this.swingAnimationState.stop();
     	this.hitCombo2AnimationState.stop();
     	this.hitCombo3AnimationState.stop();
@@ -326,7 +307,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	this.phase2AnimationState.stop();
     	this.tornadoStartAnimationState.stop();
     	this.tornadoSpinningAnimationState.stop();
-    	this.tornadoEndAnimationState.stop();
     }
     
     @Override
@@ -360,42 +340,22 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     		this.setAnimationTick(this.convertToTick(6.0F));
     		return false;
     	}
-    	//tornado end;
-    	if(animationState == 12)
-    	{
-    		this.setAnimationState(14);
-    		this.setAnimationTick(this.convertToTick(0.3F));
-    		return false;
-    	}
     	return super.onAnimationEnd(animationState);
-    }
-    
-    @Override
-    public void onAddedToWorld()
-    {
-    	super.onAddedToWorld();
-    	if(this.level.isClientSide)
-    	{
-    		this.idleAnimationState.startIfStopped(this.tickCount);
-    	}
     }
     
     @Override
     public void die(DamageSource pDamageSource)
     {
     	super.die(pDamageSource);
-    	this.setAnimationState(0);
-    	this.setAnimationTick(0);
+    	if(this.level.isClientSide)
+    	{
+    		this.deathAnimationState.startIfStopped(this.tickCount);
+    	}
     }
     
     @Override
     protected void tickDeath()
     {
-    	if(this.level.isClientSide)
-    	{
-    		this.stopAllAnimationStates();
-    		this.deathAnimationState.startIfStopped(this.tickCount);
-    	}
     	++this.deathTime;
     	if(this.deathTime >= this.convertToTick(2.25F) && !this.level.isClientSide() && !this.isRemoved()) 
     	{

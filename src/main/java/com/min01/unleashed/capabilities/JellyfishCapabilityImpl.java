@@ -62,6 +62,17 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 				this.send(player);
 			}
 		}
+		else if(UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		{
+			float yRot = player.getRandom().nextFloat() * 360.0F;
+			Vec3 lookPos = UnleashedUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 0, 0, 2.5F);
+			MiniJellyfishEntity jellyfish = new MiniJellyfishEntity(UnleashedEntities.MINI_JELLYFISH.get(), player.level);
+			jellyfish.setPos(lookPos);
+			jellyfish.setOwner(player);
+			player.level.addFreshEntity(jellyfish);
+			this.uuid = Optional.of(jellyfish.getUUID());
+			this.send(player);
+		}
 	}
 	
 	@Override
@@ -74,25 +85,6 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 			{
 				entity.discard();
 				this.uuid = Optional.empty();
-				this.send(player);
-			}
-		}
-	}
-	
-	@Override
-	public void spawnJellyfish(Player player)
-	{
-		if(!this.uuid.isPresent())
-		{
-			if(UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
-			{
-				float yRot = player.getRandom().nextFloat() * 360.0F;
-				Vec3 lookPos = UnleashedUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 0, 0, 2.5F);
-				MiniJellyfishEntity jellyfish = new MiniJellyfishEntity(UnleashedEntities.MINI_JELLYFISH.get(), player.level);
-				jellyfish.setPos(lookPos);
-				jellyfish.setOwner(player);
-				player.level.addFreshEntity(jellyfish);
-				this.uuid = Optional.of(jellyfish.getUUID());
 				this.send(player);
 			}
 		}

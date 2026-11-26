@@ -2,14 +2,14 @@ package com.min01.unleashed.entity.ai.goal;
 
 import java.util.EnumSet;
 
-import com.min01.unleashed.config.UnleashedConfig;
+import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.world.entity.ai.goal.Goal;
 
-public class CelestialJellyfishDashGoal extends AbstractCelestialJellyfishGoal
+public class CelestialJellyfishDashGoal extends AbstractAnimationGoal<CelestialJellyfishEntity>
 {
 	public CelestialJellyfishDashGoal(CelestialJellyfishEntity mob)
 	{
@@ -24,12 +24,24 @@ public class CelestialJellyfishDashGoal extends AbstractCelestialJellyfishGoal
 		this.mob.setTeleportPos(this.mob.findDashPos());
 		this.mob.setAnimationState(2);
 	}
+	
+	@Override
+	public boolean canUse()
+	{
+		//0 = dash;
+		//can't use if last summoned clone was dash;
+		if(this.mob.getCloneId() == 0 || this.mob.getCloneCount() > 0)
+		{
+			return false;
+		}
+		return super.canUse();
+	}
 
 	@Override
 	public void run() 
 	{
 		UnleashedUtil.dashToward(this.mob, 10.0F, 0.0F);
-		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
+		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
 		this.mob.setDashCount(this.mob.getDashCount() + 1);
 	}
 	
@@ -49,7 +61,8 @@ public class CelestialJellyfishDashGoal extends AbstractCelestialJellyfishGoal
 	@Override
 	public int getDuration()
 	{
-		return 72;
+		//10 tick (0.5 sec) after dash;
+		return this.getDelay() + 10;
 	}
 	
 	@Override
@@ -64,8 +77,6 @@ public class CelestialJellyfishDashGoal extends AbstractCelestialJellyfishGoal
 	@Override
 	public int getInterval()
 	{
-		int dealTime = this.mob.getPhase() == 2 ? UnleashedConfig.phase2DealTime.get() : UnleashedConfig.phase1DealTime.get();
-		//deal time + 32 (teleport tick) + 200 tick (actual interval);
-		return (dealTime + 32) + 200;
+		return 500;
 	}
 }

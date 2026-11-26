@@ -21,6 +21,10 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     @Override
     public boolean canUse() 
     {
+    	if(!this.mob.canUse())
+    	{
+    		return false;
+    	}
     	LivingEntity target = this.mob.getTarget();
     	if(target != null && target.isAlive()) 
     	{

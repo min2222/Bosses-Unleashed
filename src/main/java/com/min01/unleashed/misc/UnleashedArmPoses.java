@@ -29,6 +29,8 @@ public class UnleashedArmPoses
 			if(entity.getDeltaMovement().y < -0.1F && CelestialJellyfishUmbrellaItem.isUnfolded(stack) && (!(entity instanceof Player player) || !player.getAbilities().flying))
 			{
 				ModelPart armPart = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
+				//prevent walk swing;
+				armPart.xRot = 0.0F;
 				armPart.xRot += Math.toRadians(-80.0F);
 			}
 		}

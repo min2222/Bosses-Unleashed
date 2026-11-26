@@ -1,6 +1,7 @@
 package com.min01.unleashed.entity.model;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
 import com.min01.unleashed.entity.animation.CultistAnimation;
 import com.min01.unleashed.entity.living.CultistEntity;
 import com.min01.unleashed.util.UnleashedClientUtil;
@@ -89,18 +90,34 @@ public class CultistModel extends HierarchicalModel<CultistEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 
-		float limb = Math.min(limbSwingAmount * 3.5F, 1.0F);
-		float weight = 1.0F - limb;
-		if(entity.isAnimationPlaying())
+		float partialTicks = ageInTicks - entity.tickCount;
+		float speed = entity.animationState.speed(partialTicks);
+		float death = entity.deathState.speed(partialTicks);
+		if(speed > 1.0F)
 		{
-			limbSwingAmount = Math.max(limb - 1.0F, 0.0F);
+			speed = 1.0F;
 		}
 		
-		UnleashedClientUtil.animate(this, entity.idleAnimationState, CultistAnimation.IDLE, ageInTicks, weight);
-		this.animate(entity.swingAnimationState, CultistAnimation.SWING, ageInTicks);
-		this.animate(entity.stabAnimationState, CultistAnimation.STAB, ageInTicks);
-		this.animate(entity.deathAnimationState, CultistAnimation.DEATH, ageInTicks);
-		this.animateWalk(CultistAnimation.WALK, limbSwing, limbSwingAmount, 3.5F, 3.5F);
+		if(death > 1.0F)
+		{
+			death = 1.0F;
+		}
+		
+		float animSpeed = Math.max(speed - death, 0.0F);
+		float walkSpeed = Math.max(limbSwingAmount - animSpeed, 0.0F);
+		
+		float anim = Math.min(animSpeed * 1.0F, 1.0F);
+		float dead = Math.min(death * 1.0F, 1.0F);
+		float limb = Math.min(walkSpeed * 3.5F, 1.0F);
+		
+		float weight = 1.0F - Math.max(Math.max(anim, limb), dead);
+		
+		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, CultistAnimation.IDLE, ageInTicks, weight);
+		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistAnimation.SWING, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.stabAnimationState, CultistAnimation.STAB, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, CultistAnimation.DEATH, ageInTicks, death, 1.0F);
+		
+		this.animateWalk(CultistAnimation.WALK, limbSwing, walkSpeed, 3.5F, 3.5F);
 	}
 
 	@Override

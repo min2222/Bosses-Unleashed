@@ -6,7 +6,6 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import org.joml.Math;
-import org.joml.Vector3d;
 
 import com.google.common.base.Predicate;
 import com.min01.unleashed.api.util.PositionTypes;
@@ -69,7 +68,7 @@ public class UnleashedUtil
 			consumer.accept(level);
 		});
 	}
-
+	
 	public static void spawnDebugParticle(Level level, AABB aabb)
 	{
 		spawnDebugParticle(level, aabb, ParticleTypes.FLAME);
@@ -131,12 +130,6 @@ public class UnleashedUtil
 	{
 		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
 		cap.tick(entity);
-	}
-	
-	public static void spawnJellyfish(Player entity)
-	{
-		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
-		cap.spawnJellyfish(entity);
 	}
 	
 	public static void removeJellyfish(Player entity)
@@ -425,33 +418,31 @@ public class UnleashedUtil
 		entity.lookAt(anchor, entity.position().add(entity.getDeltaMovement().scale(100.0F)));
 	}
 	
-	public static void dashToward(Entity entity, double xz, double y)
+	public static void dashToward(Entity entity, double scale)
 	{
-		dashToward(entity, new Vector3d(xz, y, xz));
+		dashToward(entity, scale, 0);
 	}
 	
-	public static void dashToward(Entity entity, Vector3d scale)
+	public static void dashToward(Entity entity, double xz, double y)
 	{
-        dash(entity.getYHeadRot(), 90.0D, scale);
-        entity.push(scale.x, scale.y, scale.z);
+		dash(entity, entity.getYHeadRot(), 90.0D, xz, y);
+	}
+	
+	public static void dashBackward(Entity entity, double scale)
+	{
+		dashBackward(entity, scale, 0);
 	}
 	
 	public static void dashBackward(Entity entity, double xz, double y)
 	{
-		dashBackward(entity, new Vector3d(xz, y, xz));
+		dash(entity, entity.getYHeadRot(), -90.0D, xz, y);
 	}
 	
-	public static void dashBackward(Entity entity, Vector3d scale)
-	{
-        dash(entity.getYHeadRot(), -90.0D, scale);
-        entity.push(scale.x, scale.y, scale.z);
-	}
-	
-	public static void dash(double yRot, double degrees, Vector3d scale)
+	public static void dash(Entity entity, double yRot, double degrees, double xz, double y)
 	{
 		double x = Math.cos(Math.toRadians(yRot + degrees));
         double z = Math.sin(Math.toRadians(yRot + degrees));
-        scale.mul(x, 1.0D, z);
+        entity.push(xz * x, y, xz * z);
 	}
 	
 	public static Vec2 lookAt(Vec3 start, Vec3 end)

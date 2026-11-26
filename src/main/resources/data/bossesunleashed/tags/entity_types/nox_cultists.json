@@ -1,5 +1,5 @@
 {
-	"__comment": "all entities that immune to arcana flame.",
+	"comment": "all entities that considered as nox cultist.",
 	"values": [
 		"bossesunleashed:cultist",
 		"bossesunleashed:cultist_shaman"

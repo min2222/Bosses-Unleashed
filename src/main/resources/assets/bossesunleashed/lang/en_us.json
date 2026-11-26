@@ -3,6 +3,7 @@
 	"biome.bossesunleashed.celestial_field": "Celestial Field",
 	"entity.bossesunleashed.jellyfish": "Jellyfish",
 	"entity.bossesunleashed.celestial_jellyfish": "Celestial Jellyfish",
+	"entity.bossesunleashed.celestial_jellyfish_clone": "Celestial Jellyfish",
 	"entity.bossesunleashed.mini_jellyfish": "Mini Jellyfish",
 	"entity.bossesunleashed.celestial_orb": "Celestial Orb",
 	"entity.bossesunleashed.celestial_explosion": "Celestial Explosion",
@@ -44,6 +45,6 @@
 	"item.bossesunleashed.nox_spawn_egg": "Nox Spawn Egg",
 	"item.bossesunleashed.cultist_spawn_egg": "Cultist Spawn Egg",
 	"item.bossesunleashed.cultist_shaman_spawn_egg": "Cultist Shaman Spawn Egg",
-	"death.attack.arcana_flame": "%1$s went up in flames",
-	"death.attack.arcana_flame.player": "%1$s walked into fire whilst fighting %2$s"
+	"death.attack.arcana_flame": "%1$s went up in arcana flames",
+	"death.attack.arcana_flame.player": "%1$s engulfed into arcana flame whilst fighting %2$s"
 }

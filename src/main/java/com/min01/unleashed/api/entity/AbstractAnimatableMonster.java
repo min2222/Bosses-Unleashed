@@ -7,6 +7,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.WalkAnimationState;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -17,6 +18,9 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	private static final EntityDataAccessor<Boolean> IS_TARGET_VALID = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.BOOLEAN);
 
 	public final ModelPartPos modelPartPos = new ModelPartPos();
+	
+	public final WalkAnimationState animationState = new WalkAnimationState();
+	public final WalkAnimationState deathState = new WalkAnimationState();
 	
 	public AbstractAnimatableMonster(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -31,6 +35,16 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 		this.entityData.define(ANIMATION_TICK, 0);
 		this.entityData.define(IS_TARGET_VALID, false);
 	}
+    
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey)
+    {
+    	super.onSyncedDataUpdated(pKey);
+    	if(pKey.equals(ANIMATION_STATE))
+    	{
+    		this.onAnimationStart(this.getAnimationState());
+    	}
+    }
     
     @Override
     public void tick()
@@ -54,16 +68,15 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 				this.setAnimationState(0);
 			}
 		}
+    	this.updateAnimation(this.animationState, this.getAnimationTick());
+    	this.updateAnimation(this.deathState, this.deathTime);
     }
     
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey)
+    //same logic with LivingEntity#updateWalkAnimation;
+    public void updateAnimation(WalkAnimationState state, float tick)
     {
-    	super.onSyncedDataUpdated(pKey);
-    	if(pKey.equals(ANIMATION_STATE))
-    	{
-    		this.onAnimationStart(this.getAnimationState());
-    	}
+        float speed = Math.min(tick * 4.0F, 1.0F);
+        state.update(speed, 0.4F);
     }
 	
     @Override

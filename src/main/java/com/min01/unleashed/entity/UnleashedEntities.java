@@ -2,6 +2,7 @@ package com.min01.unleashed.entity;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
+import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.living.CultistEntity;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
@@ -26,10 +27,11 @@ public class UnleashedEntities
 	
 	public static final RegistryObject<EntityType<CameraShakeEntity>> CAMERA_SHAKE = registerEntity("camera_shake", EntityType.Builder.<CameraShakeEntity>of(CameraShakeEntity::new, MobCategory.MISC).sized(0.0F, 0.0F));
 
+	public static final RegistryObject<EntityType<CelestialJellyfishEntity>> CELESTIAL_JELLYFISH = registerEntity("celestial_jellyfish", createBuilder(CelestialJellyfishEntity::new, MobCategory.MONSTER).sized(0.875F, 0.5F).fireImmune().clientTrackingRange(100));
+	public static final RegistryObject<EntityType<CelestialJellyfishCloneEntity>> CELESTIAL_JELLYFISH_CLONE = registerEntity("celestial_jellyfish_clone", createBuilder(CelestialJellyfishCloneEntity::new, MobCategory.MONSTER).sized(0.875F, 0.5F).fireImmune().clientTrackingRange(100));
 	public static final RegistryObject<EntityType<MiniJellyfishEntity>> MINI_JELLYFISH = registerEntity("mini_jellyfish", createBuilder(MiniJellyfishEntity::new, MobCategory.CREATURE).sized(0.875F, 0.5F).fireImmune());
-	public static final RegistryObject<EntityType<CelestialJellyfishEntity>> CELESTIAL_JELLYFISH = registerEntity("celestial_jellyfish", createBuilder(CelestialJellyfishEntity::new, MobCategory.MONSTER).sized(0.875F, 0.5F).fireImmune());
 	
-	public static final RegistryObject<EntityType<CelestialOrbEntity>> CELESTIAL_ORB = registerEntity("celestial_orb", createBuilder(CelestialOrbEntity::new, MobCategory.MISC).fireImmune().sized(0.5F, 0.5F));
+	public static final RegistryObject<EntityType<CelestialOrbEntity>> CELESTIAL_ORB = registerEntity("celestial_orb", createBuilder(CelestialOrbEntity::new, MobCategory.MISC).fireImmune().clientTrackingRange(100).sized(0.5F, 0.5F));
 	public static final RegistryObject<EntityType<CelestialExplosionEntity>> CELESTIAL_EXPLOSION = registerEntity("celestial_explosion", createBuilder(CelestialExplosionEntity::new, MobCategory.MISC).sized(5.0F, 5.0F));
 	public static final RegistryObject<EntityType<WormholeEntity>> WORMHOLE = registerEntity("wormhole", createBuilder(WormholeEntity::new, MobCategory.MISC).sized(3.0F, 3.0F));
 	

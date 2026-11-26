@@ -2,7 +2,6 @@ package com.min01.unleashed.util;
 
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -14,44 +13,20 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.animation.KeyframeAnimations;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 
 public class UnleashedClientUtil 
 {
-	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
 	public static final Matrix4f INVERSE_MAT = new Matrix4f();
 	
 	public static boolean isFirstPersonPlayer(Entity entity)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
 		return entity.equals(minecraft.cameraEntity) && minecraft.options.getCameraType().isFirstPerson();
-	}
-
-	//fix conflict with walk anim;
-	//if mob use multiple walk anim in different condition, pAnimationScaleFactor should be value of one that currently playing;
-	//idle animation use weight with this method to prevent idle anim playing;
-	//other animations use entity.isAnimationPlaying() check to prevent walk anim playing;
-	/*float limb = Math.min(limbSwingAmount * pAnimationScaleFactor, 1.0F);
-	float weight = 1.0F - limb;
-	if(entity.isAnimationPlaying())
-	{
-		limbSwingAmount = Math.max(limb - 1.0F, 0.0F);
-	}*/
-	public static void animate(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float weight) 
-	{
-		animationState.updateTime(ageInTicks, 1.0F);
-		animationState.ifStarted(t -> 
-		{
-			KeyframeAnimations.animate(model, definition, animationState.getAccumulatedTime(), weight, ANIMATION_VECTOR_CACHE);
-		});
 	}
 	
 	//https://github.com/Binaris00/ElectroblobsWizardryRedux/blob/master/common/src/main/java/com/binaris/wizardry/client/particle/ParticleSphere.java

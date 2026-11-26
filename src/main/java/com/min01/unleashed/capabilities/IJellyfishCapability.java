@@ -17,10 +17,8 @@ public interface IJellyfishCapability extends ICapabilitySerializable<CompoundTa
 	ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "jellyfish");
 	
 	void tick(Player player);
-	
-	void setJellyfishUUID(Optional<UUID> optional);
 
-	void spawnJellyfish(Player player);
+	void setJellyfishUUID(Optional<UUID> optional);
 	
 	void removeJellyfish(Player player);
 }

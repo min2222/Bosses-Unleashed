@@ -31,6 +31,11 @@ public interface IAnimatable
 		return this.getAnimationTick() > 0;
 	}
 	
+	default boolean canUse()
+	{
+		return true;
+	}
+	
 	default boolean canMove()
 	{
 		return true;

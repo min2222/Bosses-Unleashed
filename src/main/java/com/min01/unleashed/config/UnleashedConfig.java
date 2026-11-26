@@ -6,15 +6,38 @@ public class UnleashedConfig
 {
 	public static final ForgeConfigSpec CONFIG_SPEC = build();
 
+	//client;
 	public static ForgeConfigSpec.BooleanValue cameraShakes;
 	public static ForgeConfigSpec.BooleanValue bossMusic;
-	
+
+	//common;
 	public static ForgeConfigSpec.BooleanValue spawnJellyfish;
-	public static ForgeConfigSpec.IntValue wormholeLifeTick;
+	public static ForgeConfigSpec.IntValue wormholeLifeTime;
+	
+	//equipment;
+	public static ForgeConfigSpec.DoubleValue miniJellyfishOrbDamage;
+	public static ForgeConfigSpec.DoubleValue miniJellyfishDashDist;
+	public static ForgeConfigSpec.IntValue miniJellyfishCooldown;
+	public static ForgeConfigSpec.DoubleValue umbrellaOrbDamage;
+	public static ForgeConfigSpec.DoubleValue umbrellaDistance;
+	public static ForgeConfigSpec.DoubleValue umbrellaYDistance;
+	public static ForgeConfigSpec.DoubleValue umbrellaFallingMultiplier;
+	public static ForgeConfigSpec.IntValue umbrellaDashCooldown;
+	public static ForgeConfigSpec.IntValue umbrellaDashTick;
+	public static ForgeConfigSpec.BooleanValue umbrellaClimbMode;
+	
+	//celestial jellyfish;
+	public static ForgeConfigSpec.IntValue explosionTime;
 	public static ForgeConfigSpec.IntValue phase1DealTime;
 	public static ForgeConfigSpec.IntValue phase2DealTime;
 	public static ForgeConfigSpec.IntValue phase1DashCount;
 	public static ForgeConfigSpec.IntValue phase2DashCount;
+	public static ForgeConfigSpec.IntValue cloneDashCount;
+	public static ForgeConfigSpec.IntValue cloneCount;
+	public static ForgeConfigSpec.DoubleValue phase1OrbDamage;
+	public static ForgeConfigSpec.DoubleValue phase2OrbDamage;
+	
+	//nox;
 	
     public static ForgeConfigSpec build() 
     {
@@ -25,13 +48,34 @@ public class UnleashedConfig
     	bossMusic = config.comment("whether to play custom music during boss fights.").define("bossMusic", true);
         config.pop();
         
+    	config.push("Common Settings");
+    	spawnJellyfish = config.comment("whether natrual spawning of jellyfish should be enabled in celestial field").define("spawnJellyfish", true);
+    	wormholeLifeTime = config.comment("min tick until wormhole disappear").defineInRange("wormholeLifeTime", 200, 0, Integer.MAX_VALUE);
+    	config.pop();
+    	
+    	config.push("Equipment Settings");
+    	miniJellyfishOrbDamage = config.comment("celestial orb damage for mini jellyfish").defineInRange("miniJellyfishOrbDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	miniJellyfishDashDist = config.comment("max dash distance for mini jellyfish").defineInRange("miniJellyfishDashDist", 1.5F, 0.0F, Float.MAX_VALUE);
+    	miniJellyfishCooldown = config.comment("cooldown (in ticks) for mini jellyfish dash").defineInRange("miniJellyfishCooldown", 15, 0, Integer.MAX_VALUE);
+    	umbrellaOrbDamage = config.comment("celestial orb damage for umbrella dash").defineInRange("umbrellaOrbDamage", 5.0F, 0.0F, Float.MAX_VALUE);
+    	umbrellaDistance = config.comment("horizontal distance for umbrella dash").defineInRange("umbrellaDistance", 15.0F, 0.0F, Float.MAX_VALUE);
+    	umbrellaYDistance = config.comment("vertical distance for umbrella dash").defineInRange("umbrellaYDistance", 0.5F, 0.0F, Float.MAX_VALUE);
+    	umbrellaFallingMultiplier = config.comment("slow falling multiplier for unfolded unbrella, lower value means slower fall").defineInRange("umbrellaFallingMultiplier", 0.3F, 0.0F, Float.MAX_VALUE);
+    	umbrellaDashCooldown = config.comment("cooldown (in ticks) for umbrella dash").defineInRange("umbrellaDashCooldown", 100, 0, Integer.MAX_VALUE);
+    	umbrellaDashTick = config.comment("duration for umbrella dash").defineInRange("umbrellaDashTick", 20, 0, Integer.MAX_VALUE);
+    	umbrellaClimbMode = config.comment("enable experimental climb mode for umbrella dash").define("umbrellaClimbMode", false);
+    	config.pop();
+        
     	config.push("Celestial Jellyfish Settings");
-    	spawnJellyfish = config.comment("whether natrual spawning of jellyfish should be enabled in celestial field.").define("spawnJellyfish", true);
-    	wormholeLifeTick = config.comment("maximum tick before wormhole disappear.").defineInRange("wormholeLifeTick", 200, 0, Integer.MAX_VALUE);
-    	phase1DealTime = config.comment("maximum tick of deal time in phase 1 of jellyfish.").defineInRange("phase1DealTime", 100, 0, Integer.MAX_VALUE);
-    	phase2DealTime = config.comment("maximum tick of deal time in phase 2 of jellyfish.").defineInRange("phase2DealTime", 60, 0, Integer.MAX_VALUE);
-    	phase1DashCount = config.comment("maximum count of dash in phase 1 of jellyfish.").defineInRange("phase1DashCount", 3, 1, Integer.MAX_VALUE);
-    	phase2DashCount = config.comment("maximum count of dash in phase 2 of jellyfish.").defineInRange("phase2DashCount", 5, 1, Integer.MAX_VALUE);
+    	explosionTime = config.comment("min tick before jellyfish explode in final phase").defineInRange("explosionTime", 200, 1, Integer.MAX_VALUE);
+    	phase1DealTime = config.comment("max deal time (in ticks) in phase 1").defineInRange("phase1DealTime", 100, 0, Integer.MAX_VALUE);
+    	phase2DealTime = config.comment("max deal time (in ticks) in phase 2").defineInRange("phase2DealTime", 60, 0, Integer.MAX_VALUE);
+    	phase1DashCount = config.comment("max dash count in phase 1").defineInRange("phase1DashCount", 3, 1, Integer.MAX_VALUE);
+    	phase2DashCount = config.comment("max dash count in phase 2").defineInRange("phase2DashCount", 5, 1, Integer.MAX_VALUE);
+    	cloneDashCount = config.comment("max dash count of clones in phase 2").defineInRange("cloneDashCount", 2, 1, Integer.MAX_VALUE);
+    	cloneCount = config.comment("max clone summon count").defineInRange("cloneCount", 4, 1, Integer.MAX_VALUE);
+    	phase1OrbDamage = config.comment("celestial orb damage in phase 1").defineInRange("phase1OrbDamage", 20.0F, 0.0F, Float.MAX_VALUE);
+    	phase2OrbDamage = config.comment("celestial orb damage in phase 2").defineInRange("phase2OrbDamage", 20.0F, 0.0F, Float.MAX_VALUE);
         config.pop();
 
     	config.push("Nox Settings");

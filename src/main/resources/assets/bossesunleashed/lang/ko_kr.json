@@ -3,6 +3,7 @@
 	"biome.bossesunleashed.celestial_field": "천상의 필드",
 	"entity.bossesunleashed.jellyfish": "해파리",
 	"entity.bossesunleashed.celestial_jellyfish": "천상의 해파리",
+	"entity.bossesunleashed.celestial_jellyfish_clone": "천상의 해파리",
 	"entity.bossesunleashed.mini_jellyfish": "미니 해파리",
 	"entity.bossesunleashed.celestial_orb": "천상의 구체",
 	"entity.bossesunleashed.celestial_explosion": "천상의 폭발",
@@ -44,6 +45,6 @@
 	"item.bossesunleashed.nox_spawn_egg": "녹스 생성 알",
 	"item.bossesunleashed.cultist_spawn_egg": "광신도 생성 알",
 	"item.bossesunleashed.cultist_shaman_spawn_egg": "광신도 주술사 생성 알",
-	"death.attack.arcana_flame": "%1$s이(가) 화염에 휩싸였습니다",
-	"death.attack.arcana_flame.player": "%1$s이(가) %2$s과(와) 싸우다가 불에 빠졌습니다"
+	"death.attack.arcana_flame": "%1$s이(가) 아르카나 화염에 휩싸였습니다",
+	"death.attack.arcana_flame.player": "%1$s이(가) %2$s과(와) 싸우다가 아르카나 화염에 삼켜졌습니다"
 }

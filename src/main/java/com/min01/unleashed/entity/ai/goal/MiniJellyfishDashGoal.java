@@ -1,11 +1,12 @@
 package com.min01.unleashed.entity.ai.goal;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
-import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEntity>
@@ -16,32 +17,39 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 	}
 	
 	@Override
+	public void start()
+	{
+		super.start();
+		this.mob.setAnimationState(1);
+		if(this.mob.getTarget() != null)
+		{
+			LivingEntity target = this.mob.getTarget();
+			Vec3 start = this.mob.position();
+			Vec3 end = target.position().add(0.0F, target.getBbHeight() / 2.0F, 0.0F);
+			double dist = UnleashedUtil.getSpeedToward(start, end);
+
+			Vec3 motion = UnleashedUtil.getVectorTowards(start, end, Math.min(dist, UnleashedConfig.miniJellyfishDashDist.get()));
+			this.mob.lookAtTarget();
+			this.mob.setDeltaMovement(motion);
+		}
+	}
+	
+	@Override
 	public void tick() 
 	{
 		super.tick();
 		UnleashedUtil.lookAtDirection(this.mob, Anchor.EYES);
 	}
-
-	@Override
-	public void run() 
-	{
-		if(this.mob.getTarget() != null)
-		{
-			Vec3 motion = UnleashedUtil.getVectorTowards(this.mob.position(), this.mob.getTarget().getEyePosition(), 1.5F);
-			this.mob.setDeltaMovement(motion);
-		}
-		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 1.5F, 1.0F);
-	}
 	
 	@Override
-	public int getDelay() 
+	public boolean requiresUpdateEveryTick()
 	{
-		return 1;
+		return true;
 	}
 
 	@Override
 	public int getInterval() 
 	{
-		return 30;
+		return UnleashedConfig.miniJellyfishCooldown.get();
 	}
 }

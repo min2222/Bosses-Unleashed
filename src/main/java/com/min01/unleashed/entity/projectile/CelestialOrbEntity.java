@@ -2,6 +2,7 @@ package com.min01.unleashed.entity.projectile;
 
 import java.util.List;
 
+import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -58,17 +59,35 @@ public class CelestialOrbEntity extends GenericProjectileEntity
 	{
 		super.tick();
 		Entity owner = this.getOwner();
-		if(owner == null || !owner.isAlive() || this.tickCount >= 300)
+		//no !owner.isAlive() check for phase2 transition in jellyfish;
+		if(owner == null || this.tickCount >= 300)
 		{
 			this.discard();
 		}
 		if(owner instanceof CelestialJellyfishEntity jellyfish)
 		{
+			if(jellyfish.getCloneId() == 0 && jellyfish.getPhase() == 2)
+			{
+				//long delay when clone mode;
+				if(this.tickCount >= 100)
+				{
+					this.explode();
+				}
+				return;
+			}
 			int animationTick = jellyfish.getAnimationTick();
+			float dist = UnleashedUtil.horizontalDistanceTo(this, jellyfish);
+			//phase2 transition;
+			if(!jellyfish.isAlive())
+			{
+				if(dist <= 3.5F)
+				{
+					this.discard();
+				}
+			}
 			//state 4 = rewind orb;
 			if(jellyfish.isAnimationPlaying(4))
 			{
-				float dist = UnleashedUtil.horizontalDistanceTo(this, jellyfish);
 				if(dist <= 3.5F)
 				{
 					this.discard();
@@ -82,6 +101,14 @@ public class CelestialOrbEntity extends GenericProjectileEntity
 			}
     		//state 3 = orb;
 			else if(!jellyfish.isAnimationPlaying(3) && this.tickCount >= 40)
+			{
+				this.explode();
+			}
+		}
+		else if(owner instanceof CelestialJellyfishCloneEntity)
+		{
+			//long delay for clones;
+			if(this.tickCount >= 100)
 			{
 				this.explode();
 			}
@@ -111,7 +138,7 @@ public class CelestialOrbEntity extends GenericProjectileEntity
 	{
 		if(this.getOwner() != null)
 		{
-			return entity != this.getOwner() && !entity.isAlliedTo(this.getOwner());
+			return entity != this.getOwner() && !this.getOwner().isAlliedTo(entity);
 		}
 		return true;
 	}

@@ -1,5 +1,5 @@
 {
-	"__comment": "all biomes that wormhole able to spawn in.",
+	"comment": "all biomes that wormhole able to spawn in.",
 	"values": [
 		"minecraft:end_highlands"
 	]

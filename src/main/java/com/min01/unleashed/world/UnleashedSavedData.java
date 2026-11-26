@@ -21,6 +21,7 @@ public class UnleashedSavedData extends SavedData
 {
 	public static final String NAME = "unleashed_data";
 	private final Map<UUID, RespawnData> respawnData = new HashMap<>();
+	private boolean isJellyfishSpawned;
 	
     public static UnleashedSavedData get(Level level)
     {
@@ -44,6 +45,7 @@ public class UnleashedSavedData extends SavedData
         	CompoundTag respawnData = tag.getCompound("RespawnData");
         	data.setRespawnData(uuid, RespawnData.read(respawnData));
         }
+        data.setJellyfishSpawned(nbt.getBoolean("isJellyfishSpawned"));
         return data;
     }
 	
@@ -59,7 +61,19 @@ public class UnleashedSavedData extends SavedData
     		list.add(tag);
     	}
     	nbt.put("RespawnData", list);
+    	nbt.putBoolean("isJellyfishSpawned", this.isJellyfishSpawned());
 		return nbt;
+	}
+	
+	public void setJellyfishSpawned(boolean value)
+	{
+		this.isJellyfishSpawned = value;
+		this.setDirty();
+	}
+	
+	public boolean isJellyfishSpawned()
+	{
+		return this.isJellyfishSpawned;
 	}
 
 	public void setRespawnData(UUID uuid, BlockPos prevPos, BlockPos respawnPos, ResourceKey<Level> prevDimension, ResourceKey<Level> respawnDimension)

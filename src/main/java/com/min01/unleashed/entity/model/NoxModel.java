@@ -1,6 +1,7 @@
 package com.min01.unleashed.entity.model;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
 import com.min01.unleashed.entity.animation.NoxAnimation;
 import com.min01.unleashed.entity.animation.NoxAnimation2;
 import com.min01.unleashed.entity.living.NoxEntity;
@@ -154,7 +155,8 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
-		boolean isPhase2 = entity.getPhase() >= 1;
+		
+		boolean isPhase2 = entity.getPhase() > 0;
 		this.weapon.visible = !isPhase2;
 		this.weapon2.visible = isPhase2;
 		
@@ -163,29 +165,44 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 			this.weapon2.visible = false;
 		}
 		
-		float limb = Math.min(limbSwingAmount * 2.5F, 1.0F);
-		float weight = 1.0F - limb;
-		if(entity.isAnimationPlaying())
+		float partialTicks = ageInTicks - entity.tickCount;
+		float speed = entity.animationState.speed(partialTicks);
+		float position = entity.animationState.position(partialTicks);
+		float death = entity.deathState.speed(partialTicks);
+		if(speed > 1.0F)
 		{
-			limbSwingAmount = Math.max(limb - 1.0F, 0.0F);
+			speed = 1.0F;
 		}
 		
-		UnleashedClientUtil.animate(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
-		this.animate(entity.swingAnimationState, isPhase2 ? NoxAnimation2.SWING_PHASE2 : NoxAnimation.SWING, ageInTicks);
-		this.animate(entity.hitCombo2AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO2_PHASE2 : NoxAnimation.HIT_COMBO2, ageInTicks);
-		this.animate(entity.hitCombo3AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO3_PHASE2 : NoxAnimation.HIT_COMBO3, ageInTicks);
-		this.animate(entity.hitCombo4AnimationState, NoxAnimation2.HIT_COMBO4, ageInTicks);
-		this.animate(entity.smashAnimationState, NoxAnimation.SMASH, ageInTicks);
-		this.animate(entity.orbShootAnimationState, isPhase2 ? NoxAnimation2.ORB_SHOOT_PHASE2 : NoxAnimation.ORB_SHOOT, ageInTicks);
-		this.animate(entity.laserStartAnimationState, isPhase2 ? NoxAnimation2.LASER_START_PHASE2 : NoxAnimation.LASER_START, ageInTicks);
-		this.animate(entity.laserShootingAnimationState, isPhase2 ? NoxAnimation2.LASER_SHOOTING_PHASE2 : NoxAnimation.LASER_SHOOTING, ageInTicks);
-		this.animate(entity.laserEndAnimationState, isPhase2 ? NoxAnimation2.LASER_END_PHASE2 : NoxAnimation.LASER_END, ageInTicks);
-		this.animate(entity.phase2AnimationState, NoxAnimation.PHASE2, ageInTicks);
-		this.animate(entity.tornadoStartAnimationState, NoxAnimation2.TORNADO_START, ageInTicks);
-		this.animate(entity.tornadoSpinningAnimationState, NoxAnimation2.TORNADO_SPINNING, ageInTicks);
-		this.animate(entity.tornadoEndAnimationState, NoxAnimation2.TORNADO_END, ageInTicks);
-		this.animate(entity.deathAnimationState, NoxAnimation2.DEATH, ageInTicks);
-		this.animateWalk(isPhase2 ? NoxAnimation2.MOVE_PHASE2 : NoxAnimation.MOVE, limbSwing, limbSwingAmount, 2.5F, 2.5F);
+		if(death > 1.0F)
+		{
+			death = 1.0F;
+		}
+
+		float animSpeed = Math.max(speed - death, 0.0F);
+		float walkSpeed = Math.max(limbSwingAmount - animSpeed, 0.0F);
+		
+		float anim = Math.min(animSpeed * 1.0F, 1.0F);
+		float dead = Math.min(death * 1.0F, 1.0F);
+		float limb = Math.min(walkSpeed * 2.5F, 1.0F);
+		
+		float weight = 1.0F - Math.max(Math.max(anim, limb), dead);
+		
+		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, weight);
+		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, isPhase2 ? NoxAnimation2.SWING_PHASE2 : NoxAnimation.SWING, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.hitCombo2AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO2_PHASE2 : NoxAnimation.HIT_COMBO2, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.hitCombo3AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO3_PHASE2 : NoxAnimation.HIT_COMBO3, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.hitCombo4AnimationState, NoxAnimation2.HIT_COMBO4, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.smashAnimationState, NoxAnimation.SMASH, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.orbShootAnimationState, isPhase2 ? NoxAnimation2.ORB_SHOOT_PHASE2 : NoxAnimation.ORB_SHOOT, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.laserStartAnimationState, isPhase2 ? NoxAnimation2.LASER_START_PHASE2 : NoxAnimation.LASER_START, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.laserShootingAnimationState, isPhase2 ? NoxAnimation2.LASER_SHOOTING_PHASE2 : NoxAnimation.LASER_SHOOTING, ageInTicks, position, animSpeed, 1.0F, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.laserEndAnimationState, isPhase2 ? NoxAnimation2.LASER_END_PHASE2 : NoxAnimation.LASER_END, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.phase2AnimationState, NoxAnimation.PHASE2, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.tornadoStartAnimationState, NoxAnimation2.TORNADO_START, ageInTicks, animSpeed, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.tornadoSpinningAnimationState, NoxAnimation2.TORNADO_SPINNING, ageInTicks, position, animSpeed, 1.0F, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, NoxAnimation2.DEATH, ageInTicks, death, 1.0F);
+		this.animateWalk(isPhase2 ? NoxAnimation2.MOVE_PHASE2 : NoxAnimation.MOVE, limbSwing, walkSpeed, 2.5F, 2.5F);
 	}
 
 	@Override
