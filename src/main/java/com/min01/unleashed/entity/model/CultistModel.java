@@ -90,34 +90,11 @@ public class CultistModel extends HierarchicalModel<CultistEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 
-		float partialTicks = ageInTicks - entity.tickCount;
-		float speed = entity.animationState.speed(partialTicks);
-		float death = entity.deathState.speed(partialTicks);
-		if(speed > 1.0F)
-		{
-			speed = 1.0F;
-		}
-		
-		if(death > 1.0F)
-		{
-			death = 1.0F;
-		}
-		
-		float animSpeed = Math.max(speed - death, 0.0F);
-		float walkSpeed = Math.max(limbSwingAmount - animSpeed, 0.0F);
-		
-		float anim = Math.min(animSpeed * 1.0F, 1.0F);
-		float dead = Math.min(death * 1.0F, 1.0F);
-		float limb = Math.min(walkSpeed * 3.5F, 1.0F);
-		
-		float weight = 1.0F - Math.max(Math.max(anim, limb), dead);
-		
-		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, CultistAnimation.IDLE, ageInTicks, weight);
-		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistAnimation.SWING, ageInTicks, animSpeed, 1.0F);
-		AdvancedKeyframeAnimations.animate(this, entity.stabAnimationState, CultistAnimation.STAB, ageInTicks, animSpeed, 1.0F);
-		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, CultistAnimation.DEATH, ageInTicks, death, 1.0F);
-		
-		this.animateWalk(CultistAnimation.WALK, limbSwing, walkSpeed, 3.5F, 3.5F);
+		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, CultistAnimation.IDLE, ageInTicks, limbSwingAmount, entity.getCurrentAnimation());
+		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistAnimation.SWING, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.stabAnimationState, CultistAnimation.STAB, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, CultistAnimation.DEATH, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, CultistAnimation.WALK, limbSwing, limbSwingAmount, entity.getCurrentAnimation());
 	}
 
 	@Override

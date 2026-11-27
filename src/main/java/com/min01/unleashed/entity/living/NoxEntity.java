@@ -8,6 +8,7 @@ import org.joml.Quaternionf;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
+import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.client.ModdedBossEvent;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.sound.BossMusic;
@@ -38,7 +39,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,20 +61,21 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 
 	public final ModdedBossEvent bossEvent;
 	
-	public final AnimationState idleAnimationState = new AnimationState();
-	public final AnimationState swingAnimationState = new AnimationState();
-	public final AnimationState hitCombo2AnimationState = new AnimationState();
-	public final AnimationState hitCombo3AnimationState = new AnimationState();
-	public final AnimationState hitCombo4AnimationState = new AnimationState();
-	public final AnimationState smashAnimationState = new AnimationState();
-	public final AnimationState orbShootAnimationState = new AnimationState();
-	public final AnimationState laserStartAnimationState = new AnimationState();
-	public final AnimationState laserShootingAnimationState = new AnimationState();
-	public final AnimationState laserEndAnimationState = new AnimationState();
-	public final AnimationState phase2AnimationState = new AnimationState();
-	public final AnimationState tornadoStartAnimationState = new AnimationState();
-	public final AnimationState tornadoSpinningAnimationState = new AnimationState();
-	public final AnimationState deathAnimationState = new AnimationState();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState().idle();
+	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState().factor(2.5F).walk();
+	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(1.5F);
+	public final AdvancedAnimationState hitCombo2AnimationState = new AdvancedAnimationState(4.0F);
+	public final AdvancedAnimationState hitCombo3AnimationState = new AdvancedAnimationState(4.0F);
+	public final AdvancedAnimationState hitCombo4AnimationState = new AdvancedAnimationState(5.0F);
+	public final AdvancedAnimationState smashAnimationState = new AdvancedAnimationState(1.875F);
+	public final AdvancedAnimationState orbShootAnimationState = new AdvancedAnimationState(1.75F);
+	public final AdvancedAnimationState laserStartAnimationState = new AdvancedAnimationState(1.5F);
+	public final AdvancedAnimationState laserShootingAnimationState = new AdvancedAnimationState();
+	public final AdvancedAnimationState laserEndAnimationState = new AdvancedAnimationState(0.75F);
+	public final AdvancedAnimationState phase2AnimationState = new AdvancedAnimationState(7.0F);
+	public final AdvancedAnimationState tornadoStartAnimationState = new AdvancedAnimationState(0.7F).hold();
+	public final AdvancedAnimationState tornadoSpinningAnimationState = new AdvancedAnimationState().hold();
+	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState(2.25F);
 	
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -141,10 +142,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 			{
 	            this.level.broadcastEntityEvent(this, (byte) 100);
 			}
-		}
-		else
-		{
-			this.idleAnimationState.animateWhen(!this.walkAnimation.isMoving() && !this.isAnimationPlaying(), this.tickCount);
 		}
 		//phase2 transition;
 		if(!this.isAnimationPlaying(10))
@@ -240,10 +237,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     @Override
     public void onAnimationStart(int animationState)
     {
+		this.stopAllAnimationStates();
     	if(animationState == 2)
     	{
     		this.swingAnimationState.startIfStopped(this.tickCount);
-    		//TODO must stop after start;
     	}
     	if(animationState == 3)
     	{
@@ -289,24 +286,31 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	{
     		this.hitCombo4AnimationState.startIfStopped(this.tickCount);
     	}
-		this.stopAllAnimationStates();
     }
     
     @Override
-    public void stopAllAnimationStates()
+    public void onAnimationTick()
     {
-    	this.swingAnimationState.stop();
-    	this.hitCombo2AnimationState.stop();
-    	this.hitCombo3AnimationState.stop();
-    	this.hitCombo4AnimationState.stop();
-    	this.smashAnimationState.stop();
-    	this.orbShootAnimationState.stop();
-    	this.laserStartAnimationState.stop();
-    	this.laserShootingAnimationState.stop();
-    	this.laserEndAnimationState.stop();
-    	this.phase2AnimationState.stop();
-    	this.tornadoStartAnimationState.stop();
-    	this.tornadoSpinningAnimationState.stop();
+    	//update first;
+    	this.idleAnimationState.update(this);
+    	this.moveAnimationState.update(this);
+    	
+    	this.idleAnimationState.startIfStopped(this.tickCount);
+    	this.moveAnimationState.startIfStopped(this.tickCount);
+    	
+    	this.swingAnimationState.update(this);
+    	this.hitCombo2AnimationState.update(this);
+    	this.hitCombo3AnimationState.update(this);
+    	this.hitCombo4AnimationState.update(this);
+    	this.smashAnimationState.update(this);
+    	this.orbShootAnimationState.update(this);
+    	this.laserStartAnimationState.update(this);
+    	this.laserShootingAnimationState.update(this);
+    	this.laserEndAnimationState.update(this);
+    	this.phase2AnimationState.update(this);
+    	this.tornadoStartAnimationState.update(this);
+    	this.tornadoSpinningAnimationState.update(this);
+    	this.deathAnimationState.update(this);
     }
     
     @Override
@@ -344,11 +348,44 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     }
     
     @Override
+    public void stopAllAnimationStates()
+    {
+    	this.swingAnimationState.stop();
+    	this.hitCombo2AnimationState.stop();
+    	this.hitCombo3AnimationState.stop();
+    	this.hitCombo4AnimationState.stop();
+    	this.smashAnimationState.stop();
+    	this.orbShootAnimationState.stop();
+    	this.laserStartAnimationState.stop();
+    	this.laserShootingAnimationState.stop();
+    	this.laserEndAnimationState.stop();
+    	this.phase2AnimationState.stop();
+    	this.tornadoStartAnimationState.stop();
+    	this.tornadoSpinningAnimationState.stop();
+    }
+    
+    @Override
+    public boolean hurt(DamageSource pSource, float pAmount) 
+    {
+    	UnleashedUtil.cancelWalkAnim(this);
+    	if(!pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+    	{
+    		//phase2;
+    		if(this.isAnimationPlaying(10))
+    		{
+        		return false;
+    		}
+    	}
+    	return super.hurt(pSource, pAmount);
+    }
+    
+    @Override
     public void die(DamageSource pDamageSource)
     {
     	super.die(pDamageSource);
     	if(this.level.isClientSide)
     	{
+    		this.stopAllAnimationStates();
     		this.deathAnimationState.startIfStopped(this.tickCount);
     	}
     }
@@ -357,7 +394,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     protected void tickDeath()
     {
     	++this.deathTime;
-    	if(this.deathTime >= this.convertToTick(2.25F) && !this.level.isClientSide() && !this.isRemoved()) 
+    	if(this.deathTime >= this.convertToTick(2.25F) && !this.level.isClientSide && !this.isRemoved()) 
     	{
     		this.level.broadcastEntityEvent(this, (byte) 60);
     		this.remove(Entity.RemovalReason.KILLED);
@@ -412,21 +449,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
         {
         	this.bossEvent.setName(this.getTypeName());
         }
-    }
-    
-    @Override
-    public boolean hurt(DamageSource pSource, float pAmount) 
-    {
-    	UnleashedUtil.cancelWalkAnim(this);
-    	if(!pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
-    	{
-    		//phase2;
-    		if(this.isAnimationPlaying(10))
-    		{
-        		return false;
-    		}
-    	}
-    	return super.hurt(pSource, pAmount);
     }
     
 	@Override

@@ -1,5 +1,6 @@
 package com.min01.unleashed.api.entity;
 
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.CurrentAnimationState;
 import com.min01.unleashed.api.client.ModelPartPos;
 
 import net.minecraft.nbt.CompoundTag;
@@ -7,7 +8,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.WalkAnimationState;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -15,12 +15,9 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 {
 	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Boolean> IS_TARGET_VALID = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.BOOLEAN);
 
+	protected final CurrentAnimationState currentState = new CurrentAnimationState();
 	public final ModelPartPos modelPartPos = new ModelPartPos();
-	
-	public final WalkAnimationState animationState = new WalkAnimationState();
-	public final WalkAnimationState deathState = new WalkAnimationState();
 	
 	public AbstractAnimatableMonster(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -33,7 +30,6 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 		super.defineSynchedData();
 		this.entityData.define(ANIMATION_STATE, 0);
 		this.entityData.define(ANIMATION_TICK, 0);
-		this.entityData.define(IS_TARGET_VALID, false);
 	}
     
     @Override
@@ -50,35 +46,27 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     public void tick()
     {
     	super.tick();
-    	
-		if(!this.level.isClientSide)
-		{
-			this.setTargetValid(this.getTarget() != null && this.getTarget().isAlive());
-		}
 		
     	if(this.getAnimationTick() > 0)
     	{
     		this.setAnimationTick(this.getAnimationTick() - 1);
     	}
+
+    	if(this.level.isClientSide)
+    	{
+    		this.onAnimationTick();
+    	}
     	
     	if(this.getAnimationState() != 0 && this.getAnimationTick() <= 0)
 		{
+    		//return false to prevent state reset;
 			if(this.onAnimationEnd(this.getAnimationState()))
 			{
 				this.setAnimationState(0);
 			}
 		}
-    	this.updateAnimation(this.animationState, this.getAnimationTick());
-    	this.updateAnimation(this.deathState, this.deathTime);
     }
     
-    //same logic with LivingEntity#updateWalkAnimation;
-    public void updateAnimation(WalkAnimationState state, float tick)
-    {
-        float speed = Math.min(tick * 4.0F, 1.0F);
-        state.update(speed, 0.4F);
-    }
-	
     @Override
     public void readAdditionalSaveData(CompoundTag pCompound) 
     {
@@ -95,14 +83,10 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	pCompound.putInt("AnimationState", this.getAnimationState());
     }
 	
-	public void setTargetValid(boolean value)
+    //server side only;
+	public boolean hasValidTarget()
 	{
-		this.entityData.set(IS_TARGET_VALID, value);
-	}
-	
-	public boolean isTargetValid()
-	{
-		return this.entityData.get(IS_TARGET_VALID);
+		return this.getTarget() != null && this.getTarget().isAlive();
 	}
 	
 	public boolean isAnimationPlaying(int state)
@@ -131,6 +115,12 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	{
 		return this.entityData.get(ANIMATION_TICK);
 	}
+    
+    @Override
+    public CurrentAnimationState getCurrentAnimation()
+    {
+    	return this.currentState;
+    }
 	
 	@Override
 	public ModelPartPos getModelPartPos()

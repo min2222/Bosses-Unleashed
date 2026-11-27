@@ -1,5 +1,6 @@
 package com.min01.unleashed.item;
 
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
 
@@ -32,14 +33,16 @@ public class ArcanaCannonItem extends TooltipItem
 	{
 		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), pLevel);
 		fireball.setOwner(pLivingEntity);
-		fireball.setDamage(10.0F);
+		fireball.setDamage(UnleashedConfig.arcanaCannonDamage.get().floatValue());
+		fireball.setMaxLifeTick(UnleashedConfig.arcanaCannonLifeTime.get());
+		fireball.setFireSecond(UnleashedConfig.arcanaCannonFireDuration.get());
 		fireball.setSize(2.0F);
 		fireball.setPos(pLivingEntity.getEyePosition());
 		fireball.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 0.5F, 0.0F);
 		pLevel.addFreshEntity(fireball);
 		if(pLivingEntity instanceof Player player)
 		{
-			player.getCooldowns().addCooldown(this, 40);
+			player.getCooldowns().addCooldown(this, UnleashedConfig.arcanaCannonCooldown.get());
 		}
 	}
 

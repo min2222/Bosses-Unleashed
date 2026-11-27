@@ -95,34 +95,11 @@ public class CultistShamanModel extends HierarchicalModel<CultistShamanEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 
-		float partialTicks = ageInTicks - entity.tickCount;
-		float speed = entity.animationState.speed(partialTicks);
-		float death = entity.deathState.speed(partialTicks);
-		if(speed > 1.0F)
-		{
-			speed = 1.0F;
-		}
-		
-		if(death > 1.0F)
-		{
-			death = 1.0F;
-		}
-		
-		float animSpeed = 1.0F - death;
-		float walkSpeed = Math.max(limbSwingAmount - speed, 0.0F);
-		
-		float anim = Math.min(animSpeed * 1.0F, 1.0F);
-		float dead = Math.min(death * 1.0F, 1.0F);
-		float limb = Math.min(walkSpeed * 2.5F, 1.0F);
-
-		float weight = 1.0F - Math.max(Math.max(anim, limb), dead);
-
-		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, CultistShamanAnimation.IDLE, ageInTicks, weight);
-		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistShamanAnimation.SWING, ageInTicks, animSpeed, 1.0F);
-		AdvancedKeyframeAnimations.animate(this, entity.shootAnimationState, CultistShamanAnimation.SHOOT, ageInTicks, animSpeed, 1.0F);
-		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, CultistShamanAnimation.DEATH, ageInTicks, death, 1.0F);
-		
-		this.animateWalk(CultistShamanAnimation.WALK, limbSwing, walkSpeed, 2.5F, 2.5F);
+		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, CultistShamanAnimation.IDLE, ageInTicks, limbSwingAmount, entity.getCurrentAnimation());
+		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistShamanAnimation.SWING, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.shootAnimationState, CultistShamanAnimation.SHOOT, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, CultistShamanAnimation.DEATH, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, CultistShamanAnimation.WALK, limbSwing, limbSwingAmount, entity.getCurrentAnimation());
 	}
 	
 	@Override

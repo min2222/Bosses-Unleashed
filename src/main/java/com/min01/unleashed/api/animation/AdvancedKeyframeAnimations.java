@@ -4,8 +4,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
@@ -13,83 +15,124 @@ import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.AnimationState;
 
-//for resolve conflict between animations;
-//similar with HierarchicalModel#animateWalk and WalkAnimationState;
+//modified version of KeyframeAnimations;
+//same logic with HierarchicalModel#animateWalk and WalkAnimationState;
 public class AdvancedKeyframeAnimations
 {
 	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
 	
-	//from LivingEntityRenderer;
-	//ageInTicks = partialTick + entity.tickCount;
-	//speed = limbSwingAmount;
-	//position = limbSwing;
-	//position only need for loop;
-	
-	/*float partialTicks = ageInTicks - entity.tickCount;
-	float speed = entity.animationState.speed(partialTicks);
-	float position = entity.animationState.position(partialTicks);
-	if(speed > 1.0F)
+	//modified version of AnimationChannel.Interpolation LINEAR;
+	//fix 360 degrees rotation issue;
+	//use on only 1 keyframe at end of animation;
+	public static final AnimationChannel.Interpolation NLERP = (dest, delta, keyframes, startIdx, endIdx, scale) -> 
 	{
-		speed = 1.0F;
-	}*/
-	
-	//death anim;
-	//same with above, but use this.deathTime in updateAnimation;
-	//float death = entity.deathState.speed(partialTicks);
-	//float animSpeed = Math.max(speed - death, 0.0F);
-	//use in speed param of AdvancedKeyframeAnimations#animate;
-	
-	//walk anim;
-	//animSpeed if death, otherwise just speed;
-	//float walkSpeed = Math.max(limbSwingAmount - speed, 0.0F);
-	//use in limbSwingAmount param of HierarchicalModel#animateWalk;
-	
-	//idle anim;
-	//prevent conflict between idle & other anims;
-	//turn off idle and play other ones;
-	//ignore AnimationState#ifStarted;
-	//animationScaleFactor should be value of one that currently playing;
-	
-	//only with walk;
-	/*float limb = Math.min(walkSpeed * animationScaleFactor, 1.0F);
-	
-	float weight = 1.0F - limb;*/
-	
-	//walk & other anims;
-	//animSpeed if death, otherwise just speed;
-	/*float anim = Math.min(speed * animationScaleFactor, 1.0F);
-	float limb = Math.min(walkSpeed * animationScaleFactor, 1.0F);
-	
-	float weight = 1.0F - Math.max(anim, limb);*/
-	public static void animateIdle(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float weight) 
+	    Vector3f start = keyframes[startIdx].target();
+	    Vector3f end = keyframes[endIdx].target();
+
+	    Quaternionf qStart = new Quaternionf().rotationZYX(start.z, start.y, start.x);
+	    Quaternionf qEnd = new Quaternionf().rotationZYX(end.z, end.y, end.x);
+
+	    qStart.nlerp(qEnd, delta).getEulerAnglesZYX(dest);
+
+	    return dest.mul(scale);
+	};
+
+	//same logic with HierarchicalModel#animateWalk
+	public static void animate(HierarchicalModel<?> model, AdvancedAnimationState animationState, AnimationDefinition definition, float ageInTicks) 
 	{
+		float speed = animationState.speed(getPartialTick());
+		float position = animationState.position(getPartialTick());
+		float scaleFactor = animationState.getScaleFactor();
+		float maxSpeed = animationState.getMaxSpeed();
+		
+		long time = definition.looping() ? getPosition(position, maxSpeed) : animationState.getAccumulatedTime();
+		
+		float elapsed = getElapsedSeconds(definition, animationState.getAccumulatedTime());
 		animationState.updateTime(ageInTicks, 1.0F);
-		KeyframeAnimations.animate(model, definition, animationState.getAccumulatedTime(), weight, ANIMATION_VECTOR_CACHE);
+		
+		if(isPlaying(elapsed, definition.lengthInSeconds()))
+		{
+			KeyframeAnimations.animate(model, definition, time, getScale(speed, scaleFactor), ANIMATION_VECTOR_CACHE);
+		}
 	}
 	
-	//looping;
-	public static void animate(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float position, float speed, float maxAnimationSpeed, float animationScaleFactor) 
+	//for idle;
+	public static void animateIdle(HierarchicalModel<?> model, AdvancedAnimationState animationState, AnimationDefinition definition, float ageInTicks, float limbSwingAmount, CurrentAnimationState currentState) 
 	{
-		long time = (long) (position * 50.0F * maxAnimationSpeed);
-		float scale = Math.min(speed * animationScaleFactor, 1.0F);
+		float speed = animationState.speed(getPartialTick());
+		float position = animationState.position(getPartialTick());
+		float scaleFactor = animationState.getScaleFactor();
+		float maxSpeed = animationState.getMaxSpeed();
+		float scale = getScale(speed, scaleFactor);
+		
+		AdvancedAnimationState current = currentState.getCurrentState();
+		AdvancedAnimationState walk = currentState.getWalkState();
+
+		float currentScale = getScale(current.speed(getPartialTick()), current.getScaleFactor());
+		float limbScale = getScale(limbSwingAmount, walk.getScaleFactor());
+		
+		float currentElapsed = current.getAccumulatedTime() / 1000.0F;
+		float elapsed = getElapsedSeconds(definition, animationState.getAccumulatedTime());
 		animationState.updateTime(ageInTicks, 1.0F);
-		animationState.ifStarted(t -> 
+		
+		if(current.hold && isPlaying(currentElapsed, current.getAnimationLength() / 20.0F))
 		{
-			KeyframeAnimations.animate(model, definition, time, scale, ANIMATION_VECTOR_CACHE);
-		});
+			return;
+		}
+		if(isPlaying(elapsed, definition.lengthInSeconds()))
+		{
+			KeyframeAnimations.animate(model, definition, getPosition(position, maxSpeed), getWeight(scale, Math.max(limbScale, currentScale)), ANIMATION_VECTOR_CACHE);
+		}
 	}
 	
-	//none looping;
-	public static void animate(HierarchicalModel<?> model, AnimationState animationState, AnimationDefinition definition, float ageInTicks, float speed, float animationScaleFactor) 
+	//for walk;
+	public static void animateWalk(HierarchicalModel<?> model, AdvancedAnimationState animationState, AnimationDefinition definition, float limbSwing, float limbSwingAmount, CurrentAnimationState currentState)
 	{
-		float scale = Math.min(speed * animationScaleFactor, 1.0F);
-		animationState.updateTime(ageInTicks, 1.0F);
-		animationState.ifStarted(t -> 
+		float scaleFactor = animationState.getScaleFactor();
+		float maxSpeed = animationState.getMaxSpeed();
+		float scale = getScale(limbSwingAmount, scaleFactor);
+		
+		AdvancedAnimationState current = currentState.getCurrentState();
+		
+		float currentScale = getScale(current.speed(getPartialTick()), current.getScaleFactor());
+		float currentElapsed = current.getAccumulatedTime() / 1000.0F;
+		
+		if(current.hold && isPlaying(currentElapsed, current.getAnimationLength() / 20.0F))
 		{
-			KeyframeAnimations.animate(model, definition, animationState.getAccumulatedTime(), scale, ANIMATION_VECTOR_CACHE);
-		});
+			return;
+		}
+		KeyframeAnimations.animate(model, definition, getPosition(limbSwing, maxSpeed), getWeight(scale, currentScale), ANIMATION_VECTOR_CACHE);
+	}
+
+	//same logic with HierarchicalModel#animateWalk
+	public static float getScale(float speed, float scaleFactor)
+	{
+		return Math.min(speed * scaleFactor, 1.0F);
+	}
+	
+	//same logic with HierarchicalModel#animateWalk
+	public static long getPosition(float position, float maxSpeed)
+	{
+		return (long) (position * 50.0F * maxSpeed);
+	}
+	
+	//turn off first if second is playing;
+	public static float getWeight(float first, float second)
+	{
+		return Math.max(first - second, 0.0F);
+	}
+	
+	public static boolean isPlaying(float elapsed, float lengthInSeconds)
+	{
+		return elapsed > 0.0F && elapsed < lengthInSeconds + 1;
+	}
+	
+	public static float getPartialTick()
+	{
+		//Minecraft#getFrameTime ignore game paused;
+		//and cause jittering on esc screen;
+		return Minecraft.getInstance().getPartialTick();
 	}
 	
     //split version of KeyframeAnimations;
@@ -134,5 +177,43 @@ public class AdvancedKeyframeAnimations
 	{
 		float seconds = accumulatedTime / 1000.0F;
 		return definition.looping() ? seconds % definition.lengthInSeconds() : seconds;
+	}
+	
+	//class for hold current states;
+	public static class CurrentAnimationState
+	{
+		protected AdvancedAnimationState currentState = new AdvancedAnimationState();
+		protected AdvancedAnimationState walkState = new AdvancedAnimationState();
+		protected AdvancedAnimationState idleState = new AdvancedAnimationState();
+		
+		public void setCurrentState(AdvancedAnimationState currentState)
+		{
+			this.currentState = currentState;
+		}
+		
+		public void setWalkState(AdvancedAnimationState walkState)
+		{
+			this.walkState = walkState;
+		}
+		
+		public void setIdleState(AdvancedAnimationState idleState)
+		{
+			this.idleState = idleState;
+		}
+
+		public AdvancedAnimationState getCurrentState()
+		{
+			return this.currentState;
+		}
+		
+		public AdvancedAnimationState getWalkState()
+		{
+			return this.walkState;
+		}
+		
+		public AdvancedAnimationState getIdleState()
+		{
+			return this.idleState;
+		}
 	}
 }

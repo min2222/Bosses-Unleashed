@@ -1,5 +1,6 @@
 package com.min01.unleashed.api.entity;
 
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.CurrentAnimationState;
 import com.min01.unleashed.api.client.ModelPartPos;
 
 import net.minecraft.world.entity.Mob;
@@ -11,14 +12,19 @@ public interface IAnimatable
 		return (Mob) this;
 	}
 	
-	default boolean onAnimationEnd(int animationState)
-    {
-    	return true;
-    }
-	
 	default void onAnimationStart(int animationState)
     {
     	
+    }
+	
+	default void onAnimationTick()
+    {
+    	
+    }
+	
+	default boolean onAnimationEnd(int animationState)
+    {
+    	return true;
     }
 	
 	default void stopAllAnimationStates()
@@ -45,16 +51,18 @@ public interface IAnimatable
 	{
 		return true;
 	}
-
+	
 	void setAnimationTick(int tick);
 	
 	int getAnimationTick();
+	
+	CurrentAnimationState getCurrentAnimation();
 	
 	ModelPartPos getModelPartPos();
 	
 	default int convertToTick(float seconds)
 	{
-    	return (int) Math.round(seconds * 20);
+    	return (int) Math.ceil(seconds * 20);
 	}
 	
 	default void moveToTarget()

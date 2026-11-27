@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public class ArcanaFireballEntity extends GenericProjectileEntity
@@ -74,6 +75,10 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 	
 	public void explode(HitResult pResult)
 	{
+		if(pResult instanceof EntityHitResult entityHit && !this.canExplode(entityHit.getEntity()))
+		{
+			return;
+		}
 		if(this.spawnPillar())
 		{
 			ArcanaFlamePillarEntity pillar = new ArcanaFlamePillarEntity(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), this.level);
@@ -121,7 +126,7 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 			{
 				return false;
 			}
-			return entity != owner && !entity.isAlliedTo(owner);
+			return entity != owner && !owner.isAlliedTo(entity);
 		}
 		return true;
 	}

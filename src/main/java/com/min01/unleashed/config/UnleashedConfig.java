@@ -25,6 +25,10 @@ public class UnleashedConfig
 	public static ForgeConfigSpec.IntValue umbrellaDashCooldown;
 	public static ForgeConfigSpec.IntValue umbrellaDashTick;
 	public static ForgeConfigSpec.BooleanValue umbrellaClimbMode;
+	public static ForgeConfigSpec.IntValue arcanaCannonCooldown;
+	public static ForgeConfigSpec.IntValue arcanaCannonLifeTime;
+	public static ForgeConfigSpec.IntValue arcanaCannonFireDuration;
+	public static ForgeConfigSpec.DoubleValue arcanaCannonDamage;
 	
 	//celestial jellyfish;
 	public static ForgeConfigSpec.IntValue explosionTime;
@@ -54,16 +58,21 @@ public class UnleashedConfig
     	config.pop();
     	
     	config.push("Equipment Settings");
-    	miniJellyfishOrbDamage = config.comment("celestial orb damage for mini jellyfish").defineInRange("miniJellyfishOrbDamage", 10.0F, 0.0F, Float.MAX_VALUE);
-    	miniJellyfishDashDist = config.comment("max dash distance for mini jellyfish").defineInRange("miniJellyfishDashDist", 1.5F, 0.0F, Float.MAX_VALUE);
-    	miniJellyfishCooldown = config.comment("cooldown (in ticks) for mini jellyfish dash").defineInRange("miniJellyfishCooldown", 15, 0, Integer.MAX_VALUE);
-    	umbrellaOrbDamage = config.comment("celestial orb damage for umbrella dash").defineInRange("umbrellaOrbDamage", 5.0F, 0.0F, Float.MAX_VALUE);
-    	umbrellaDistance = config.comment("horizontal distance for umbrella dash").defineInRange("umbrellaDistance", 15.0F, 0.0F, Float.MAX_VALUE);
-    	umbrellaYDistance = config.comment("vertical distance for umbrella dash").defineInRange("umbrellaYDistance", 0.5F, 0.0F, Float.MAX_VALUE);
-    	umbrellaFallingMultiplier = config.comment("slow falling multiplier for unfolded unbrella, lower value means slower fall").defineInRange("umbrellaFallingMultiplier", 0.3F, 0.0F, Float.MAX_VALUE);
-    	umbrellaDashCooldown = config.comment("cooldown (in ticks) for umbrella dash").defineInRange("umbrellaDashCooldown", 100, 0, Integer.MAX_VALUE);
-    	umbrellaDashTick = config.comment("duration for umbrella dash").defineInRange("umbrellaDashTick", 20, 0, Integer.MAX_VALUE);
-    	umbrellaClimbMode = config.comment("enable experimental climb mode for umbrella dash").define("umbrellaClimbMode", false);
+    	miniJellyfishOrbDamage = config.comment("celestial orb damage of mini jellyfish").defineInRange("miniJellyfishOrbDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	miniJellyfishDashDist = config.comment("max dash distance of mini jellyfish").defineInRange("miniJellyfishDashDist", 1.5F, 0.0F, Float.MAX_VALUE);
+    	miniJellyfishCooldown = config.comment("cooldown (in ticks) of mini jellyfish dash").defineInRange("miniJellyfishCooldown", 15, 0, Integer.MAX_VALUE);
+    	umbrellaOrbDamage = config.comment("celestial orb damage of umbrella dash").defineInRange("umbrellaOrbDamage", 5.0F, 0.0F, Float.MAX_VALUE);
+    	umbrellaDistance = config.comment("horizontal distance of umbrella dash").defineInRange("umbrellaDistance", 15.0F, 0.0F, Float.MAX_VALUE);
+    	umbrellaYDistance = config.comment("vertical distance of umbrella dash").defineInRange("umbrellaYDistance", 0.5F, 0.0F, Float.MAX_VALUE);
+    	umbrellaFallingMultiplier = config.comment("slow falling multiplier of unfolded unbrella, lower value means slower fall").defineInRange("umbrellaFallingMultiplier", 0.3F, 0.0F, Float.MAX_VALUE);
+    	umbrellaDashCooldown = config.comment("cooldown (in ticks) of umbrella dash").defineInRange("umbrellaDashCooldown", 100, 0, Integer.MAX_VALUE);
+    	umbrellaDashTick = config.comment("duration (in ticks) of umbrella dash").defineInRange("umbrellaDashTick", 20, 0, Integer.MAX_VALUE);
+    	umbrellaClimbMode = config.comment("enable experimental climb mode of umbrella dash").define("umbrellaClimbMode", false);
+    	arcanaCannonCooldown = config.comment("cooldown (in ticks) of arcana cannon").defineInRange("arcanaCannonCooldown", 40, 0, Integer.MAX_VALUE);
+    	arcanaCannonLifeTime = config.comment("life time (in ticks) of arcana flame pillar").defineInRange("arcanaCannonLifeTime", 100, 0, Integer.MAX_VALUE);
+    	arcanaCannonFireDuration = config.comment("fire duration (in seconds) of arcana flame pillar").defineInRange("arcanaCannonFireDuration", 3, 0, Integer.MAX_VALUE);
+    	arcanaCannonDamage = config.comment("fireball damage of arcana cannon").defineInRange("arcanaCannonDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	
     	config.pop();
         
     	config.push("Celestial Jellyfish Settings");

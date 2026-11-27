@@ -37,7 +37,7 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 		fireball.setOwner(this.mob);
 		fireball.setDamage(8.0F);
 		fireball.setPos(this.mob.getEyePosition());
-		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.0F, 1.0F);
+		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 0.7F, 0.5F);
 		fireball.setSpawnPillar(false);
 		this.mob.level.addFreshEntity(fireball);
 	}

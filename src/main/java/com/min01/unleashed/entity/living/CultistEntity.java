@@ -2,6 +2,7 @@ package com.min01.unleashed.entity.living;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
+import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
 import com.min01.unleashed.item.UnleashedItems;
@@ -13,7 +14,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -33,10 +33,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CultistEntity extends AbstractAnimatableMonster
 {
-	public final AnimationState idleAnimationState = new AnimationState();
-	public final AnimationState swingAnimationState = new AnimationState();
-	public final AnimationState stabAnimationState = new AnimationState();
-	public final AnimationState deathAnimationState = new AnimationState();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState().idle();
+	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState().walk().factor(3.5F);
+	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState();
+	public final AdvancedAnimationState stabAnimationState = new AdvancedAnimationState();
+	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState();
 	
 	public CultistEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -65,16 +66,6 @@ public class CultistEntity extends AbstractAnimatableMonster
     }
     
     @Override
-    public void tick()
-    {
-    	super.tick();
-        if(this.level.isClientSide)
-        {
-        	this.idleAnimationState.animateWhen(!this.walkAnimation.isMoving(), this.tickCount);
-        }
-    }
-    
-    @Override
     public void onAnimationStart(int animationState)
     {
 		this.stopAllAnimationStates();
@@ -86,6 +77,21 @@ public class CultistEntity extends AbstractAnimatableMonster
     	{
     		this.stabAnimationState.startIfStopped(this.tickCount);
     	}
+    }
+    
+    @Override
+    public void onAnimationTick()
+    {
+    	//update first;
+    	this.idleAnimationState.update(this);
+    	this.walkAnimationState.update(this);
+    	
+    	this.idleAnimationState.startIfStopped(this.tickCount);
+    	this.walkAnimationState.startIfStopped(this.tickCount);
+    	
+    	this.swingAnimationState.update(this);
+    	this.stabAnimationState.update(this);
+    	this.deathAnimationState.update(this);
     }
     
     @Override
@@ -101,6 +107,7 @@ public class CultistEntity extends AbstractAnimatableMonster
     	super.die(pDamageSource);
     	if(this.level.isClientSide)
     	{
+    		this.stopAllAnimationStates();
     		this.deathAnimationState.startIfStopped(this.tickCount);
     	}
     }

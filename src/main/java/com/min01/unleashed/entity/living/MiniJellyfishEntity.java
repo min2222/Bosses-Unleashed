@@ -124,7 +124,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 					this.level.addFreshEntity(orb);
 				}
 			}
-			else if(!this.isTargetValid() && this.distanceTo(player) >= 3.0F)
+			else if(!this.hasValidTarget() && this.distanceTo(player) >= 3.0F)
 			{
 				Vec3 motion = UnleashedUtil.getVectorTowards(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
 				this.setDeltaMovement(motion);

@@ -1,5 +1,7 @@
 package com.min01.unleashed.entity.animation;
 
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
+
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
@@ -1296,7 +1298,7 @@ public class NoxAnimation2
 				new Keyframe(2.5F, KeyframeAnimations.degreeVec(12.5F, -137.5F, -10.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(52.5F, 360.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(3.5F, KeyframeAnimations.degreeVec(12.5F, 395.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(4.0F, KeyframeAnimations.degreeVec(12.5F, 360.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+				new Keyframe(4.0F, KeyframeAnimations.degreeVec(12.5F, 360.0F, 0.0F), AdvancedKeyframeAnimations.NLERP)
 			))
 			.addAnimation("arm2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-28.0541F, -7.9104F, -1.4362F), AnimationChannel.Interpolations.CATMULLROM),
@@ -1657,7 +1659,7 @@ public class NoxAnimation2
 				new Keyframe(4.0F, KeyframeAnimations.degreeVec(-12.5F, 360.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(4.125F, KeyframeAnimations.degreeVec(107.5F, 360.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(4.5F, KeyframeAnimations.degreeVec(107.5F, 360.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(5.0F, KeyframeAnimations.degreeVec(12.5F, 360.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+				new Keyframe(5.0F, KeyframeAnimations.degreeVec(12.5F, 360.0F, 0.0F), AdvancedKeyframeAnimations.NLERP)
 			))
 			.addAnimation("arm2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-28.0541F, -7.9104F, -1.4362F), AnimationChannel.Interpolations.CATMULLROM),

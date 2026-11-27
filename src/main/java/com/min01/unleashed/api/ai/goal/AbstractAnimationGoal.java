@@ -107,6 +107,6 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     
     public int convertToTick(float seconds)
     {
-    	return (int) Math.round(seconds * 20);
+    	return (int) Math.ceil(seconds * 20);
     }
 }
