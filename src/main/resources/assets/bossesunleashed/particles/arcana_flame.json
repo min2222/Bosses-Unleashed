@@ -1,5 +1,10 @@
 {
 	"textures": [
-		"bossesunleashed:arcana_flame"
+		"bossesunleashed:arcana_flame0",
+		"bossesunleashed:arcana_flame1",
+		"bossesunleashed:arcana_flame2",
+		"bossesunleashed:arcana_flame3",
+		"bossesunleashed:arcana_flame4",
+		"bossesunleashed:arcana_flame5"
 	]
 }

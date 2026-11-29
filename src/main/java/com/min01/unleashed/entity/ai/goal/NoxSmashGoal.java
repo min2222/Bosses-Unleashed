@@ -51,7 +51,7 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 			double speed = 0.5F;
 			if(this.mob.getTarget() != null)
 			{
-				speed = UnleashedUtil.getSpeedToward(this.mob.position(), this.mob.getTarget().position());
+				speed = UnleashedUtil.getSpeedToward(this.mob, this.mob.position(), this.mob.getTarget().position());
 			}
 			UnleashedUtil.dashToward(this.mob, Math.min(speed, 1.0F), 0.0F);
 		}
@@ -69,7 +69,7 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	{
 		this.mob.playSound(UnleashedSounds.NOX_SMASH.get(), 5.0F, 1.0F);
 
-		Vec3 pos = this.mob.modelPartPos.getPos("eye");
+		Vec3 pos = this.mob.getModelPartPos().getPos("eye");
 		AABB aabb = AABB.ofSize(pos, 4.0F, 2.5F, 4.0F);
 		//debug;
 		//UnleashedUtil.spawnDebugParticle(this.mob.level, aabb);

@@ -47,26 +47,6 @@ public class WormholeEntity extends Entity
 	}
 	
 	@Override
-	public boolean shouldRenderAtSqrDistance(double pDistance) 
-	{
-		return true;
-	}
-
-	@Override
-	protected void readAdditionalSaveData(CompoundTag pCompound) 
-	{
-		this.setDisappear(pCompound.getBoolean("CanDisappear"));
-		this.setLifeTime(pCompound.getInt("LifeTime"));
-	}
-
-	@Override
-	protected void addAdditionalSaveData(CompoundTag pCompound) 
-	{
-		pCompound.putBoolean("CanDisappear", this.canDisappear());
-		pCompound.putInt("LifeTime", this.getLifeTime());
-	}
-	
-	@Override
 	public void tick() 
 	{
 		super.tick();
@@ -129,6 +109,26 @@ public class WormholeEntity extends Entity
 				}
 			});
 		}
+	}
+	
+	@Override
+	public boolean shouldRenderAtSqrDistance(double pDistance) 
+	{
+		return true;
+	}
+
+	@Override
+	protected void readAdditionalSaveData(CompoundTag pCompound) 
+	{
+		this.setDisappear(pCompound.getBoolean("CanDisappear"));
+		this.setLifeTime(pCompound.getInt("LifeTime"));
+	}
+
+	@Override
+	protected void addAdditionalSaveData(CompoundTag pCompound) 
+	{
+		pCompound.putBoolean("CanDisappear", this.canDisappear());
+		pCompound.putInt("LifeTime", this.getLifeTime());
 	}
 	
 	@Override

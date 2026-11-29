@@ -42,7 +42,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 		super.tick();
 		if(this.getPassedTick() <= this.convertToTick(0.75F))
 		{
-       		Vec3 pos = this.mob.modelPartPos.getPos("groin");
+       		Vec3 pos = this.mob.getModelPartPos().getPos("groin");
        		RandomSource random = this.mob.getRandom();
        		//goal is server side only;
        		ServerLevel serverLevel = (ServerLevel) this.mob.level;
@@ -54,7 +54,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 				double offsetZ = (random.nextDouble() - random.nextDouble()) * 3.0F;
 
 				Vec3 start = pos.add(offsetX, offsetY, offsetZ);
-				Vec3 motion = UnleashedUtil.getVectorTowards(start, pos, 0.35F);
+				Vec3 motion = UnleashedUtil.getVectorToward(start, pos, 0.35F);
 				
 				serverLevel.sendParticles(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), start.x, start.y, start.z, motion.x, motion.y, motion.z, 4), this.mob.getX(), this.mob.getY(), this.mob.getZ(), 1, 0.1F, 0.1F, 0.1F, 0.1F);
 			}
@@ -68,7 +68,8 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 		fireball.setOwner(this.mob);
 		fireball.setDamage(10.0F);
 		fireball.setSize(3.0F);
-		fireball.setPos(this.mob.modelPartPos.getPos("groin"));
+		fireball.setMaxLifeTick(200);
+		fireball.setPos(this.mob.getModelPartPos().getPos("groin"));
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.5F, 0.0F);
 		this.mob.level.addFreshEntity(fireball);
 	}

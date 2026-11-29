@@ -7,6 +7,7 @@ import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEntity>
@@ -26,9 +27,14 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 			LivingEntity target = this.mob.getTarget();
 			Vec3 start = this.mob.position();
 			Vec3 end = target.position().add(0.0F, target.getBbHeight() / 2.0F, 0.0F);
-			double dist = UnleashedUtil.getSpeedToward(start, end);
-
-			Vec3 motion = UnleashedUtil.getVectorTowards(start, end, Math.min(dist, UnleashedConfig.miniJellyfishDashDist.get()));
+			
+			//basically behind of target;
+			Vec2 rotation = UnleashedUtil.lookAt(start, end);
+			Vec3 view = UnleashedUtil.getViewVector(end, rotation.x, rotation.y, UnleashedConfig.miniJellyfishDashDist.get());
+			
+			double speed = UnleashedUtil.getSpeedToward(this.mob, start, view);
+			Vec3 motion = UnleashedUtil.getVectorToward(start, view, Math.min(speed, UnleashedConfig.miniJellyfishDashDist.get()));
+			
 			this.mob.lookAtTarget();
 			this.mob.setDeltaMovement(motion);
 		}

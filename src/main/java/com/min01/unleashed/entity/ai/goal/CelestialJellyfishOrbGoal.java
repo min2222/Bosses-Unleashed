@@ -69,13 +69,13 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
     			if(this.mob.getAnimationTick() % 2 == 0)
     			{
             		Vec3 start = this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F);
-            		Vec3 end = UnleashedUtil.getViewVector(start, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 0.0F, 3.0F);
+            		Vec3 end = UnleashedUtil.getViewVector(start, this.mob.getXRot(), this.mob.getYHeadRot(), 3.0F);
             		
             		CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
             		orb.setDamage(this.mob.getOrbDamage());
             		orb.setSize(3.0F);
             		orb.setPos(start);
-            		orb.setDeltaMovement(UnleashedUtil.getVectorTowards(start, end, 1.0F));
+            		orb.setDeltaMovement(UnleashedUtil.getVectorToward(start, end, 1.0F));
             		orb.setOwner(this.mob);
             		this.mob.level.addFreshEntity(orb);
     			}
@@ -107,13 +107,13 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
 				{
 					dir = -1;
 				}
-				Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getOrbXRot() * dir, i + (this.mob.getOrbYRot() * dir), 0, 0, 1);
-				Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getOrbXRot() * dir, i + (this.mob.getOrbYRot() * dir), 0, 0, 3);
+				Vec3 lookPos = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getOrbXRot() * dir, i + (this.mob.getOrbYRot() * dir), 1);
+				Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getOrbXRot() * dir, i + (this.mob.getOrbYRot() * dir), 3);
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
 				orb.setDamage(this.mob.getOrbDamage());
 				orb.setSize(3.0F);
 				orb.setPos(lookPos);
-				orb.setDeltaMovement(UnleashedUtil.getVectorTowards(lookPos, motion, 0.8F));
+				orb.setDeltaMovement(UnleashedUtil.getVectorToward(lookPos, motion, 0.8F));
 				orb.setOwner(this.mob);
 				this.mob.level.addFreshEntity(orb);
 			}

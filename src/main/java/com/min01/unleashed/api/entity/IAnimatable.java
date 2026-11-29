@@ -1,6 +1,6 @@
 package com.min01.unleashed.api.entity;
 
-import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.CurrentAnimationState;
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 import com.min01.unleashed.api.client.ModelPartPos;
 
 import net.minecraft.world.entity.Mob;
@@ -12,29 +12,30 @@ public interface IAnimatable
 		return (Mob) this;
 	}
 	
-	default void onAnimationStart(int animationState)
-    {
-    	
-    }
-	
 	default void onAnimationTick()
     {
     	
     }
 	
-	default boolean onAnimationEnd(int animationState)
+	default boolean onAnimationEnd(int state)
     {
     	return true;
     }
 	
-	default void stopAllAnimationStates()
-	{
-		
-	}
-	
 	default boolean isAnimationPlaying()
 	{
-		return this.getAnimationTick() > 0;
+		return this.getAnimationState() != 0 && this.getAnimationTick() > 0;
+	}
+	
+	default boolean isAnimationPlaying(int state)
+	{
+		return this.getAnimationState() == state && this.isAnimationPlaying();
+	}
+	
+    //server side only;
+	default boolean hasValidTarget()
+	{
+		return this.mob().getTarget() != null &&  this.mob().getTarget().isAlive();
 	}
 	
 	default boolean canUse()
@@ -52,11 +53,15 @@ public interface IAnimatable
 		return true;
 	}
 	
+	void setAnimationState(int state);
+	
+	int getAnimationState();
+	
 	void setAnimationTick(int tick);
 	
 	int getAnimationTick();
 	
-	CurrentAnimationState getCurrentAnimation();
+	AnimationStateHolder getStateHolder();
 	
 	ModelPartPos getModelPartPos();
 	

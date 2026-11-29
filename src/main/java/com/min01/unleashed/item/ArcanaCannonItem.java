@@ -36,6 +36,7 @@ public class ArcanaCannonItem extends TooltipItem
 		fireball.setDamage(UnleashedConfig.arcanaCannonDamage.get().floatValue());
 		fireball.setMaxLifeTick(UnleashedConfig.arcanaCannonLifeTime.get());
 		fireball.setFireSecond(UnleashedConfig.arcanaCannonFireDuration.get());
+		//TODO pillar damage;
 		fireball.setSize(2.0F);
 		fireball.setPos(pLivingEntity.getEyePosition());
 		fireball.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 0.5F, 0.0F);

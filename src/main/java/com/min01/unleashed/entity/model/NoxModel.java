@@ -165,7 +165,7 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 			this.weapon2.visible = false;
 		}
 		
-		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks, limbSwingAmount, entity.getCurrentAnimation());
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, isPhase2 ? NoxAnimation2.IDLE_PHASE2 : NoxAnimation.IDLE, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, isPhase2 ? NoxAnimation2.SWING_PHASE2 : NoxAnimation.SWING, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.hitCombo2AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO2_PHASE2 : NoxAnimation.HIT_COMBO2, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.hitCombo3AnimationState, isPhase2 ? NoxAnimation2.HIT_COMBO3_PHASE2 : NoxAnimation.HIT_COMBO3, ageInTicks);
@@ -176,11 +176,11 @@ public class NoxModel extends HierarchicalModel<NoxEntity>
 		AdvancedKeyframeAnimations.animate(this, entity.laserShootingAnimationState, isPhase2 ? NoxAnimation2.LASER_SHOOTING_PHASE2 : NoxAnimation.LASER_SHOOTING, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.laserEndAnimationState, isPhase2 ? NoxAnimation2.LASER_END_PHASE2 : NoxAnimation.LASER_END, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.phase2AnimationState, NoxAnimation.PHASE2, ageInTicks);
-		//no lerp
-		this.animate(entity.tornadoStartAnimationState, NoxAnimation2.TORNADO_START, ageInTicks);
-		this.animate(entity.tornadoSpinningAnimationState, NoxAnimation2.TORNADO_SPINNING, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.tornadoStartAnimationState, NoxAnimation2.TORNADO_START, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.tornadoSpinningAnimationState, NoxAnimation2.TORNADO_SPINNING, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, NoxAnimation2.DEATH, ageInTicks);
-		AdvancedKeyframeAnimations.animateWalk(this, entity.moveAnimationState, isPhase2 ? NoxAnimation2.MOVE_PHASE2 : NoxAnimation.MOVE, limbSwing, limbSwingAmount, entity.getCurrentAnimation());
+		
+		AdvancedKeyframeAnimations.animateWalk(this, entity.moveAnimationState, isPhase2 ? NoxAnimation2.MOVE_PHASE2 : NoxAnimation.MOVE, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
 	}
 
 	@Override

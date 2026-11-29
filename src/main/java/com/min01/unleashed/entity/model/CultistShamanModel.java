@@ -95,11 +95,12 @@ public class CultistShamanModel extends HierarchicalModel<CultistShamanEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 
-		AdvancedKeyframeAnimations.animateIdle(this, entity.idleAnimationState, CultistShamanAnimation.IDLE, ageInTicks, limbSwingAmount, entity.getCurrentAnimation());
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, CultistShamanAnimation.IDLE, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistShamanAnimation.SWING, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.shootAnimationState, CultistShamanAnimation.SHOOT, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.deathAnimationState, CultistShamanAnimation.DEATH, ageInTicks);
-		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, CultistShamanAnimation.WALK, limbSwing, limbSwingAmount, entity.getCurrentAnimation());
+		
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, CultistShamanAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
 	}
 	
 	@Override

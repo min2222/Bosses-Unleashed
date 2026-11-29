@@ -25,7 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.level.BlockEvent;
@@ -61,26 +60,12 @@ public class EventHandlerForge
     		}
     	}
     }
-    
-	@SubscribeEvent
-	public static void onEntityLeaveLevel(EntityLeaveLevelEvent event)
-	{
-		Entity entity = event.getEntity();
-		if(entity instanceof Player player)
-		{
-			UnleashedUtil.removeJellyfish(player);
-		}
-	}
 	
 	@SubscribeEvent
 	public static void onLivingDeath(LivingDeathEvent event)
 	{
 		LivingEntity entity = event.getEntity();
 		DamageSource source = event.getSource();
-		if(entity instanceof Player player)
-		{
-			UnleashedUtil.removeJellyfish(player);
-		}
 		if(entity instanceof ServerPlayer player && player.level.dimension() == UnleashedWorlds.CELESTIAL_FIELD)
 		{
 			//respawn in same position if killed by jellyfish in celestial field;
@@ -132,13 +117,13 @@ public class EventHandlerForge
 			if(player.horizontalCollision && UnleashedConfig.umbrellaClimbMode.get())
 			{
 				Vec3 start = player.position();
-				Vec3 end = UnleashedUtil.getViewVector(player.position(), 0.0F, player.getYHeadRot(), 0, 0, 1.0F);
+				Vec3 end = UnleashedUtil.getViewVector(player.position(), 0.0F, player.getYHeadRot(), 1.0F);
 				
 				BlockPos groundPos = UnleashedUtil.getPosition(player.level, end, PositionTypes.GROUND).above();
 				Vec3 ground = Vec3.atCenterOf(groundPos);
 				Vec3 dir = ground.subtract(start);
 				
-				double dist = UnleashedUtil.getSpeedToward(start, end);
+				double dist = UnleashedUtil.getSpeedToward(player, start, end);
 				double distY = Math.sqrt(dir.y * dir.y) / 2.2F;
 				
 				UnleashedUtil.dashToward(player, Math.min(dist, 1.0F), Math.min(distY, 0.1F));

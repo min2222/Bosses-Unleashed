@@ -20,5 +20,5 @@ public interface IJellyfishCapability extends ICapabilitySerializable<CompoundTa
 
 	void setJellyfishUUID(Optional<UUID> optional);
 	
-	void removeJellyfish(Player player);
+	Optional<UUID> getJellyfishUUID();
 }

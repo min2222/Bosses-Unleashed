@@ -14,17 +14,19 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class ArcanaFlameParticle extends RisingParticle
 {
 	private final SpriteSet sprites;
-	
+
 	public ArcanaFlameParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, int lifeTime, SpriteSet sprites)
 	{
 		super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
 		this.sprites = sprites;
-		//lifeTime = -1 means no override;
+		// lifeTime = -1 means no override;
 		if(lifeTime > 0)
 		{
 			this.lifetime = lifeTime;
 		}
 		this.setSpriteFromAge(sprites);
+		//TODO particle size;
+		this.quadSize = 0.3F;
 	}
 
 	@Override
@@ -32,19 +34,25 @@ public class ArcanaFlameParticle extends RisingParticle
 	{
 		return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
 	}
-	
+
 	@Override
 	public void tick()
 	{
-		super.tick();
+		this.xo = this.x;
+		this.yo = this.y;
+		this.zo = this.z;
+		//TODO animation speed;
+		this.age += 2;
+		if(this.age >= this.lifetime)
+		{
+			this.remove();
+		}
+		else
+		{
+			this.yd -= 0.04D * (double) this.gravity;
+			this.move(this.xd, this.yd, this.zd);
+		}
 		this.setSpriteFromAge(this.sprites);
-	}
-
-	@Override
-	public float getQuadSize(float pScaleFactor)
-	{
-		float f = ((float) this.age + pScaleFactor) / (float) this.lifetime;
-		return this.quadSize * (1.0F - f * f * 0.5F);
 	}
 
 	@Override
@@ -76,7 +84,7 @@ public class ArcanaFlameParticle extends RisingParticle
 		@Override
 		public Particle createParticle(OverrideParticleOption pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed)
 		{
-			switch(pType.getOverrideType())
+			switch (pType.getOverrideType())
 			{
 			case NO_OVERRIDE:
 				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, -1, this.sprite);

@@ -1,7 +1,9 @@
 package com.min01.unleashed.entity.living;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import com.min01.unleashed.api.entity.AbstractOwnableCreature;
-import com.min01.unleashed.api.util.ForceChunkManager;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
@@ -14,6 +16,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -98,6 +101,14 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 		}
 		else
 		{
+			//fix dupe bug;
+			Optional<UUID> uuid = UnleashedUtil.getJellyfishUUID(player);
+			if(uuid.isPresent() && !uuid.get().equals(this.getUUID()))
+			{
+				this.discard();
+				return;
+			}
+			
 			LivingEntity lastHurtMob = player.getLastHurtMob();
 			LivingEntity lastHurtByMob = player.getLastHurtByMob();
 			if(lastHurtMob != null && lastHurtMob.isAlive())
@@ -108,30 +119,33 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			{
 				this.setTarget(lastHurtByMob);
 			}
-			if(this.getTarget() != null && !this.getTarget().isAlive())
+			if(this.getTarget() != null)
 			{
-				this.setTarget(null);
-			}
-			if(this.isAnimationPlaying())
-			{
-				if(this.getAnimationTick() % 2 == 0)
+				//don't target creative players;
+				if(!this.getTarget().isAlive() || !EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(this.getTarget()))
 				{
-					CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
-					orb.setDamage(UnleashedConfig.miniJellyfishOrbDamage.get().floatValue());
-					orb.setSize(1.5F);
-					orb.setPos(this.position().add(0.0F, 0.5F, 0.0F));
-					orb.setOwner(this);
-					this.level.addFreshEntity(orb);
+					this.setTarget(null);
+					return;
+				}
+				if(this.isAnimationPlaying())
+				{
+					if(this.getAnimationTick() % 2 == 0)
+					{
+						CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
+						orb.setDamage(UnleashedConfig.miniJellyfishOrbDamage.get().floatValue());
+						orb.setSize(1.5F);
+						orb.setPos(this.position().add(0.0F, 0.5F, 0.0F));
+						orb.setOwner(this);
+						this.level.addFreshEntity(orb);
+					}
 				}
 			}
-			else if(!this.hasValidTarget() && this.distanceTo(player) >= 3.0F)
+			else if(this.distanceTo(player) >= 3.0F)
 			{
-				Vec3 motion = UnleashedUtil.getVectorTowards(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
+				Vec3 motion = UnleashedUtil.getVectorToward(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
 				this.setDeltaMovement(motion);
 			}
 		}
-		//prevent being unloaded for fix dupe bug;
-		ForceChunkManager.addForceChunk(this, this.chunkPosition());
 	}
 	
 	@Override

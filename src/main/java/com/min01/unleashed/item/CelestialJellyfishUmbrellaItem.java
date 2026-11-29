@@ -76,8 +76,8 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 		else if(pPlayer.onGround())
 		{
 			Vec3 start = pPlayer.position();
-			Vec3 end = UnleashedUtil.getViewVector(start, 0.0F, pPlayer.getYHeadRot(), 0, 0, UnleashedConfig.umbrellaDistance.get());
-			double dist = UnleashedUtil.getSpeedToward(start, end);
+			Vec3 end = UnleashedUtil.getViewVector(start, 0.0F, pPlayer.getYHeadRot(), UnleashedConfig.umbrellaDistance.get());
+			double dist = UnleashedUtil.getSpeedToward(pPlayer, start, end);
 			
 			UnleashedUtil.dashToward(pPlayer, dist, UnleashedConfig.umbrellaYDistance.get());
 			UnleashedUtil.setDashTick(pPlayer, UnleashedConfig.umbrellaDashTick.get());

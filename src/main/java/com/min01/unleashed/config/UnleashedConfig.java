@@ -42,6 +42,8 @@ public class UnleashedConfig
 	public static ForgeConfigSpec.DoubleValue phase2OrbDamage;
 	
 	//nox;
+	public static ForgeConfigSpec.IntValue flamePillarLifeTime;
+	public static ForgeConfigSpec.IntValue breathFireDuration;
 	
     public static ForgeConfigSpec build() 
     {
@@ -59,7 +61,7 @@ public class UnleashedConfig
     	
     	config.push("Equipment Settings");
     	miniJellyfishOrbDamage = config.comment("celestial orb damage of mini jellyfish").defineInRange("miniJellyfishOrbDamage", 10.0F, 0.0F, Float.MAX_VALUE);
-    	miniJellyfishDashDist = config.comment("max dash distance of mini jellyfish").defineInRange("miniJellyfishDashDist", 1.5F, 0.0F, Float.MAX_VALUE);
+    	miniJellyfishDashDist = config.comment("max dash distance of mini jellyfish").defineInRange("miniJellyfishDashDist", 3.0F, 0.0F, Float.MAX_VALUE);
     	miniJellyfishCooldown = config.comment("cooldown (in ticks) of mini jellyfish dash").defineInRange("miniJellyfishCooldown", 15, 0, Integer.MAX_VALUE);
     	umbrellaOrbDamage = config.comment("celestial orb damage of umbrella dash").defineInRange("umbrellaOrbDamage", 5.0F, 0.0F, Float.MAX_VALUE);
     	umbrellaDistance = config.comment("horizontal distance of umbrella dash").defineInRange("umbrellaDistance", 15.0F, 0.0F, Float.MAX_VALUE);

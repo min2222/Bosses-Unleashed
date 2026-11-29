@@ -43,6 +43,11 @@ public class ForceChunkManager
     	}
 	}
 	
+	public static void addForceChunk(Entity entity)
+	{
+		addForceChunk(entity, entity.chunkPosition());
+	}
+	
 	public static void addForceChunk(Entity entity, ChunkPos pos)
 	{
 		if(CHUNKS.containsKey(pos)) 

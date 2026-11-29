@@ -1,6 +1,7 @@
 package com.min01.unleashed.util;
 
 import java.util.Iterator;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -26,19 +27,12 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ArmorItem;
@@ -47,8 +41,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.entity.LevelEntityGetter;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
@@ -61,12 +53,67 @@ import net.minecraftforge.network.NetworkEvent;
 
 public class UnleashedUtil 
 {
+	public static void tickDash(LivingEntity entity)
+	{
+		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
+		cap.tick(entity);
+	}
+	
+	public static void tickJellyfish(Player entity)
+	{
+		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
+		cap.tick(entity);
+	}
+	
+	public static Optional<UUID> getJellyfishUUID(Player entity)
+	{
+		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
+		return cap.getJellyfishUUID();
+	}
+	
+	public static void setDashTick(LivingEntity entity, int tick)
+	{
+		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
+		cap.setDashTick(tick);
+	}
+	
+	public static int getDashTick(LivingEntity entity)
+	{
+		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
+		return cap.getDashTick();
+	}
+	
+	public static boolean isDash(LivingEntity entity)
+	{
+		return getDashTick(entity) > 0;
+	}
+
 	public static void getClientLevel(Consumer<Level> consumer)
 	{
 		LogicalSidedProvider.CLIENTWORLD.get(LogicalSide.CLIENT).filter(ClientLevel.class::isInstance).ifPresent(level -> 
 		{
 			consumer.accept(level);
 		});
+	}
+	
+	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, LogicalSide side, Consumer<NetworkEvent.Context> consumer)
+	{
+		NetworkEvent.Context ctx = supplier.get();
+		ctx.enqueueWork(() ->
+		{
+			NetworkDirection direction = ctx.getDirection();
+			LogicalSide receptionSide = direction.getReceptionSide();
+			if(side.isClient() && !receptionSide.isClient())
+			{
+				return;
+			}
+			if(side.isServer() && !receptionSide.isServer())
+			{
+				return;
+			}
+			consumer.accept(ctx);
+		});
+		ctx.setPacketHandled(true);
 	}
 	
 	public static void spawnDebugParticle(Level level, AABB aabb)
@@ -97,12 +144,31 @@ public class UnleashedUtil
 		entity.yBodyRot = entity.yHeadRot;
 	}
 	
-	public static double getSpeedToward(Vec3 start, Vec3 end)
+	public static double getSpeedToward(Entity entity, Vec3 start, Vec3 end)
 	{
-		//why 2.2F?
-		//idk but it work perfectly somehow;
+		return getSpeedToward(entity, entity.blockPosition().below(), start, end);
+	}
+	
+	public static double getSpeedToward(Entity entity, BlockPos belowPos, Vec3 start, Vec3 end)
+	{
+		float friction = entity.level.getBlockState(belowPos).getFriction(entity.level, belowPos, entity);
+		//default friction if not on ground;
+		return getSpeedToward(start, end, !entity.onGround() ? 0.6F : friction);
+	}
+
+	//Entity#getBlockPosBelowThatAffectsMyMovement is protected unfortunately;
+	//BlockPos belowPos = this.getBlockPosBelowThatAffectsMyMovement();
+    //float friction = this.level.getBlockState(belowPos).getFriction(this.level, belowPos, this);
+	public static double getSpeedToward(Vec3 start, Vec3 end, float friction)
+	{
+		//0.91F = fixed value inside LivingEntity#travel;
 		Vec3 dir = end.subtract(start);
-		return dir.horizontalDistance() / 2.2F;
+		return dir.horizontalDistance() * (1 - friction * 0.91F);
+	}
+
+	public static Vec3 getVectorToward(Vec3 start, Vec3 end, double speed)
+	{
+		return end.subtract(start).normalize().scale(speed);
 	}
 	
 	public static boolean isArmorFullset(Player player, Predicate<ArmorItem> predicate)
@@ -120,109 +186,18 @@ public class UnleashedUtil
 		return i >= 4;
 	}
 	
-	public static void tickDash(LivingEntity entity)
-	{
-		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-		cap.tick(entity);
-	}
-	
-	public static void tickJellyfish(Player entity)
-	{
-		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
-		cap.tick(entity);
-	}
-	
-	public static void removeJellyfish(Player entity)
-	{
-		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
-		cap.removeJellyfish(entity);
-	}
-	
-	public static void setDashTick(LivingEntity entity, int tick)
-	{
-		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-		cap.setDashTick(tick);
-	}
-	
-	public static int getDashTick(LivingEntity entity)
-	{
-		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-		return cap.getDashTick();
-	}
-	
-	public static boolean isDash(LivingEntity entity)
-	{
-		return getDashTick(entity) > 0;
-	}
-	
-	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, LogicalSide side, Consumer<NetworkEvent.Context> consumer)
-	{
-		NetworkEvent.Context ctx = supplier.get();
-		ctx.enqueueWork(() ->
-		{
-			NetworkDirection direction = ctx.getDirection();
-			LogicalSide receptionSide = direction.getReceptionSide();
-			if(side.isClient() && !receptionSide.isClient())
-			{
-				return;
-			}
-			if(side.isServer() && !receptionSide.isServer())
-			{
-				return;
-			}
-			consumer.accept(ctx);
-		});
-		ctx.setPacketHandled(true);
-	}
-	
 	public static LevelEntityGetter<Entity> getEntityGetter(Level level)
 	{
 		return ((LevelInvoker) level).bossesunleashed$invoke_getEntities();
 	}
-	
+
+	//for get entity by uuid in client side;
 	public static Entity getEntityByUUID(Level level, UUID uuid)
 	{
 		LevelEntityGetter<Entity> getter = getEntityGetter(level);
 		return getter.get(uuid);
 	}
 	
-	public static void flop(LivingEntity entity)
-	{
-		flop(entity, SoundEvents.COD_FLOP, 1.0F, entity.getVoicePitch(), 0.5F);
-	}
-	
-	//copied from AbstractFish
-	public static void flop(LivingEntity entity, SoundEvent sound, float volume, float pitch, float yMotion)
-	{
-        if(!entity.isInWater() && entity.onGround() && entity.verticalCollision) 
-        {
-        	RandomSource random = entity.getRandom();
-        	Vec3 motion = new Vec3((random.nextFloat() * 2.0F - 1.0F) * 0.05F, yMotion, (random.nextFloat() * 2.0F - 1.0F) * 0.05F);
-        	entity.addDeltaMovement(motion);
-        	entity.setOnGround(false);
-        	entity.hasImpulse = true;
-        	entity.playSound(sound, volume, pitch);
-        }
-	}
-	
-    public static void runAway(PathfinderMob mob, Vec3 pos)
-    {
-    	runAway(mob, pos, DefaultRandomPos.getPosAway(mob, 16, 7, pos), 2.0F, mob instanceof TamableAnimal animal ? !animal.isInSittingPose() : true);
-    }
-	
-    public static void runAway(PathfinderMob mob, Vec3 pos, Vec3 awayPos, float speed, boolean canRun)
-    {
-    	if(canRun)
-    	{
-            mob.setTarget(null);
-            mob.setLastHurtByMob(null);
-            if(awayPos != null)
-            {
-                mob.getNavigation().moveTo(awayPos.x, awayPos.y, awayPos.z, speed);
-            }
-    	}
-    }
-
     //copied from LivingEntity;
 	public static boolean isDamageSourceBlocked(DamageSource source, LivingEntity living, Predicate<Entity> predicate, Predicate<Item> itemPredicate) 
 	{
@@ -270,25 +245,29 @@ public class UnleashedUtil
 		}
 	}
 	
-	public static boolean checkWaterSpawnRules(EntityType<?> pType, ServerLevelAccessor pServerLevel, MobSpawnType pSpawnType, BlockPos pPos, RandomSource pRandom) 
-    {
-		return pServerLevel.getBlockState(pPos.below()).is(Blocks.WATER) && pServerLevel.getBlockState(pPos.above()).is(Blocks.WATER);
-    }
-	
-	//call in hurt method;
+	//call in LivingEntity#hurt;
 	public static void cancelWalkAnim(LivingEntity entity)
 	{
-    	if(!isMoving(entity))
+    	if(entity.getDeltaMovement().horizontalDistanceSqr() <= 1.0E-6D)
     	{
     		entity.walkAnimation.setSpeed(0.0F);
     	}
 	}
 	
-    public static boolean isMoving(Entity entity) 
+    //for idle & walk anim, WalkAnimationState#isMoving is inaccurate;
+    public static boolean isMoving(Entity entity)
     {
-		return entity.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
+    	return isMoving(entity, 2.5000003E-7F);
     }
 	
+    //copied from BodyRotationControl;
+    public static boolean isMoving(Entity entity, double threshold)
+    {
+    	double x = entity.getX() - entity.xo;
+    	double z = entity.getZ() - entity.zo;
+    	return x * x + z * z > threshold;
+    }
+    
 	public static boolean isDone(ServerPlayer player, String name)
 	{
 		Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.parse(name));
@@ -330,13 +309,6 @@ public class UnleashedUtil
     	return level.dayTime() % 24000L >= 13000L;
     }
     
-    public static float rotlerp(float start, float end, float maxStep) 
-    {
-        float delta = Mth.wrapDegrees(end - start);
-        float clampedDelta = Mth.clamp(delta, -maxStep, maxStep);
-        return Mth.wrapDegrees(start + clampedDelta);
-    }
-    
     public static float horizontalDistanceTo(Entity entity, Entity target)
     {
     	return horizontalDistanceTo(entity, target.getX(), target.getZ());
@@ -368,6 +340,7 @@ public class UnleashedUtil
 		return Mth.sqrt((float) (x * x + y * y + z * z));
 	}
 	
+	//copied from BaseSpawner;
 	public static Vec3 getRandomPosition(RandomSource random, Vec3 start, Vec3 range)
 	{
         double x = start.x + (random.nextDouble() - random.nextDouble()) * range.x + 0.5D;
@@ -411,8 +384,8 @@ public class UnleashedUtil
         while(i < maxStep && types.test(level, mutablePos));
         return mutablePos.immutable();
     }
-	
-	//commonly used for dash, need to call every tick;
+
+	//for dash like stuffs, need to call every tick;
 	public static void lookAtDirection(Entity entity, Anchor anchor)
 	{
 		entity.lookAt(anchor, entity.position().add(entity.getDeltaMovement().scale(100.0F)));
@@ -445,6 +418,7 @@ public class UnleashedUtil
         entity.push(xz * x, y, xz * z);
 	}
 	
+	//copied from Entity#lookAt;
 	public static Vec2 lookAt(Vec3 start, Vec3 end)
 	{
 		double x = end.x - start.x;
@@ -456,31 +430,31 @@ public class UnleashedUtil
 	    return new Vec2((float) xRot, (float) yRot);
 	}
 	
-	public static Vec3 getViewVector(Vec3 start, float pXRot, float pYRot, double left, double up, double forward) 
+	//simplified version;
+	public static Vec3 getViewVector(Vec3 start, float xRot, float yRot, double dist)
 	{
-	    float cosYawRad = Mth.cos(Math.toRadians(pYRot + 90.0F));
-	    float sinYawRad = Mth.sin(Math.toRadians(pYRot + 90.0F));
-	    float cosPitch = Mth.cos(Math.toRadians(-pXRot));
-	    float sinPitch = Mth.sin(Math.toRadians(-pXRot));
-	    float cosPitchOffset = Mth.cos(Math.toRadians(-pXRot + 90.0F));
-	    float sinPitchOffset = Mth.sin(Math.toRadians(-pXRot + 90.0F));
-	    
-	    Vec3 forwardDir = new Vec3(cosYawRad * cosPitch, sinPitch, sinYawRad * cosPitch);
-	    Vec3 upDir = new Vec3(cosYawRad * cosPitchOffset, sinPitchOffset, sinYawRad * cosPitchOffset);
-	    Vec3 leftDir = forwardDir.cross(upDir).scale(-1.0D);
-	    
-	    double offsetX = forwardDir.x * forward + upDir.x * up + leftDir.x * left;
-	    double offsetY = forwardDir.y * forward + upDir.y * up + leftDir.y * left;
-	    double offsetZ = forwardDir.z * forward + upDir.z * up + leftDir.z * left;
-	    
-	    return start.add(offsetX, offsetY, offsetZ);
+		return getViewVector(start, xRot, yRot, 0.0F, 0.0F, dist);
+	}
+
+	public static Vec3 getViewVector(Vec3 start, float xRot, float yRot, double l, double u, double f)
+	{
+		Vec3 forward = calculateViewVector(xRot, yRot);
+		Vec3 up = calculateViewVector(xRot - 90.0F, yRot);
+	    Vec3 left = forward.cross(up).scale(-1.0D);
+		
+		Vec3 offset = forward.scale(f).add(up.scale(u)).add(left.scale(l));
+		return start.add(offset);
 	}
 	
-	public static Vec3 getVectorTowards(Vec3 start, Vec3 end, double speed)
+	//copied from Entity#calculateViewVector, cause protected;
+	public static Vec3 calculateViewVector(float xRot, float yRot) 
 	{
-		return end.subtract(start).normalize().scale(speed);
+		float x = xRot * ((float) Math.PI / 180.0F);
+		float y = -yRot * ((float) Math.PI / 180.0F);
+		return new Vec3(Mth.sin(y) * Mth.cos(x), -Mth.sin(x), Mth.cos(y) * Mth.cos(x));
 	}
 	
+	//for EntityDataSerializers;
 	public static void writeVec3(FriendlyByteBuf buf, Vec3 vec3)
 	{
 		buf.writeDouble(vec3.x);

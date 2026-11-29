@@ -14,8 +14,8 @@ public class UnleashedRenderType extends RenderType
 	{
 		super(pName, pFormat, pMode, pBufferSize, pAffectsCrumbling, pSortOnUpload, pSetupState, pClearState);
 	}
-	
-	//fixed culling issue (which is other side of flat cube isn't glowing properly)
+
+	//fix other side of flat cube isn't glowing;
     public static RenderType eyesFix(ResourceLocation texture) 
     {
         RenderStateShard.TextureStateShard stateShard = new RenderStateShard.TextureStateShard(texture, false, false);

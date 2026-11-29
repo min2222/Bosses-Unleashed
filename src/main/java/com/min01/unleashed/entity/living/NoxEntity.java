@@ -61,21 +61,21 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 
 	public final ModdedBossEvent bossEvent;
 	
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState().idle();
-	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState().factor(2.5F).walk();
-	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(1.5F);
-	public final AdvancedAnimationState hitCombo2AnimationState = new AdvancedAnimationState(4.0F);
-	public final AdvancedAnimationState hitCombo3AnimationState = new AdvancedAnimationState(4.0F);
-	public final AdvancedAnimationState hitCombo4AnimationState = new AdvancedAnimationState(5.0F);
-	public final AdvancedAnimationState smashAnimationState = new AdvancedAnimationState(1.875F);
-	public final AdvancedAnimationState orbShootAnimationState = new AdvancedAnimationState(1.75F);
-	public final AdvancedAnimationState laserStartAnimationState = new AdvancedAnimationState(1.5F);
-	public final AdvancedAnimationState laserShootingAnimationState = new AdvancedAnimationState();
-	public final AdvancedAnimationState laserEndAnimationState = new AdvancedAnimationState(0.75F);
-	public final AdvancedAnimationState phase2AnimationState = new AdvancedAnimationState(7.0F);
-	public final AdvancedAnimationState tornadoStartAnimationState = new AdvancedAnimationState(0.7F).hold();
-	public final AdvancedAnimationState tornadoSpinningAnimationState = new AdvancedAnimationState().hold();
-	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState(2.25F);
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState hitCombo2AnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState hitCombo3AnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState hitCombo4AnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState smashAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState orbShootAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState laserStartAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState laserShootingAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState laserEndAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState phase2AnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState tornadoStartAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState tornadoSpinningAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState(this);
 	
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -91,7 +91,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
         
 		this.bossEvent = new ModdedBossEvent(this);
 
-		this.modelPartPos.addPos("groin", new Vec3(0.0F, 0.0F, -0.5625F));
+		this.modelPartPos.addPos("groin", Vec3.ZERO);
 		this.modelPartPos.addPos("eye", Vec3.ZERO);
 	}
 	
@@ -182,16 +182,9 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
 				float yRot = (float) Math.toRadians(rotation.y);
 				float zRot = (float) Math.toRadians(rotation.z);
 				
-				for(int i = 0; i < 60; i++)
+				for(int i = 0; i < 30; i++)
 				{
-    				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
-    				double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
-    				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
-
-    				Vec3 pos = start.add(offsetX, offsetY + 0.5F, offsetZ);
-    				Vec3 motion = UnleashedUtil.getVectorTowards(start, collidePos, 2.0F);
-    				
-    				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x, pos.y, pos.z, motion.x, motion.y, motion.z);
+					this.spawnParticleRay(start, collidePos.subtract(start).normalize(), start.distanceTo(collidePos), 0.1F, 0.25F, 0.15F);
 				}
 				
 				if(this.tickCount % 5 == 0)
@@ -219,7 +212,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     			double speed = 0.1F;
     			if(this.getTarget() != null)
     			{
-    				speed = UnleashedUtil.getSpeedToward(this.position(), this.getTarget().position());
+    				speed = UnleashedUtil.getSpeedToward(this, this.position(), this.getTarget().position());
     			}
         		UnleashedUtil.dashToward(this, Math.min(speed, 0.75F), 0);
     		}
@@ -234,83 +227,39 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	}
     }
     
-    @Override
-    public void onAnimationStart(int animationState)
+    //https://github.com/Binaris00/ElectroblobsWizardryRedux/blob/master/common/src/main/java/com/binaris/wizardry/content/spell/abstr/RaySpell.java#L270
+    protected void spawnParticleRay(Vec3 origin, Vec3 direction, double distance, float particleSpacing, float particleJitter, float particleVelocity) 
     {
-		this.stopAllAnimationStates();
-    	if(animationState == 2)
-    	{
-    		this.swingAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 3)
-    	{
-    		this.hitCombo2AnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 4)
-    	{
-    		this.hitCombo3AnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 5)
-    	{
-    		this.smashAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 6)
-    	{
-    		this.orbShootAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 7)
-    	{
-    		this.laserStartAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 8)
-    	{
-    		this.laserShootingAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 9)
-    	{
-    		this.laserEndAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 10)
-    	{
-    		this.phase2AnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 11)
-    	{
-    		this.tornadoStartAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 12)
-    	{
-    		this.tornadoSpinningAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 13)
-    	{
-    		this.hitCombo4AnimationState.startIfStopped(this.tickCount);
-    	}
+        Vec3 velocity = direction.scale(particleVelocity);
+        for(double d = particleSpacing; d <= distance; d += particleSpacing)
+        {
+        	double x = origin.x + d * direction.x + particleJitter * (this.level.random.nextDouble() * 2 - 1);
+        	double y = origin.y + d * direction.y + particleJitter * (this.level.random.nextDouble() * 2 - 1);
+        	double z = origin.z + d * direction.z + particleJitter * (this.level.random.nextDouble() * 2 - 1);
+        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), x, y, z, velocity.x, velocity.y, velocity.z);
+        }
     }
     
     @Override
     public void onAnimationTick()
     {
-    	//update first;
-    	this.idleAnimationState.update(this);
-    	this.moveAnimationState.update(this);
+    	float threshold = 2.5000003E-2F;
+    	this.idleAnimationState.animateWhen((!this.isAnimationPlaying() || this.isAnimationPlaying(-1)) && !UnleashedUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
+    	this.moveAnimationState.animateWhen(!this.isAnimationPlaying() && UnleashedUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
     	
-    	this.idleAnimationState.startIfStopped(this.tickCount);
-    	this.moveAnimationState.startIfStopped(this.tickCount);
-    	
-    	this.swingAnimationState.update(this);
-    	this.hitCombo2AnimationState.update(this);
-    	this.hitCombo3AnimationState.update(this);
-    	this.hitCombo4AnimationState.update(this);
-    	this.smashAnimationState.update(this);
-    	this.orbShootAnimationState.update(this);
-    	this.laserStartAnimationState.update(this);
-    	this.laserShootingAnimationState.update(this);
-    	this.laserEndAnimationState.update(this);
-    	this.phase2AnimationState.update(this);
-    	this.tornadoStartAnimationState.update(this);
-    	this.tornadoSpinningAnimationState.update(this);
-    	this.deathAnimationState.update(this);
+    	this.swingAnimationState.animateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
+    	this.hitCombo2AnimationState.animateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
+    	this.hitCombo3AnimationState.animateWhen(this.isAnimationPlaying(3) && this.isAlive(), this.tickCount);
+    	this.hitCombo4AnimationState.animateWhen(this.isAnimationPlaying(4) && this.isAlive(), this.tickCount);
+    	this.smashAnimationState.animateWhen(this.isAnimationPlaying(5) && this.isAlive(), this.tickCount);
+    	this.orbShootAnimationState.animateWhen(this.isAnimationPlaying(6) && this.isAlive(), this.tickCount);
+    	this.laserStartAnimationState.animateWhen(this.isAnimationPlaying(7) && this.isAlive(), this.tickCount);
+    	this.laserShootingAnimationState.animateWhen(this.isAnimationPlaying(8) && this.isAlive(), this.tickCount);
+    	this.laserEndAnimationState.animateWhen(this.isAnimationPlaying(9) && this.isAlive(), this.tickCount);
+    	this.phase2AnimationState.animateWhen(this.isAnimationPlaying(10) && this.isAlive(), this.tickCount);
+    	this.tornadoStartAnimationState.animateWhen(this.isAnimationPlaying(11) && this.isAlive(), this.tickCount);
+    	this.tornadoSpinningAnimationState.animateWhen(this.isAnimationPlaying(12) && this.isAlive(), this.tickCount);
+    	this.deathAnimationState.animateWhen(!this.isAlive(), this.tickCount);
     }
     
     @Override
@@ -321,7 +270,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     	{
         	this.bossEvent.setVisible(true);
     		this.setNoAi(false);
-    		return false;
     	}
     	//breath start;
     	if(animationState == 7)
@@ -348,23 +296,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     }
     
     @Override
-    public void stopAllAnimationStates()
-    {
-    	this.swingAnimationState.stop();
-    	this.hitCombo2AnimationState.stop();
-    	this.hitCombo3AnimationState.stop();
-    	this.hitCombo4AnimationState.stop();
-    	this.smashAnimationState.stop();
-    	this.orbShootAnimationState.stop();
-    	this.laserStartAnimationState.stop();
-    	this.laserShootingAnimationState.stop();
-    	this.laserEndAnimationState.stop();
-    	this.phase2AnimationState.stop();
-    	this.tornadoStartAnimationState.stop();
-    	this.tornadoSpinningAnimationState.stop();
-    }
-    
-    @Override
     public boolean hurt(DamageSource pSource, float pAmount) 
     {
     	UnleashedUtil.cancelWalkAnim(this);
@@ -380,14 +311,14 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     }
     
     @Override
-    public void die(DamageSource pDamageSource)
+    public boolean canUse()
     {
-    	super.die(pDamageSource);
-    	if(this.level.isClientSide)
-    	{
-    		this.stopAllAnimationStates();
-    		this.deathAnimationState.startIfStopped(this.tickCount);
-    	}
+		//phase2;
+		if(this.isAnimationPlaying(10))
+		{
+    		return false;
+		}
+    	return super.canUse();
     }
     
     @Override
@@ -571,10 +502,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBossMusic
     
     public static enum SwingType
     {
-    	SINGLE(30, 15, 50, 2, new int[][] {{14, 2}}),
-    	COMBO2(80, 15, 45, 3, new int[][] {{16, 2}, {60, 2}}),
-    	COMBO3(80, 15, 35, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
-    	COMBO4(100, 15, 25, 13, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
+    	SINGLE(30, 15, 50, 1, new int[][] {{14, 2}}),
+    	COMBO2(80, 15, 45, 2, new int[][] {{16, 2}, {60, 2}}),
+    	COMBO3(80, 15, 35, 3, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
+    	COMBO4(100, 15, 25, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
     	
     	private final int duration;
     	private final int interval;

@@ -225,7 +225,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getEffectTick() * 0.1F), EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(t -> !(t instanceof CelestialJellyfishEntity) && !t.isAlliedTo(this)));
 			list.forEach(t -> 
 			{
-				Vec3 motion = UnleashedUtil.getVectorTowards(this.position(), t.position(), 0.07F);
+				Vec3 motion = UnleashedUtil.getVectorToward(this.position(), t.position(), 0.07F);
 				t.push(motion.x, motion.y, motion.z);
 			});
 			
@@ -235,7 +235,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 				Vec3 range = new Vec3(50, 15, 50);
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
 				orb.setPos(UnleashedUtil.getRandomPosition(this.getRandom(), this.position(), range));
-				orb.setDeltaMovement(UnleashedUtil.getVectorTowards(orb.position(), this.position(), 1.25F));
+				orb.setDeltaMovement(UnleashedUtil.getVectorToward(orb.position(), this.position(), 1.25F));
 				//transition is already phase2;
 				orb.setDamage(UnleashedConfig.phase2OrbDamage.get().floatValue());
 				orb.setSize(3.0F);
@@ -265,7 +265,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
         			List<Projectile> list = this.level.getEntitiesOfClass(Projectile.class, this.getBoundingBox().inflate(15.0F), t -> t.getOwner() == null || !t.getOwner().isAlliedTo(this));
         			list.forEach(t -> 
         			{
-        				Vec3 motion = UnleashedUtil.getVectorTowards(this.position(), t.position(), 0.3F);
+        				Vec3 motion = UnleashedUtil.getVectorToward(this.position(), t.position(), 0.3F);
         				t.push(motion.x, motion.y, motion.z);
         			});
         			this.setPhase(3);
@@ -293,7 +293,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
         			{
         				this.doHurtTarget(t);
         			});
-    				Vec3 lookPos = UnleashedUtil.getViewVector(this.position(), 0.0F, this.getYHeadRot(), 0, 0, -15.0F);
+    				Vec3 lookPos = UnleashedUtil.getViewVector(this.position(), 0.0F, this.getYHeadRot(), -15.0F);
     				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
     				orb.setDamage(this.getOrbDamage());
     				orb.setSize(3.0F);
@@ -345,6 +345,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 			this.playSound(SoundEvents.GENERIC_EXPLODE);
 			if(!this.level.isClientSide)
 			{
+				//manual drop;
 				this.dropAllDeathLoot(this.damageSources().generic());
 			}
 			this.spawnWormhole();
@@ -591,7 +592,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	if(this.level.dimension() == UnleashedWorlds.CELESTIAL_FIELD)
     	{
 			float yRot = this.getRandom().nextFloat() * 360.0F;
-			Vec3 lookPos = UnleashedUtil.getViewVector(this.position().subtract(0.0F, 4.5F, 0.0F), 0.0F, this.getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(10, 20));
+			Vec3 lookPos = UnleashedUtil.getViewVector(this.position().subtract(0.0F, 4.5F, 0.0F), 0.0F, this.getYHeadRot() + yRot, this.getRandom().nextInt(10, 20));
         	WormholeEntity wormhole = new WormholeEntity(UnleashedEntities.WORMHOLE.get(), this.level);
         	wormhole.setPos(lookPos);
         	this.level.addFreshEntity(wormhole);
@@ -795,7 +796,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 			Vec3 targetPos = Vec3.atCenterOf(groundPos);
 			this.setScaleDir(1);
 			this.setEffectTick(0);
-			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(10, 20));
+			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, this.getRandom().nextInt(10, 20));
 		}
     	//fallback to current position if lost target during teleport;
 		BlockPos groundPos = UnleashedUtil.getPosition(this.level, this.position(), PositionTypes.GROUND).above();
@@ -814,7 +815,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 			float yRot = this.random.nextFloat() * 360.0F;
 			this.setScaleDir(1);
 			this.setEffectTick(0);
-			return UnleashedUtil.getViewVector(this.getTarget().position().add(0.0F, 4.5F, 0.0F), 0.0F, this.getTarget().getYHeadRot() + yRot, 0, 0, this.getRandom().nextInt(minDist, maxDist));
+			return UnleashedUtil.getViewVector(this.getTarget().position().add(0.0F, 4.5F, 0.0F), 0.0F, this.getTarget().getYHeadRot() + yRot, this.getRandom().nextInt(minDist, maxDist));
 		}
     	//fallback to current position if lost target during teleport;
 		return this.position().add(0.0F, 4.5F, 0.0F);

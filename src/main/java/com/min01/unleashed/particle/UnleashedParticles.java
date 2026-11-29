@@ -23,7 +23,6 @@ public class UnleashedParticles
             return OverrideParticleOption.codec(ARCANA_FLAME.get());
         }
     });
-	
 	public static final RegistryObject<ParticleType<BlockParticleOption>> DUST_PILLAR = PARTICLES.register("dust_pillar", () -> new ParticleType<BlockParticleOption>(false, BlockParticleOption.DESERIALIZER) 
 	{
         @Override
@@ -32,4 +31,5 @@ public class UnleashedParticles
             return BlockParticleOption.codec(DUST_PILLAR.get());
         }
     });
+	public static final RegistryObject<SimpleParticleType> SHOCKWAVE = PARTICLES.register("shockwave", () -> new SimpleParticleType(false));
 }

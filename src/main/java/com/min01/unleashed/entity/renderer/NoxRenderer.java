@@ -88,7 +88,7 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 	@Override
 	public ResourceLocation getTextureLocation(NoxEntity pEntity) 
 	{
-		if(pEntity.getPhase() >= 1)
+		if(pEntity.getPhase() > 0)
 		{
 			return PHASE2_TEXTURE;
 		}

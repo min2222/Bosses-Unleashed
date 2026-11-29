@@ -20,7 +20,7 @@ public class NoxTornadoGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.getPhase() >= 1 && this.mob.distanceTo(this.mob.getTarget()) <= 8.0F;
+		return super.canUse() && this.mob.getPhase() > 0 && this.mob.distanceTo(this.mob.getTarget()) <= 8.0F;
 	}
 
 	@Override

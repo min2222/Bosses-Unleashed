@@ -38,7 +38,7 @@ public class NoxFireBreathGoal extends AbstractAnimationGoal<NoxEntity>
 	public void tick()
 	{
 		super.tick();
-   		Vec3 pos = this.mob.modelPartPos.getPos("groin");
+   		Vec3 pos = this.mob.getModelPartPos().getPos("groin");
    		RandomSource random = this.mob.getRandom();
    		//goal is server side only;
    		ServerLevel serverLevel = (ServerLevel) this.mob.level;
@@ -50,7 +50,7 @@ public class NoxFireBreathGoal extends AbstractAnimationGoal<NoxEntity>
 			double offsetZ = (random.nextDouble() - random.nextDouble()) * 3.0F;
 
 			Vec3 start = pos.add(offsetX, offsetY, offsetZ);
-			Vec3 motion = UnleashedUtil.getVectorTowards(start, pos, 0.35F);
+			Vec3 motion = UnleashedUtil.getVectorToward(start, pos, 0.35F);
 			
 			serverLevel.sendParticles(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), start.x, start.y, start.z, motion.x, motion.y, motion.z, 4), this.mob.getX(), this.mob.getY(), this.mob.getZ(), 1, 0.1F, 0.1F, 0.1F, 0.1F);
 		}

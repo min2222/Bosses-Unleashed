@@ -1,6 +1,6 @@
 package com.min01.unleashed.api.entity;
 
-import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.CurrentAnimationState;
+import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 import com.min01.unleashed.api.client.ModelPartPos;
 
 import net.minecraft.nbt.CompoundTag;
@@ -16,8 +16,8 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.INT);
 
-	protected final CurrentAnimationState currentState = new CurrentAnimationState();
-	public final ModelPartPos modelPartPos = new ModelPartPos();
+	protected final AnimationStateHolder stateHolder = new AnimationStateHolder();
+	protected final ModelPartPos modelPartPos = new ModelPartPos();
 	
 	public AbstractAnimatableMonster(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -33,16 +33,6 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	}
     
     @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey)
-    {
-    	super.onSyncedDataUpdated(pKey);
-    	if(pKey.equals(ANIMATION_STATE))
-    	{
-    		this.onAnimationStart(this.getAnimationState());
-    	}
-    }
-    
-    @Override
     public void tick()
     {
     	super.tick();
@@ -50,11 +40,6 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	if(this.getAnimationTick() > 0)
     	{
     		this.setAnimationTick(this.getAnimationTick() - 1);
-    	}
-
-    	if(this.level.isClientSide)
-    	{
-    		this.onAnimationTick();
     	}
     	
     	if(this.getAnimationState() != 0 && this.getAnimationTick() <= 0)
@@ -65,6 +50,11 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 				this.setAnimationState(0);
 			}
 		}
+
+    	if(this.level.isClientSide)
+    	{
+    		this.onAnimationTick();
+    	}
     }
     
     @Override
@@ -82,23 +72,14 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	pCompound.putInt("AnimationTick", this.getAnimationTick());
     	pCompound.putInt("AnimationState", this.getAnimationState());
     }
-	
-    //server side only;
-	public boolean hasValidTarget()
-	{
-		return this.getTarget() != null && this.getTarget().isAlive();
-	}
-	
-	public boolean isAnimationPlaying(int state)
-	{
-		return this.getAnimationState() == state && this.isAnimationPlaying();
-	}
 
+	@Override
 	public void setAnimationState(int state)
 	{
 		this.entityData.set(ANIMATION_STATE, state);
 	}
 	
+	@Override
 	public int getAnimationState()
 	{
 		return this.entityData.get(ANIMATION_STATE);
@@ -117,9 +98,9 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	}
     
     @Override
-    public CurrentAnimationState getCurrentAnimation()
+    public AnimationStateHolder getStateHolder()
     {
-    	return this.currentState;
+    	return this.stateHolder;
     }
 	
 	@Override

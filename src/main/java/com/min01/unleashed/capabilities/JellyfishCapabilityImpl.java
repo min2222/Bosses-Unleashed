@@ -65,7 +65,7 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 		else if(UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			float yRot = player.getRandom().nextFloat() * 360.0F;
-			Vec3 lookPos = UnleashedUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 0, 0, 2.5F);
+			Vec3 lookPos = UnleashedUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 2.5F);
 			MiniJellyfishEntity jellyfish = new MiniJellyfishEntity(UnleashedEntities.MINI_JELLYFISH.get(), player.level);
 			jellyfish.setPos(lookPos);
 			jellyfish.setOwner(player);
@@ -76,18 +76,15 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 	}
 	
 	@Override
-	public void removeJellyfish(Player player)
+	public void setJellyfishUUID(Optional<UUID> optional) 
 	{
-		if(this.uuid.isPresent())
-		{
-			Entity entity = UnleashedUtil.getEntityByUUID(player.level, this.uuid.get());
-			if(entity != null)
-			{
-				entity.discard();
-				this.uuid = Optional.empty();
-				this.send(player);
-			}
-		}
+		this.uuid = optional;
+	}
+	
+	@Override
+	public Optional<UUID> getJellyfishUUID()
+	{
+		return this.uuid;
 	}
 	
 	public void send(Player player)
@@ -96,12 +93,6 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 		{
 			UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new UpdateJellyfishCapabilityPacket(player.getUUID(), this.uuid));
 		}
-	}
-	
-	@Override
-	public void setJellyfishUUID(Optional<UUID> optional) 
-	{
-		this.uuid = optional;
 	}
 
 	@Override

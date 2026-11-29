@@ -13,7 +13,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -33,11 +32,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CultistEntity extends AbstractAnimatableMonster
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState().idle();
-	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState().walk().factor(3.5F);
-	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState();
-	public final AdvancedAnimationState stabAnimationState = new AdvancedAnimationState();
-	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState stabAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState(this);
 	
 	public CultistEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
@@ -66,50 +65,14 @@ public class CultistEntity extends AbstractAnimatableMonster
     }
     
     @Override
-    public void onAnimationStart(int animationState)
-    {
-		this.stopAllAnimationStates();
-    	if(animationState == 1)
-    	{
-    		this.swingAnimationState.startIfStopped(this.tickCount);
-    	}
-    	if(animationState == 2)
-    	{
-    		this.stabAnimationState.startIfStopped(this.tickCount);
-    	}
-    }
-    
-    @Override
     public void onAnimationTick()
     {
-    	//update first;
-    	this.idleAnimationState.update(this);
-    	this.walkAnimationState.update(this);
+    	this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !this.walkAnimation.isMoving() && this.isAlive(), this.tickCount);
+    	this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && this.walkAnimation.isMoving() && this.isAlive(), this.tickCount);
     	
-    	this.idleAnimationState.startIfStopped(this.tickCount);
-    	this.walkAnimationState.startIfStopped(this.tickCount);
-    	
-    	this.swingAnimationState.update(this);
-    	this.stabAnimationState.update(this);
-    	this.deathAnimationState.update(this);
-    }
-    
-    @Override
-    public void stopAllAnimationStates()
-    {
-    	this.swingAnimationState.stop();
-    	this.stabAnimationState.stop();
-    }
-    
-    @Override
-    public void die(DamageSource pDamageSource)
-    {
-    	super.die(pDamageSource);
-    	if(this.level.isClientSide)
-    	{
-    		this.stopAllAnimationStates();
-    		this.deathAnimationState.startIfStopped(this.tickCount);
-    	}
+    	this.swingAnimationState.animateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
+    	this.stabAnimationState.animateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
+		this.deathAnimationState.animateWhen(!this.isAlive(), this.tickCount);
     }
     
     @Override
