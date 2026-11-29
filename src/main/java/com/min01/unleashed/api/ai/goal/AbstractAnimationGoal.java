@@ -8,8 +8,9 @@ import net.minecraft.world.entity.ai.goal.Goal;
 
 public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends Goal
 {
+	protected int duration;
 	protected int delay;
-	protected int cooldown;
+	protected int interval;
 	
 	protected final T mob;
 	
@@ -32,25 +33,31 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     		{
     			return false;
     		}
-			return this.mob.tickCount >= this.cooldown;
+			return this.mob.tickCount >= this.interval;
     	}
 		return false;
     }
 
-    //if there is animation that supposed to play after this goal stopped (with onAnimationEnd);
-    //using isAnimationPlaying (tick > 0) make goal doesn't stop, since last execution is at tick == 2;
     @Override
     public boolean canContinueToUse() 
     {
-    	return this.mob.getAnimationTick() > 2;
+    	if(!this.mob.canUse() || this.mob.tickCount < this.interval)
+    	{
+    		return false;
+    	}
+    	if(this.mob.getTarget() == null || !this.mob.getTarget().isAlive() || !this.mob.isAlive())
+    	{
+    		return false;
+    	}
+    	return this.mob.isAnimationPlaying() && this.duration-- > 0;
     }
     
     @Override
     public void start()
     {
-    	this.mob.setAggressive(true);
-    	this.mob.setAnimationTick(this.getDuration());
+    	this.duration = this.adjustedTickDelay(this.getDuration());
     	this.delay = this.adjustedTickDelay(this.getDelay());
+    	this.mob.setAnimationTick(this.getDuration());
     	this.stopNavigation();
     }
 	
@@ -66,8 +73,7 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
 	@Override
 	public void stop()
 	{
-		this.mob.setAggressive(false);
-    	this.cooldown = this.mob.tickCount + this.getInterval();
+    	this.interval = this.mob.tickCount + this.getInterval();
 	}
 	
     public void run()
@@ -85,12 +91,12 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     	this.delay = this.adjustedTickDelay(delay);
     }
 
-    public int getDelay()
+    public int getDuration()
     {
     	return 20;
     }
 
-    public int getDuration()
+    public int getDelay()
     {
     	return 20;
     }
@@ -107,6 +113,6 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     
     public int convertToTick(float seconds)
     {
-    	return (int) Math.ceil(seconds * 20);
+    	return this.mob.convertToTick(seconds);
     }
 }

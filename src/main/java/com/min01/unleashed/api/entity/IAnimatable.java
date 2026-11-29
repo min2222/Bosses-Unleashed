@@ -64,7 +64,8 @@ public interface IAnimatable
 	AnimationStateHolder getStateHolder();
 	
 	ModelPartPos getModelPartPos();
-	
+
+	//utility for get tick of animation length;
 	default int convertToTick(float seconds)
 	{
     	return (int) Math.ceil(seconds * 20);

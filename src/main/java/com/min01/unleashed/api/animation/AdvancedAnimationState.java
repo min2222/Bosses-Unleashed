@@ -27,12 +27,14 @@ public class AdvancedAnimationState extends AnimationState
 	
 	//holder class;
 	protected final AnimationStateHolder stateHolder;
-	
+	protected IAnimatable animatable;
+
 	public AdvancedAnimationState(IAnimatable animatable)
 	{
 		this(animatable.getStateHolder());
+		this.animatable = animatable;
 	}
-	
+
 	//for none entities;
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
 	{
@@ -52,6 +54,11 @@ public class AdvancedAnimationState extends AnimationState
 		if(!this.started)
 		{
 			this.stateHolder.setCurrentState(this);
+			//init;
+			if(this.stateHolder.getPrevState() == null)
+			{
+				this.stateHolder.setPrevState(this);
+			}
 			this.started = true;
 		}
 	}
@@ -66,6 +73,12 @@ public class AdvancedAnimationState extends AnimationState
 			this.stateHolder.setPrevState(this);
 			this.started = false;
 		}
+	}
+	
+	//start animations before rendering;
+	public void onAnimationStart()
+	{
+		this.animatable.onAnimationTick();
 	}
 	
 	//for walk animations;
@@ -93,6 +106,11 @@ public class AdvancedAnimationState extends AnimationState
 	public AnimationDefinition getDefinition()
 	{
 		return this.definition;
+	}
+	
+	public IAnimatable getAnimatable()
+	{
+		return this.animatable;
 	}
 	
 	public AnimationStateHolder getStateHolder()

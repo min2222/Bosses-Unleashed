@@ -2,7 +2,7 @@ package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.util.ForceChunkManager;
-import com.min01.unleashed.api.util.PositionTypes;
+import com.min01.unleashed.api.util.PositionGetter;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -119,7 +119,7 @@ public class EventHandlerForge
 				Vec3 start = player.position();
 				Vec3 end = UnleashedUtil.getViewVector(player.position(), 0.0F, player.getYHeadRot(), 1.0F);
 				
-				BlockPos groundPos = UnleashedUtil.getPosition(player.level, end, PositionTypes.GROUND).above();
+				BlockPos groundPos = PositionGetter.getGroundPosition(player.level, end);
 				Vec3 ground = Vec3.atCenterOf(groundPos);
 				Vec3 dir = ground.subtract(start);
 				

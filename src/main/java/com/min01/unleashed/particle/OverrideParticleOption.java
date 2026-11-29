@@ -13,7 +13,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.StringRepresentable;
 import net.minecraftforge.registries.ForgeRegistries;
 
-//for override parameters when using ServerLevel#sendParticles, it's using RandomSource#nextGaussian and there is no way to change it;
+//for override parameters when using ServerLevel#sendParticles, it's use RandomSource#nextGaussian and there is no way to change it;
 public class OverrideParticleOption implements ParticleOptions
 {
 	@SuppressWarnings("deprecation")

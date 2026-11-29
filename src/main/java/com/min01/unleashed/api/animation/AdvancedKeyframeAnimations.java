@@ -33,17 +33,15 @@ public class AdvancedKeyframeAnimations
 		AdvancedAnimationState prevState = stateHolder.getPrevState();
 		AdvancedAnimationState currentState = stateHolder.getCurrentState();
 
+		//prevent initial pose in first render;
 		if(prevState == null)
 		{
-			//normal animating;
-			state.ifStarted(t ->
-			{
-				KeyframeAnimations.animate(model, definition, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
-			});
+			state.onAnimationStart();
 		}
-		else if(currentState == state)
+		
+		if(currentState == state)
 		{
-			animate(model, state, prevState, definition, state.getAccumulatedTime(), 1.0F);
+			animate(model, state, prevState == null ? state : prevState, definition, state.getAccumulatedTime(), 1.0F);
 		}
 	}
 
@@ -137,8 +135,8 @@ public class AdvancedKeyframeAnimations
 
 		for(AnimationChannel.Target target : TARGETS)
 		{
-			AnimationChannel current = findChannel(list, target);
-			AnimationChannel prev = findChannel(prevList, target);
+			AnimationChannel current = getChannel(list, target);
+			AnimationChannel prev = getChannel(prevList, target);
 			
 			//no keyframes in this model part;
 			if(current == null && prev == null)
@@ -166,6 +164,14 @@ public class AdvancedKeyframeAnimations
 			if(target == AnimationChannel.Targets.ROTATION)
 			{
 				lerpAngle(ANIMATION_PREV_VECTOR_CACHE, ANIMATION_CURRENT_VECTOR_CACHE, ANIMATION_PREV_VECTOR_CACHE, time);
+			}
+			else if(target == AnimationChannel.Targets.SCALE)
+			{
+				//no lerp if scale is zero for hide model part;
+				if(ANIMATION_PREV_VECTOR_CACHE.x == 0.0F || ANIMATION_PREV_VECTOR_CACHE.y == 0.0F || ANIMATION_PREV_VECTOR_CACHE.z == 0.0F)
+				{
+					ANIMATION_PREV_VECTOR_CACHE.zero();
+				}
 			}
 			else
 			{
@@ -219,7 +225,7 @@ public class AdvancedKeyframeAnimations
 	}
 
 	//find matching one;
-	public static AnimationChannel findChannel(List<AnimationChannel> list, AnimationChannel.Target target)
+	public static AnimationChannel getChannel(List<AnimationChannel> list, AnimationChannel.Target target)
 	{
 		for(AnimationChannel channel : list)
 		{
@@ -236,6 +242,37 @@ public class AdvancedKeyframeAnimations
 	{
 		float seconds = accumulatedTime / 1000.0F;
 		return definition.looping() ? seconds % definition.lengthInSeconds() : seconds;
+	}
+	
+    //split version of KeyframeAnimations#animate;
+	public static void animate(ModelPart root, AnimationDefinition pAnimationDefinition, long pAccumulatedTime, float pScale, Vector3f pAnimationVecCache)
+	{
+		float elapsed = getElapsedSeconds(pAnimationDefinition, pAccumulatedTime);
+		for(Map.Entry<String, List<AnimationChannel>> entry : pAnimationDefinition.boneAnimations().entrySet())
+		{
+			Optional<ModelPart> optional = getAnyDescendantWithName(root, entry.getKey());
+			List<AnimationChannel> list = entry.getValue();
+			optional.ifPresent(part ->
+			{
+				list.forEach(channel ->
+				{
+					sample(channel, elapsed, pScale, pAnimationVecCache);
+					channel.target().apply(part, pAnimationVecCache);
+				});
+			});
+		}
+	}
+	
+	//vanilla copy, doesn't receive patch from Embeddium but it's probably fine;
+	public static Optional<ModelPart> getAnyDescendantWithName(ModelPart root, String pName) 
+	{
+		return root.getAllParts().filter(t -> 
+		{
+			return t.hasChild(pName);
+		}).findFirst().map(t ->
+		{
+			return t.getChild(pName);
+		});
 	}
 	
 	public static class AnimationStateHolder

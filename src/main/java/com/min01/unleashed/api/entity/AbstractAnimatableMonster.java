@@ -58,19 +58,19 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     }
     
     @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) 
-    {
-    	super.readAdditionalSaveData(pCompound);
-    	this.setAnimationTick(pCompound.getInt("AnimationTick"));
-    	this.setAnimationState(pCompound.getInt("AnimationState"));
-    }
-    
-    @Override
     public void addAdditionalSaveData(CompoundTag pCompound) 
     {
     	super.addAdditionalSaveData(pCompound);
     	pCompound.putInt("AnimationTick", this.getAnimationTick());
     	pCompound.putInt("AnimationState", this.getAnimationState());
+    }
+    
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) 
+    {
+    	super.readAdditionalSaveData(pCompound);
+    	this.setAnimationTick(pCompound.getInt("AnimationTick"));
+    	this.setAnimationState(pCompound.getInt("AnimationState"));
     }
 
 	@Override

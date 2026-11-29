@@ -10,7 +10,7 @@ import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.sound.BossMusic;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.sound.IBossMusic;
-import com.min01.unleashed.api.util.PositionTypes;
+import com.min01.unleashed.api.util.PositionGetter;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.WormholeEntity;
@@ -313,7 +313,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	}
     	else
     	{
-    		BlockPos groundPos = UnleashedUtil.getPosition(this.level, this.position(), PositionTypes.GROUND);
+    		BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.position()).below();
     		if(this.getY() <= groundPos.getY() + 2)
     		{
     			this.addDeltaMovement(new Vec3(0.0F, 0.001F, 0.0F));
@@ -792,14 +792,14 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		if(this.getTarget() != null)
 		{
 			float yRot = this.random.nextFloat() * 360.0F;
-			BlockPos groundPos = UnleashedUtil.getPosition(this.level, this.getTarget().position(), PositionTypes.GROUND).above();
+			BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.getTarget().position());
 			Vec3 targetPos = Vec3.atCenterOf(groundPos);
 			this.setScaleDir(1);
 			this.setEffectTick(0);
 			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, this.getRandom().nextInt(10, 20));
 		}
     	//fallback to current position if lost target during teleport;
-		BlockPos groundPos = UnleashedUtil.getPosition(this.level, this.position(), PositionTypes.GROUND).above();
+		BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.position());
 		return Vec3.atCenterOf(groundPos);
     }
     

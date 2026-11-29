@@ -56,14 +56,6 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
     		this.onAnimationTick();
     	}
     }
-	
-    @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) 
-    {
-    	super.readAdditionalSaveData(pCompound);
-    	this.setAnimationTick(pCompound.getInt("AnimationTick"));
-    	this.setAnimationState(pCompound.getInt("AnimationState"));
-    }
     
     @Override
     public void addAdditionalSaveData(CompoundTag pCompound) 
@@ -71,6 +63,14 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
     	super.addAdditionalSaveData(pCompound);
     	pCompound.putInt("AnimationTick", this.getAnimationTick());
     	pCompound.putInt("AnimationState", this.getAnimationState());
+    }
+	
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) 
+    {
+    	super.readAdditionalSaveData(pCompound);
+    	this.setAnimationTick(pCompound.getInt("AnimationTick"));
+    	this.setAnimationState(pCompound.getInt("AnimationState"));
     }
 
 	@Override

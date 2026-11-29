@@ -3,7 +3,7 @@ package com.min01.unleashed.entity.renderer;
 import org.joml.Vector3f;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.util.PositionTypes;
+import com.min01.unleashed.api.util.PositionGetter;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
@@ -12,7 +12,6 @@ import com.min01.unleashed.entity.renderer.layer.CelestialJellyfishLayer;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.util.UnleashedClientUtil;
-import com.min01.unleashed.util.UnleashedUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -82,7 +81,7 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 		        float scale = (float) pEntity.getBoundingBox().inflate(1.75F).getSize() / 2.0F;
 		    	Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 		        pPoseStack.pushPose();
-                BlockPos groundPos = UnleashedUtil.getPosition(pEntity.level, pEntity.position(), PositionTypes.GROUND).above();
+                BlockPos groundPos = PositionGetter.getGroundPosition(pEntity.level, pEntity.position());
                 pPoseStack.translate(0, -(y - camPos.y), 0);
                 pPoseStack.translate(0, groundPos.getY() - camPos.y, 0);
                 pPoseStack.translate(0, 0.01F, 0);

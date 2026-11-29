@@ -9,7 +9,6 @@ import java.util.function.Supplier;
 import org.joml.Math;
 
 import com.google.common.base.Predicate;
-import com.min01.unleashed.api.util.PositionTypes;
 import com.min01.unleashed.capabilities.DashCapabilityImpl;
 import com.min01.unleashed.capabilities.IDashCapability;
 import com.min01.unleashed.capabilities.IJellyfishCapability;
@@ -38,7 +37,6 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.entity.LevelEntityGetter;
@@ -144,6 +142,7 @@ public class UnleashedUtil
 		entity.yBodyRot = entity.yHeadRot;
 	}
 	
+	//originally Entity#getBlockPosBelowThatAffectsMyMovement, but it's protected;
 	public static double getSpeedToward(Entity entity, Vec3 start, Vec3 end)
 	{
 		return getSpeedToward(entity, entity.blockPosition().below(), start, end);
@@ -156,9 +155,6 @@ public class UnleashedUtil
 		return getSpeedToward(start, end, !entity.onGround() ? 0.6F : friction);
 	}
 
-	//Entity#getBlockPosBelowThatAffectsMyMovement is protected unfortunately;
-	//BlockPos belowPos = this.getBlockPosBelowThatAffectsMyMovement();
-    //float friction = this.level.getBlockState(belowPos).getFriction(this.level, belowPos, this);
 	public static double getSpeedToward(Vec3 start, Vec3 end, float friction)
 	{
 		//0.91F = fixed value inside LivingEntity#travel;
@@ -366,24 +362,6 @@ public class UnleashedUtil
 	{
 		return ModList.get().isLoaded(modid);
 	}
-	
-	public static BlockPos getPosition(BlockGetter level, Vec3 position, PositionTypes types)
-    {
-		return getPosition(level, position, types, Integer.MAX_VALUE);
-    }
-	
-	public static BlockPos getPosition(BlockGetter level, Vec3 position, PositionTypes types, int maxStep)
-    {
-		int i = 0;
-        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos(position.x, position.y, position.z);
-        do
-        {
-        	mutablePos.move(types.getDirection());
-        	i++;
-        }
-        while(i < maxStep && types.test(level, mutablePos));
-        return mutablePos.immutable();
-    }
 
 	//for dash like stuffs, need to call every tick;
 	public static void lookAtDirection(Entity entity, Anchor anchor)
