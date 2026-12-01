@@ -37,7 +37,7 @@ public class UnleashedEntities
 	
 	public static final RegistryObject<EntityType<NoxEntity>> NOX = registerEntity("nox", createBuilder(NoxEntity::new, MobCategory.MONSTER).sized(1.38F, 3.31F).fireImmune());
 	public static final RegistryObject<EntityType<ArcanaFireballEntity>> ARCANA_FIREBALL = registerEntity("arcana_fireball", createBuilder(ArcanaFireballEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune());
-	public static final RegistryObject<EntityType<ArcanaFlamePillarEntity>> ARCANA_FLAME_PILLAR = registerEntity("arcana_flame_pillar", createBuilder(ArcanaFlamePillarEntity::new, MobCategory.MISC).sized(1.5F, 0.1F).fireImmune());
+	public static final RegistryObject<EntityType<ArcanaFlamePillarEntity>> ARCANA_FLAME_PILLAR = registerEntity("arcana_flame_pillar", createBuilder(ArcanaFlamePillarEntity::new, MobCategory.MISC).sized(1.5F, 0.1F).fireImmune().clientTrackingRange(100));
 	
 	public static final RegistryObject<EntityType<CultistEntity>> CULTIST = registerEntity("cultist", createBuilder(CultistEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F));
 	public static final RegistryObject<EntityType<CultistShamanEntity>> CULTIST_SHAMAN = registerEntity("cultist_shaman", createBuilder(CultistShamanEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F));

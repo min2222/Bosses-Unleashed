@@ -19,7 +19,6 @@ public class UnleashedNetwork
 		int id = 0;
 		CHANNEL.registerMessage(id++, UpdateDashCapabilityPacket.class, UpdateDashCapabilityPacket::write, UpdateDashCapabilityPacket::read, UpdateDashCapabilityPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateJellyfishCapabilityPacket.class, UpdateJellyfishCapabilityPacket::write, UpdateJellyfishCapabilityPacket::read, UpdateJellyfishCapabilityPacket::handle);
-		CHANNEL.registerMessage(id++, UpdateBossBarPacket.class, UpdateBossBarPacket::write, UpdateBossBarPacket::read, UpdateBossBarPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateModelPartPosPacket.class, UpdateModelPartPosPacket::write, UpdateModelPartPosPacket::read, UpdateModelPartPosPacket::handle);
 	}
 	

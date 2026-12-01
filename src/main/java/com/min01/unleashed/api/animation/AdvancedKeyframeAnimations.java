@@ -29,19 +29,18 @@ public class AdvancedKeyframeAnimations
 		state.updateTime(ageInTicks, 1.0F);
 		state.setDefinition(definition);
 
-		AnimationStateHolder stateHolder = state.getStateHolder();
-		AdvancedAnimationState prevState = stateHolder.getPrevState();
-		AdvancedAnimationState currentState = stateHolder.getCurrentState();
+		AnimationStateHolder stateHolder = state.stateHolder();
+		AdvancedAnimationState prevState = stateHolder.prevState();
+		AdvancedAnimationState currentState = stateHolder.currentState();
 
 		//prevent initial pose in first render;
 		if(prevState == null)
 		{
 			state.onAnimationStart();
 		}
-		
-		if(currentState == state)
+		else if(currentState == state)
 		{
-			animate(model, state, prevState == null ? state : prevState, definition, state.getAccumulatedTime(), 1.0F);
+			animate(model, null, state, prevState, definition, state.getAccumulatedTime(), 1.0F);
 		}
 	}
 
@@ -50,9 +49,9 @@ public class AdvancedKeyframeAnimations
 		state.updateTime(ageInTicks, 1.0F);
 		state.setDefinition(definition);
 
-		AnimationStateHolder stateHolder = state.getStateHolder();
-		AdvancedAnimationState prevState = stateHolder.getPrevState();
-		AdvancedAnimationState currentState = stateHolder.getCurrentState();
+		AnimationStateHolder stateHolder = state.stateHolder();
+		AdvancedAnimationState prevState = stateHolder.prevState();
+		AdvancedAnimationState currentState = stateHolder.currentState();
 
 		long swing = (long) (limbSwing * 50.0F * maxAnimationSpeed);
 		float swingAmount = Math.min(limbSwingAmount * animationScaleFactor, 1.0F);
@@ -66,13 +65,18 @@ public class AdvancedKeyframeAnimations
 		{
 			//keep update until stop;
 			state.setLimbSwing(swing, swingAmount);
-			animate(model, state, prevState, definition, swing, swingAmount);
+			animate(model, null, state, prevState, definition, swing, swingAmount);
 		}
 	}
 	
-	public static void animate(HierarchicalModel<?> model, AdvancedAnimationState state, AdvancedAnimationState prevState, AnimationDefinition definition, long accumulatedTime, float scale)
+	public static void animate(HierarchicalModel<?> model, ModelPart root, AdvancedAnimationState state, AdvancedAnimationState prevState, AnimationDefinition definition, long accumulatedTime, float scale)
 	{
-		AnimationDefinition prevDefinition = prevState.getDefinition();
+		AnimationDefinition prevDefinition = prevState.definition();
+		//rare case;
+		if(prevDefinition == null)
+		{
+			return;
+		}
 		Map<String, List<AnimationChannel>> boneAnimations = definition.boneAnimations();
 		Map<String, List<AnimationChannel>> prevBoneAnimations = prevDefinition.boneAnimations();
 
@@ -81,7 +85,7 @@ public class AdvancedKeyframeAnimations
 		if(time >= 1.0F)
 		{
 			//lerp finished, normal animating;
-			KeyframeAnimations.animate(model, definition, accumulatedTime, scale, ANIMATION_VECTOR_CACHE);
+			animate(model, definition, state.normalizeAngle, accumulatedTime, scale, ANIMATION_VECTOR_CACHE);
 			return;
 		}
 		
@@ -101,37 +105,41 @@ public class AdvancedKeyframeAnimations
 	        prevScale = 1.0F;
 	    }
 
-		for(String partName : boneAnimations.keySet()) 
+		for(String name : boneAnimations.keySet()) 
 		{
-			animate(model, partName, boneAnimations, prevBoneAnimations, elapsed, prevElapsed, scale, prevScale, time);
+			//i believe you Embeddium;
+			//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
+			Optional<ModelPart> optional = model != null ? model.getAnyDescendantWithName(name) : getAnyDescendantWithName(root, name);
+			if(optional.isEmpty())
+			{
+				continue;
+			}
+			animate(optional.get(), name, boneAnimations, prevBoneAnimations, state.lerpAngle, state.normalizeAngle, elapsed, prevElapsed, scale, prevScale, time);
 		}
 
-		for(String partName : prevBoneAnimations.keySet())
+		for(String name : prevBoneAnimations.keySet())
 		{
 			//already done in first loop;
-		    if(boneAnimations.containsKey(partName)) 
+		    if(boneAnimations.containsKey(name)) 
 		    {
 		    	continue;
 		    }
-		    animate(model, partName, boneAnimations, prevBoneAnimations, elapsed, prevElapsed, scale, prevScale, time);
+			//i believe you Embeddium;
+			//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
+			Optional<ModelPart> optional = model != null ? model.getAnyDescendantWithName(name) : getAnyDescendantWithName(root, name);
+			if(optional.isEmpty())
+			{
+				continue;
+			}
+		    animate(optional.get(), name, boneAnimations, prevBoneAnimations, state.lerpAngle, state.normalizeAngle, elapsed, prevElapsed, scale, prevScale, time);
 		}
 	}
 	
 	//lerp from previous keyframe to current keyframe;
-	public static void animate(HierarchicalModel<?> model, String partName, Map<String, List<AnimationChannel>> boneAnimations, Map<String, List<AnimationChannel>> prevBoneAnimations, float elapsed, float prevElapsed, float scale, float prevScale, float time)
+	public static void animate(ModelPart part, String name, Map<String, List<AnimationChannel>> boneAnimations, Map<String, List<AnimationChannel>> prevBoneAnimations, boolean lerpAngle, boolean normalizeAngle, float elapsed, float prevElapsed, float scale, float prevScale, float time)
 	{
-		//i believe you Embeddium;
-		//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
-		Optional<ModelPart> optional = model.getAnyDescendantWithName(partName);
-		if(optional.isEmpty())
-		{
-			return;
-		}
-		
-		ModelPart part = optional.get();
-
-		List<AnimationChannel> list = boneAnimations.getOrDefault(partName, List.of());
-		List<AnimationChannel> prevList = prevBoneAnimations.getOrDefault(partName, List.of());
+		List<AnimationChannel> list = boneAnimations.getOrDefault(name, List.of());
+		List<AnimationChannel> prevList = prevBoneAnimations.getOrDefault(name, List.of());
 
 		for(AnimationChannel.Target target : TARGETS)
 		{
@@ -151,26 +159,27 @@ public class AdvancedKeyframeAnimations
 			//find current one;
 			if(current != null)
 			{
-				sample(current, elapsed, scale, ANIMATION_CURRENT_VECTOR_CACHE);
+				sample(current, normalizeAngle, elapsed, scale, ANIMATION_CURRENT_VECTOR_CACHE);
 			}
-
+			
 			//find previous one;
 			if(prev != null)
 			{
-				sample(prev, prevElapsed, prevScale, ANIMATION_PREV_VECTOR_CACHE);
+				sample(prev, normalizeAngle, prevElapsed, prevScale, ANIMATION_PREV_VECTOR_CACHE);
 			}
 
 			//only for rotation
-			if(target == AnimationChannel.Targets.ROTATION)
+			if(target == AnimationChannel.Targets.ROTATION && lerpAngle)
 			{
 				lerpAngle(ANIMATION_PREV_VECTOR_CACHE, ANIMATION_CURRENT_VECTOR_CACHE, ANIMATION_PREV_VECTOR_CACHE, time);
 			}
 			else if(target == AnimationChannel.Targets.SCALE)
 			{
-				//no lerp if scale is zero for hide model part;
-				if(ANIMATION_PREV_VECTOR_CACHE.x == 0.0F || ANIMATION_PREV_VECTOR_CACHE.y == 0.0F || ANIMATION_PREV_VECTOR_CACHE.z == 0.0F)
+				//KeyframeAnimations#scaleVec subtract 1 from input, so -1 = scale is zero;
+				//no lerp if scale was zero for hide model part;
+				if(ANIMATION_PREV_VECTOR_CACHE.x == -1.0F || ANIMATION_PREV_VECTOR_CACHE.y == -1.0F || ANIMATION_PREV_VECTOR_CACHE.z == -1.0F)
 				{
-					ANIMATION_PREV_VECTOR_CACHE.zero();
+					ANIMATION_PREV_VECTOR_CACHE.set(ANIMATION_CURRENT_VECTOR_CACHE);
 				}
 			}
 			else
@@ -205,7 +214,7 @@ public class AdvancedKeyframeAnimations
 	}
 
 	//copied from KeyframeAnimations;
-	public static void sample(AnimationChannel channel, float elapsed, float scale, Vector3f dest)
+	public static void sample(AnimationChannel channel, boolean normalizeAngle, float elapsed, float scale, Vector3f dest)
 	{
 		Keyframe[] keyframes = channel.keyframes();
 		int current = Math.max(0, Mth.binarySearch(0, keyframes.length, (index) ->
@@ -220,6 +229,11 @@ public class AdvancedKeyframeAnimations
 		{
 			float f = elapsed - start.timestamp();
 			delta = Mth.clamp(f / (end.timestamp() - start.timestamp()), 0.0F, 1.0F);
+		}
+		if(channel.target() == AnimationChannel.Targets.ROTATION && normalizeAngle)
+		{
+			lerpAngle(start.target(), end.target(), dest, delta);
+			return;
 		}
 		end.interpolation().apply(dest, delta, keyframes, current, next, scale);
 	}
@@ -245,34 +259,44 @@ public class AdvancedKeyframeAnimations
 	}
 	
     //split version of KeyframeAnimations#animate;
-	public static void animate(ModelPart root, AnimationDefinition pAnimationDefinition, long pAccumulatedTime, float pScale, Vector3f pAnimationVecCache)
+	public static void animate(HierarchicalModel<?> model, AnimationDefinition pAnimationDefinition, boolean normalizeAngle, long pAccumulatedTime, float pScale, Vector3f pAnimationVecCache)
 	{
 		float elapsed = getElapsedSeconds(pAnimationDefinition, pAccumulatedTime);
 		for(Map.Entry<String, List<AnimationChannel>> entry : pAnimationDefinition.boneAnimations().entrySet())
 		{
-			Optional<ModelPart> optional = getAnyDescendantWithName(root, entry.getKey());
+			Optional<ModelPart> optional = model.getAnyDescendantWithName(entry.getKey());
 			List<AnimationChannel> list = entry.getValue();
 			optional.ifPresent(part ->
 			{
-				list.forEach(channel ->
-				{
-					sample(channel, elapsed, pScale, pAnimationVecCache);
-					channel.target().apply(part, pAnimationVecCache);
-				});
+				animate(part, list, normalizeAngle, elapsed, pScale, pAnimationVecCache);
 			});
 		}
 	}
 	
-	//vanilla copy, doesn't receive patch from Embeddium but it's probably fine;
+    //split version of KeyframeAnimations#animate;
+	public static void animate(ModelPart part, List<AnimationChannel> list, boolean normalizeAngle, float elapsed, float pScale, Vector3f pAnimationVecCache)
+	{
+		list.forEach(channel ->
+		{
+			sample(channel, normalizeAngle, elapsed, pScale, pAnimationVecCache);
+			channel.target().apply(part, pAnimationVecCache);
+		});
+	}
+
+	//vanilla copy, doesn't receive patch from Embeddium but it's probably be fine;
 	public static Optional<ModelPart> getAnyDescendantWithName(ModelPart root, String pName) 
 	{
-		return root.getAllParts().filter(t -> 
+		if(root != null)
 		{
-			return t.hasChild(pName);
-		}).findFirst().map(t ->
-		{
-			return t.getChild(pName);
-		});
+			return root.getAllParts().filter(t -> 
+			{
+				return t.hasChild(pName);
+			}).findFirst().map(t ->
+			{
+				return t.getChild(pName);
+			});
+		}
+		return Optional.empty();
 	}
 	
 	public static class AnimationStateHolder
@@ -285,7 +309,7 @@ public class AdvancedKeyframeAnimations
 			this.currentState = currentState;
 		}
 
-		public AdvancedAnimationState getCurrentState()
+		public AdvancedAnimationState currentState()
 		{
 			return this.currentState;
 		}
@@ -295,7 +319,7 @@ public class AdvancedKeyframeAnimations
 			this.prevState = prevState;
 		}
 
-		public AdvancedAnimationState getPrevState()
+		public AdvancedAnimationState prevState()
 		{
 			return this.prevState;
 		}

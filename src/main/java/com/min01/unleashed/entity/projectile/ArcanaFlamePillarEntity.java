@@ -52,7 +52,7 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 					double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 					double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 					
-					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.1F, this.getZ() + offsetZ, motionX, 0.0F, motionZ);
+					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ);
 				}
 			}
 			for(int i = 0; i < 60; i++)
@@ -63,7 +63,7 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
 				double motionY = this.random.nextDouble() * 0.5F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY(), this.getZ() + offsetZ, motionX, motionY, motionZ);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, motionY, motionZ);
 			}
 		}
 		if(this.getOwner() != null)

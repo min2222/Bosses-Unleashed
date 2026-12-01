@@ -15,6 +15,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 {
 	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> HAS_VALID_TARGET = SynchedEntityData.defineId(AbstractAnimatableMonster.class, EntityDataSerializers.BOOLEAN);
 
 	protected final AnimationStateHolder stateHolder = new AnimationStateHolder();
 	protected final ModelPartPos modelPartPos = new ModelPartPos();
@@ -30,6 +31,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 		super.defineSynchedData();
 		this.entityData.define(ANIMATION_STATE, 0);
 		this.entityData.define(ANIMATION_TICK, 0);
+		this.entityData.define(HAS_VALID_TARGET, false);
 	}
     
     @Override
@@ -51,7 +53,12 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 			}
 		}
 
-    	if(this.level.isClientSide)
+    	if(!this.level.isClientSide)
+    	{
+    		//only for check in client side, can't call getTarget with this;
+    		this.setValidTarget(this.getTarget() != null &&  this.getTarget().isAlive());
+    	}
+    	else if(this.level.isClientSide)
     	{
     		this.onAnimationTick();
     	}
@@ -73,6 +80,16 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	this.setAnimationState(pCompound.getInt("AnimationState"));
     }
 
+    public void setValidTarget(boolean valid)
+    {
+    	this.entityData.set(HAS_VALID_TARGET, valid);
+    }
+    
+    public boolean hasValidTarget()
+    {
+    	return this.entityData.get(HAS_VALID_TARGET);
+    }
+    
 	@Override
 	public void setAnimationState(int state)
 	{

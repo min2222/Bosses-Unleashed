@@ -102,7 +102,7 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 				
-				serverLevel.sendParticles(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), this.getX() + offsetX, this.getY() + 0.1F, this.getZ() + offsetZ, motionX, 0.0F, motionZ), this.getX(), this.getY(), this.getZ(), 1, 0.1F, 0.1F, 0.1F, 0.1F);
+				serverLevel.sendParticles(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ), this.getX(), this.getY(), this.getZ(), 1, 0.1F, 0.1F, 0.1F, 0.1F);
 			}
 		}
 

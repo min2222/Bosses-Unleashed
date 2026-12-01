@@ -41,10 +41,6 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     @Override
     public boolean canContinueToUse() 
     {
-    	if(!this.mob.canUse() || this.mob.tickCount < this.interval)
-    	{
-    		return false;
-    	}
     	if(this.mob.getTarget() == null || !this.mob.getTarget().isAlive() || !this.mob.isAlive())
     	{
     		return false;
@@ -55,7 +51,7 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     @Override
     public void start()
     {
-    	this.duration = this.adjustedTickDelay(this.getDuration());
+    	this.duration = this.getDuration();
     	this.delay = this.adjustedTickDelay(this.getDelay());
     	this.mob.setAnimationTick(this.getDuration());
     	this.stopNavigation();

@@ -2,15 +2,13 @@ package com.min01.unleashed.entity.living;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
-
-import com.min01.unleashed.api.client.ModdedBossEvent;
+import com.min01.unleashed.api.client.BossBar;
+import com.min01.unleashed.api.client.ExtendedBossEvent;
+import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
-import com.min01.unleashed.api.sound.BossMusic;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
-import com.min01.unleashed.api.sound.IBossMusic;
-import com.min01.unleashed.api.util.PositionGetter;
+import com.min01.unleashed.api.util.GroundPos;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.WormholeEntity;
@@ -20,6 +18,7 @@ import com.min01.unleashed.entity.ai.goal.CelestialJellyfishOrbGoal;
 import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
+import com.min01.unleashed.misc.UnleashedBossBars;
 import com.min01.unleashed.misc.UnleashedEntityDataSerializers;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -65,7 +64,7 @@ import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-public class CelestialJellyfishEntity extends AbstractAnimatableMonster implements IBossMusic
+public class CelestialJellyfishEntity extends AbstractAnimatableMonster implements IBoss
 {
 	private static final EntityDataAccessor<Boolean> IS_VISIBLE = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> IS_VERTICAL = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
@@ -87,14 +86,14 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 	public int swell;
 	
 	public final AnimationState swimAnimationState = new AnimationState();
-	public final ModdedBossEvent bossEvent;
+	public final ExtendedBossEvent bossEvent;
 	
 	public CelestialJellyfishEntity(EntityType<? extends AbstractAnimatableMonster> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
 		this.moveControl = new FlyingMoveControl(this, 20, true);
 		this.lookControl = new JellyfishLookControl(this);
-		this.bossEvent = new ModdedBossEvent(this);
+		this.bossEvent = new ExtendedBossEvent(this);
     	this.bossEvent.setVisible(false);
 		this.noCulling = true;
 	}
@@ -213,10 +212,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		{
             this.level.broadcastEntityEvent(this, (byte) 99);
 		}
-		else
-		{
-            this.level.broadcastEntityEvent(this, (byte) 100);
-		}
 
     	//transforming;
 		if(this.isAnimationPlaying(1))
@@ -313,7 +308,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	}
     	else
     	{
-    		BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.position()).below();
+    		BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position()).below();
     		if(this.getY() <= groundPos.getY() + 2)
     		{
     			this.addDeltaMovement(new Vec3(0.0F, 0.001F, 0.0F));
@@ -325,11 +320,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     protected void customServerAiStep()
     {
     	super.customServerAiStep();
-        this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-        if(!this.hasCustomName())
-        {
-        	this.bossEvent.setName(this.getTypeName());
-        }
+        this.bossEvent.update();
     }
     
     @Override
@@ -434,10 +425,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	{
             BossMusicPlayer.play(this);
     	}
-    	if(pId == 100)
-    	{
-            BossMusicPlayer.stop(this);
-    	}
     }
     
     @Override
@@ -483,13 +470,19 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		{
 			return false;
 		}
-        return IBossMusic.super.canHear(player);
+        return IBoss.super.canHear(player);
+	}
+    
+	@Override
+	public BossBar getBossBar()
+	{
+		return UnleashedBossBars.CELESTIAL_JELLYFISH;
 	}
 	
 	@Override
-	public BossMusic getBossMusic()
+	public SoundEvent getBossMusic()
 	{
-		return BossMusicPlayer.CELESTIAL_JELLYFISH_MUSIC;
+		return UnleashedSounds.LUMINESCENCE.get();
 	}
 
     public void tickTeleport()
@@ -694,13 +687,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     }
     
     @Override
-    public void setCustomName(@Nullable Component pName) 
-    {
-    	super.setCustomName(pName);
-    	this.bossEvent.setName(this.getDisplayName());
-    }
-
-    @Override
     public void startSeenByPlayer(ServerPlayer pServerPlayer)
     {
         super.startSeenByPlayer(pServerPlayer);
@@ -742,10 +728,6 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	this.setOrbXRot(pCompound.getFloat("OrbXRot"));
     	this.setOrbYRot(pCompound.getFloat("OrbYRot"));
     	this.setTeleportPos(this.readVec3(pCompound.getCompound("TeleportPos")));
-        if(this.hasCustomName()) 
-        {
-        	this.bossEvent.setName(this.getDisplayName());
-        }
 		this.bossEvent.setVisible(pCompound.getInt("Phase") > 0);
     }
     
@@ -792,14 +774,14 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		if(this.getTarget() != null)
 		{
 			float yRot = this.random.nextFloat() * 360.0F;
-			BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.getTarget().position());
+			BlockPos groundPos = GroundPos.getGroundPos(this.level, this.getTarget().position());
 			Vec3 targetPos = Vec3.atCenterOf(groundPos);
 			this.setScaleDir(1);
 			this.setEffectTick(0);
 			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, this.getRandom().nextInt(10, 20));
 		}
     	//fallback to current position if lost target during teleport;
-		BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.position());
+		BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
 		return Vec3.atCenterOf(groundPos);
     }
     

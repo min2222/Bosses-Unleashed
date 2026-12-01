@@ -17,6 +17,10 @@ public class AdvancedAnimationState extends AnimationState
 	
 	//lerp speed in second;
 	protected float lerpSpeed = 0.2F;
+	//toggle lerp angle;
+	protected boolean lerpAngle = true;
+	//in case rotation value is too large (over 1000 degrees);
+	protected boolean normalizeAngle;
 	
 	//stop() doesn't care it was actually started or not;
 	protected boolean started;
@@ -34,7 +38,7 @@ public class AdvancedAnimationState extends AnimationState
 		this(animatable.getStateHolder());
 		this.animatable = animatable;
 	}
-
+	
 	//for none entities;
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
 	{
@@ -47,6 +51,18 @@ public class AdvancedAnimationState extends AnimationState
 		return this;
 	}
 	
+	public AdvancedAnimationState noLerpAngle()
+	{
+		this.lerpAngle = false;
+		return this;
+	}
+	
+	public AdvancedAnimationState normalizeAngle()
+	{
+		this.normalizeAngle = true;
+		return this;
+	}
+	
 	@Override
 	public void start(int pTickCount)
 	{
@@ -55,7 +71,7 @@ public class AdvancedAnimationState extends AnimationState
 		{
 			this.stateHolder.setCurrentState(this);
 			//init;
-			if(this.stateHolder.getPrevState() == null)
+			if(this.stateHolder.prevState() == null)
 			{
 				this.stateHolder.setPrevState(this);
 			}
@@ -63,7 +79,6 @@ public class AdvancedAnimationState extends AnimationState
 		}
 	}
 	
-	//only on client side;
 	@Override
 	public void stop()
 	{
@@ -103,17 +118,12 @@ public class AdvancedAnimationState extends AnimationState
 
 	//dark magic, prevent server crash while preserve logic;
 	@OnlyIn(Dist.CLIENT)
-	public AnimationDefinition getDefinition()
+	public AnimationDefinition definition()
 	{
 		return this.definition;
 	}
 	
-	public IAnimatable getAnimatable()
-	{
-		return this.animatable;
-	}
-	
-	public AnimationStateHolder getStateHolder()
+	public AnimationStateHolder stateHolder()
 	{
 		return this.stateHolder;
 	}

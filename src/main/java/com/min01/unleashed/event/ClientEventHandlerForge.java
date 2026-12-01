@@ -1,7 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.client.ModdedBossBar;
+import com.min01.unleashed.api.client.BossBar;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -12,10 +12,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -29,6 +29,12 @@ public class ClientEventHandlerForge
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) 
     {
     	CameraShakeEntity.cameraShake(event);
+    }
+    
+    @SubscribeEvent
+    public static void onClientPlayerLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) 
+    {
+    	BossMusicPlayer.clear();
     }
     
     @SubscribeEvent
@@ -46,15 +52,9 @@ public class ClientEventHandlerForge
     	}
     }
     
-    @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) 
-    {
-        BossMusicPlayer.tick(event);
-    }
-    
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onBossEventProgress(CustomizeGuiOverlayEvent.BossEventProgress event)
     {
-        ModdedBossBar.draw(event);
+        BossBar.draw(event);
     }
 }

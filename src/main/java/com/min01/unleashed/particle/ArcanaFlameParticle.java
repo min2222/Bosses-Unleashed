@@ -10,7 +10,6 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-//copy of FlameParticle, cause constructor is private;
 public class ArcanaFlameParticle extends RisingParticle
 {
 	private final SpriteSet sprites;
@@ -24,9 +23,12 @@ public class ArcanaFlameParticle extends RisingParticle
 		{
 			this.lifetime = lifeTime;
 		}
+		else
+		{
+			this.lifetime = 10;
+		}
+		this.quadSize = 0.5F;
 		this.setSpriteFromAge(sprites);
-		//TODO particle size;
-		this.quadSize = 0.3F;
 	}
 
 	@Override
@@ -38,23 +40,11 @@ public class ArcanaFlameParticle extends RisingParticle
 	@Override
 	public void tick()
 	{
-		this.xo = this.x;
-		this.yo = this.y;
-		this.zo = this.z;
-		//TODO animation speed;
-		this.age += 2;
-		if(this.age >= this.lifetime)
-		{
-			this.remove();
-		}
-		else
-		{
-			this.yd -= 0.04D * (double) this.gravity;
-			this.move(this.xd, this.yd, this.zd);
-		}
+		super.tick();
 		this.setSpriteFromAge(this.sprites);
 	}
 
+	//copied from FlameParticle;
 	@Override
 	public int getLightColor(float pPartialTick)
 	{

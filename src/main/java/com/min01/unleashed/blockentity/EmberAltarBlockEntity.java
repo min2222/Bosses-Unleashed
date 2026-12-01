@@ -54,7 +54,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 					double motionY = level.random.nextDouble() * 0.2F;
 					double motionZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.03F;
 					
-					level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
+					level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), vec3.x + offsetX, vec3.y + 0.25F, vec3.z + offsetZ, motionX, motionY, motionZ);
 				}
 			}
 			if(altar.animationTick == 120)
@@ -72,7 +72,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 					double motionX = (level.random.nextDouble() - level.random.nextDouble()) * 0.05F;
 					double motionY = level.random.nextDouble() * 0.5F;
 					double motionZ = (level.random.nextDouble() - level.random.nextDouble()) * 0.05F;
-					level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), vec3.x + offsetX, vec3.y, vec3.z + offsetZ, motionX, motionY, motionZ);
+					level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), vec3.x + offsetX, vec3.y + 0.25F, vec3.z + offsetZ, motionX, motionY, motionZ);
 				}
 			}
 			if(altar.animationTick == 160)

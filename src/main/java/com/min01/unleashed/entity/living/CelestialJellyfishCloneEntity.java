@@ -7,7 +7,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
-import com.min01.unleashed.api.util.PositionGetter;
+import com.min01.unleashed.api.util.GroundPos;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.CelestialJellyfishCloneDashGoal;
@@ -452,14 +452,14 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
 		if(this.getTarget() != null)
 		{
 			float yRot = this.random.nextFloat() * 360.0F;
-			BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.getTarget().position());
+			BlockPos groundPos = GroundPos.getGroundPos(this.level, this.getTarget().position());
 			Vec3 targetPos = Vec3.atCenterOf(groundPos);
 			this.setScaleDir(1);
 			this.setEffectTick(0);
 			return UnleashedUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, this.getRandom().nextInt(10, 20));
 		}
     	//fallback to current position if lost target during teleport;
-		BlockPos groundPos = PositionGetter.getGroundPosition(this.level, this.position());
+		BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
 		return Vec3.atCenterOf(groundPos);
     }
     

@@ -66,6 +66,7 @@ public class ForceChunkManager
 		}
 	}
 	
+	//need to call ForgeChunkManager#setForcedChunkLoadingCallback in FMLCommonSetupEvent;
     public static void removeAllTickets(ServerLevel serverLevel, ForgeChunkManager.TicketHelper ticketHelper) 
     {
     	ticketHelper.getEntityTickets().keySet().forEach(ticketHelper::removeAllTickets);

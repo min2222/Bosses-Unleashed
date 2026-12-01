@@ -32,12 +32,6 @@ public interface IAnimatable
 		return this.getAnimationState() == state && this.isAnimationPlaying();
 	}
 	
-    //server side only;
-	default boolean hasValidTarget()
-	{
-		return this.mob().getTarget() != null &&  this.mob().getTarget().isAlive();
-	}
-	
 	default boolean canUse()
 	{
 		return true;

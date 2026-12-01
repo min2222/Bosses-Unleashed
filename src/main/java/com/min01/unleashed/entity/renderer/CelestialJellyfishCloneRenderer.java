@@ -3,7 +3,7 @@ package com.min01.unleashed.entity.renderer;
 import org.joml.Vector3f;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.util.PositionGetter;
+import com.min01.unleashed.api.util.GroundPos;
 import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.model.CelestialJellyfishCloneModel;
 import com.min01.unleashed.entity.renderer.layer.GlowingLayer;
@@ -50,7 +50,7 @@ public class CelestialJellyfishCloneRenderer extends MobRenderer<CelestialJellyf
 	        float scale = (float) pEntity.getBoundingBox().inflate(1.75F).getSize() / 2.0F;
 	    	Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 	        pPoseStack.pushPose();
-            BlockPos groundPos = PositionGetter.getGroundPosition(pEntity.level, pEntity.position());
+            BlockPos groundPos = GroundPos.getGroundPos(pEntity.level, pEntity.position());
             pPoseStack.translate(0, -(y - camPos.y), 0);
             pPoseStack.translate(0, groundPos.getY() - camPos.y, 0);
             pPoseStack.translate(0, 0.01F, 0);

@@ -25,8 +25,8 @@ public class ShockwaveParticle extends TextureSheetParticle
 	public ShockwaveParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, SpriteSet sprites)
 	{
 		super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
-		this.quadSize = 2.5F;
-		this.lifetime = 30;
+		this.quadSize = 1.5F;
+		this.lifetime = 15;
 		this.sprites = sprites;
 		this.setSpriteFromAge(sprites);
 	}
@@ -37,8 +37,7 @@ public class ShockwaveParticle extends TextureSheetParticle
 		this.xo = this.x;
 		this.yo = this.y;
 		this.zo = this.z;
-		this.age += 4;
-		if(this.age >= this.lifetime)
+		if(this.age++ >= this.lifetime)
 		{
 			this.remove();
 		}

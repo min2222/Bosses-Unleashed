@@ -1,7 +1,6 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.client.ModdedBossBar;
 import com.min01.unleashed.api.geom.JavaModelUnbakedGeometry;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
@@ -40,7 +39,6 @@ import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.world.effects.CelestialFieldDimensionSpecialEffects;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -61,13 +59,11 @@ public class ClientEventHandler
 	{
 		event.enqueueWork(() ->
 		{
+			UnleashedArmPoses.registerArmPoses();
 	        ItemProperties.register(UnleashedItems.CELESTIAL_JELLYFISH_UMBRELLA.get(), ResourceLocation.parse("folded"), (pStack, pLevel, pEntity, pSeed) ->
 	        {
 	        	return CelestialJellyfishUmbrellaItem.isUnfolded(pStack) ? 0.0F : 1.0F;
 	        });
-			UnleashedArmPoses.registerArmPoses();
-	    	ModdedBossBar.register(() -> UnleashedEntities.CELESTIAL_JELLYFISH.get(), "celestial_jellyfish_bossbar", "celestial_jellyfish_bossbar_frame", 140, 32, 15, 0, 7, 135.0F, ChatFormatting.AQUA);
-	    	ModdedBossBar.register(() -> UnleashedEntities.NOX.get(), "nox_bossbar", "nox_bossbar_frame", 141, 25, 22, 0, 7, 131.0F, ChatFormatting.RED);
 		});
 	}
 	
