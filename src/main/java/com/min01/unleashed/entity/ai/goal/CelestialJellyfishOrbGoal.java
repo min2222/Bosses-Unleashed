@@ -73,7 +73,7 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
             		
             		CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
             		orb.setDamage(this.mob.getOrbDamage());
-            		orb.setSize(3.0F);
+            		orb.setScale(3.0F);
             		orb.setPos(start);
             		orb.setDeltaMovement(UnleashedUtil.getVectorToward(start, end, 1.0F));
             		orb.setOwner(this.mob);
@@ -111,7 +111,7 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
 				Vec3 motion = UnleashedUtil.getViewVector(this.mob.getEyePosition().subtract(0.0F, 0.5F, 0.0F), this.mob.getOrbXRot() * dir, i + (this.mob.getOrbYRot() * dir), 3);
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.mob.level);
 				orb.setDamage(this.mob.getOrbDamage());
-				orb.setSize(3.0F);
+				orb.setScale(3.0F);
 				orb.setPos(lookPos);
 				orb.setDeltaMovement(UnleashedUtil.getVectorToward(lookPos, motion, 0.8F));
 				orb.setOwner(this.mob);

@@ -233,7 +233,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 				orb.setDeltaMovement(UnleashedUtil.getVectorToward(orb.position(), this.position(), 1.25F));
 				//transition is already phase2;
 				orb.setDamage(UnleashedConfig.phase2OrbDamage.get().floatValue());
-				orb.setSize(3.0F);
+				orb.setScale(3.0F);
 				orb.setOwner(this);
 				this.level.addFreshEntity(orb);
 			}
@@ -291,7 +291,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     				Vec3 lookPos = UnleashedUtil.getViewVector(this.position(), 0.0F, this.getYHeadRot(), -15.0F);
     				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
     				orb.setDamage(this.getOrbDamage());
-    				orb.setSize(3.0F);
+    				orb.setScale(3.0F);
     				orb.setPos(lookPos);
     				orb.setOwner(this);
     				this.level.addFreshEntity(orb);

@@ -85,7 +85,13 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
     {
     	return false;
     }
-	
+
+	@Override
+	public boolean displayFireAnimation()
+	{
+		return false;
+	}
+
 	@Override
 	public void tick()
 	{
@@ -133,7 +139,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 					{
 						CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
 						orb.setDamage(UnleashedConfig.miniJellyfishOrbDamage.get().floatValue());
-						orb.setSize(1.5F);
+						orb.setScale(1.5F);
 						orb.setPos(this.position().add(0.0F, 0.5F, 0.0F));
 						orb.setOwner(this);
 						this.level.addFreshEntity(orb);

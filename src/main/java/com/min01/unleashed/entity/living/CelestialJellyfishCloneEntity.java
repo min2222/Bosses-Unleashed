@@ -189,7 +189,7 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
 				Vec3 lookPos = UnleashedUtil.getViewVector(this.position(), 0.0F, this.getYHeadRot(), -15.0F);
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
 				orb.setDamage(this.getOrbDamage());
-				orb.setSize(3.0F);
+				orb.setScale(3.0F);
 				orb.setPos(lookPos);
 				orb.setOwner(this);
 				this.level.addFreshEntity(orb);
@@ -222,7 +222,7 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
             		
             		CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), this.level);
             		orb.setDamage(this.getOrbDamage());
-            		orb.setSize(3.0F);
+            		orb.setScale(3.0F);
             		orb.setPos(start);
             		orb.setDeltaMovement(UnleashedUtil.getVectorToward(start, end, 1.0F));
             		orb.setOwner(this);

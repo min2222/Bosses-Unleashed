@@ -34,6 +34,6 @@ public class GlowingLayer<T extends Entity, M extends EntityModel<T>> extends Re
 	public void render(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, T pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) 
 	{
 		VertexConsumer consumer = pBuffer.getBuffer(UnleashedRenderType.eyesFix(this.texture));
-		this.getParentModel().renderToBuffer(pPoseStack, consumer, LightTexture.FULL_SKY, OverlayTexture.NO_OVERLAY, this.color, this.color, this.color, 1.0F);
+		this.getParentModel().renderToBuffer(pPoseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, this.color, this.color, this.color, 1.0F);
 	}
 }

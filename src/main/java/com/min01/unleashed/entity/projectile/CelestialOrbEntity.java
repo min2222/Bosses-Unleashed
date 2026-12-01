@@ -20,7 +20,7 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 
-public class CelestialOrbEntity extends GenericProjectileEntity
+public class CelestialOrbEntity extends AbstractThrowableProjectile
 {
 	private static final EntityDataAccessor<Boolean> IS_REWIND = SynchedEntityData.defineId(CelestialOrbEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -48,7 +48,7 @@ public class CelestialOrbEntity extends GenericProjectileEntity
 	protected void onHitEntity(EntityHitResult pResult) 
 	{
 		super.onHitEntity(pResult);
-		if(this.canExplode(pResult.getEntity()))
+		if(this.canHit(pResult.getEntity()))
 		{
 			this.explode();
 		}
@@ -126,7 +126,7 @@ public class CelestialOrbEntity extends GenericProjectileEntity
 		{
 			serverLevel.sendParticles(UnleashedParticles.CELESTIAL_EXPLOSION.get(), this.getX(), this.getY() + 0.5F, this.getZ(), 1, 0.0F, 0.0F, 0.0F, 0.0F);
 		}
-		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getSize() * 1.5F), this::canExplode);
+		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getScale() * 1.5F), this::canHit);
 		list.forEach(t ->
 		{
 			t.hurt(this.damageSources().indirectMagic(this, this.getOwner()), this.getDamage());
@@ -134,24 +134,15 @@ public class CelestialOrbEntity extends GenericProjectileEntity
 		this.discard();
 	}
 	
-	public boolean canExplode(Entity entity)
-	{
-		if(this.getOwner() != null)
-		{
-			return entity != this.getOwner() && !this.getOwner().isAlliedTo(entity);
-		}
-		return true;
-	}
-	
 	@Override
-	protected void addAdditionalSaveData(CompoundTag pCompound)
+	public void addAdditionalSaveData(CompoundTag pCompound)
 	{
 		super.addAdditionalSaveData(pCompound);
 		pCompound.putBoolean("isRewind", this.isRewind());
 	}
 	
 	@Override
-	protected void readAdditionalSaveData(CompoundTag pCompound) 
+	public void readAdditionalSaveData(CompoundTag pCompound) 
 	{
 		super.readAdditionalSaveData(pCompound);
 		this.setRewind(pCompound.getBoolean("isRewind"));

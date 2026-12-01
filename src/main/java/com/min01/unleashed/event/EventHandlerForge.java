@@ -108,7 +108,7 @@ public class EventHandlerForge
 			{
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), player.level);
 				orb.setDamage(UnleashedConfig.umbrellaOrbDamage.get().floatValue());
-				orb.setSize(2.0F);
+				orb.setScale(2.0F);
 				orb.setPos(player.position());
 				orb.setOwner(player);
 				player.level.addFreshEntity(orb);

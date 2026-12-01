@@ -67,7 +67,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), this.mob.level);
 		fireball.setOwner(this.mob);
 		fireball.setDamage(10.0F);
-		fireball.setSize(3.0F);
+		fireball.setScale(3.0F);
 		fireball.setMaxLifeTick(200);
 		fireball.setPos(this.mob.getModelPartPos().getPos("groin"));
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.5F, 0.0F);

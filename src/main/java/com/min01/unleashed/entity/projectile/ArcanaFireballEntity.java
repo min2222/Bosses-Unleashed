@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-public class ArcanaFireballEntity extends GenericProjectileEntity
+public class ArcanaFireballEntity extends AbstractThrowableProjectile
 {
 	private static final EntityDataAccessor<Integer> MAX_LIFE_TICK = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> FIRE_SECOND = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
@@ -56,7 +56,7 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 	}
 	
 	@Override
-	protected void addAdditionalSaveData(CompoundTag pCompound)
+	public void addAdditionalSaveData(CompoundTag pCompound)
 	{
 		super.addAdditionalSaveData(pCompound);
 		pCompound.putBoolean("SpawnPillar", this.spawnPillar());
@@ -65,7 +65,7 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 	}
 	
 	@Override
-	protected void readAdditionalSaveData(CompoundTag pCompound)
+	public void readAdditionalSaveData(CompoundTag pCompound)
 	{
 		super.readAdditionalSaveData(pCompound);
 		this.setMaxLifeTick(pCompound.getInt("MaxLifeTick"));
@@ -75,7 +75,7 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 	
 	public void explode(HitResult pResult)
 	{
-		if(pResult instanceof EntityHitResult entityHit && !this.canExplode(entityHit.getEntity()))
+		if(pResult instanceof EntityHitResult entityHit && !this.canHit(entityHit.getEntity()))
 		{
 			return;
 		}
@@ -106,7 +106,7 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 			}
 		}
 
-		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getSize() / 2.0F), this::canExplode);
+		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getScale() / 2.0F), this::canHit);
 		list.forEach(t ->
 		{
 			t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), this.getDamage());
@@ -117,18 +117,19 @@ public class ArcanaFireballEntity extends GenericProjectileEntity
 		this.discard();
 	}
 	
-	public boolean canExplode(Entity entity)
+	@Override
+	public boolean canHit(Entity entity)
 	{
-		if(this.getOwner() != null)
+		Entity owner = this.getOwner();
+		if(owner != null)
 		{
-			Entity owner = this.getOwner();
+			//cultist doesn't take damage from other cultist;
 			if(entity.getType().is(UnleashedTags.NOX_CULTISTS) && owner.getType().is(UnleashedTags.NOX_CULTISTS))
 			{
 				return false;
 			}
-			return entity != owner && !owner.isAlliedTo(entity);
 		}
-		return true;
+		return super.canHit(entity);
 	}
 	
 	public void setMaxLifeTick(int tick)

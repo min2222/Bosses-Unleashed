@@ -237,7 +237,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
     @Override
     public void onAnimationTick()
     {
-    	float threshold = 2.5000003E-2F;
+    	double threshold = 2.5000003E-2D;
     	this.idleAnimationState.animateWhen((!this.isAnimationPlaying() || this.isAnimationPlaying(-1)) && !UnleashedUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
     	this.moveAnimationState.animateWhen(!this.isAnimationPlaying() && UnleashedUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
     	
@@ -292,7 +292,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
     @Override
     public boolean hurt(DamageSource pSource, float pAmount) 
     {
-    	UnleashedUtil.cancelWalkAnim(this);
     	if(!pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
     	{
     		//phase2;

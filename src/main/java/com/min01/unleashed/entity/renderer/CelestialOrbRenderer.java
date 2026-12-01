@@ -29,10 +29,10 @@ public class CelestialOrbRenderer extends EntityRenderer<CelestialOrbEntity>
 	{
 		float xRot = Mth.lerp(pPartialTicks, pEntity.xRotO, pEntity.getXRot());
 		float yRot = Mth.lerp(pPartialTicks, pEntity.yRotO, pEntity.getYRot());
-		float size = pEntity.getSize();
+		float scale = pEntity.getScale();
 		
 		pPoseStack.pushPose();
-		pPoseStack.scale(size, size, size);
+		pPoseStack.scale(scale, scale, scale);
 		pPoseStack.mulPose(Axis.YP.rotationDegrees(yRot));
         pPoseStack.mulPose(Axis.XN.rotationDegrees(xRot));
 		pPoseStack.translate(0.0F, 1.5F, 0.0F);

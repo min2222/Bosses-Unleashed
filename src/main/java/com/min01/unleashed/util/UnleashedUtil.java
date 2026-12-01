@@ -241,21 +241,17 @@ public class UnleashedUtil
 		}
 	}
 	
-	//call in LivingEntity#hurt;
-	public static void cancelWalkAnim(LivingEntity entity)
-	{
-    	if(entity.getDeltaMovement().horizontalDistanceSqr() <= 1.0E-6D)
-    	{
-    		entity.walkAnimation.setSpeed(0.0F);
-    	}
-	}
-	
-    //for idle & walk anim, WalkAnimationState#isMoving is inaccurate;
-    public static boolean isMoving(Entity entity)
+    //copied from WalkAnimationState;
+    public static boolean isMoving(LivingEntity entity, float threshold) 
     {
-    	return isMoving(entity, 2.5000003E-7F);
+    	return entity.walkAnimation.speed() > threshold;
     }
 	
+    public static boolean isMoving(Entity entity)
+    {
+    	return isMoving(entity, 2.5000003E-7D);
+    }
+    
     //copied from BodyRotationControl;
     public static boolean isMoving(Entity entity, double threshold)
     {
