@@ -280,22 +280,6 @@ public class UnleashedUtil
 		}
 	}
 	
-    public static void disableShield(LivingEntity entity, DamageSource source, int ticks)
-    {
-    	if(entity.isDamageSourceBlocked(source))
-    	{
-        	if(entity instanceof Player player)
-        	{
-        		player.disableShield(true);
-        	}
-        	else
-        	{
-        		entity.stopUsingItem();
-        		entity.level().broadcastEntityEvent(entity, (byte) 30);
-        	}
-    	}
-    }
-	
     public static boolean isNight(LevelAccessor level)
     {
     	return level.dayTime() % 24000L >= 13000L;

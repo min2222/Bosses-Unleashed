@@ -7,7 +7,7 @@ import net.minecraft.client.animation.KeyframeAnimations;
 
 public class CelestialJellyfishAnimation
 {
-	public static final AnimationDefinition JELLYFISH_SWIM = AnimationDefinition.Builder.withLength(4.0F).looping()
+	public static final AnimationDefinition SWIM = AnimationDefinition.Builder.withLength(4.0F).looping()
 			.addAnimation("tentacle7", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-20.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(1.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),

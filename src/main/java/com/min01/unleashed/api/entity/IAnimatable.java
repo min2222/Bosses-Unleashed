@@ -54,7 +54,7 @@ public interface IAnimatable
 	void setAnimationTick(int tick);
 	
 	int getAnimationTick();
-	
+
 	AnimationStateHolder getStateHolder();
 	
 	ModelPartPos getModelPartPos();

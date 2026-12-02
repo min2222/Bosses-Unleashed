@@ -50,7 +50,7 @@ public class MiniJellyfishModel extends HierarchicalModel<MiniJellyfishEntity>
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		UnleashedClientUtil.animateHead(this.jellyfish, netHeadYaw, headPitch + 90.0F);
-		this.animate(entity.swimAnimationState, JellyfishAnimation.JELLYFISH_SWIM, ageInTicks);
+		this.animate(entity.swimAnimationState, JellyfishAnimation.SWIM, ageInTicks);
 	}
 	
 	@Override

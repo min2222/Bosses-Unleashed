@@ -38,7 +38,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     public void tick()
     {
     	super.tick();
-		
+    	
     	if(this.getAnimationTick() > 0)
     	{
     		this.setAnimationTick(this.getAnimationTick() - 1);
@@ -52,7 +52,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 				this.setAnimationState(0);
 			}
 		}
-
+    	
     	if(!this.level.isClientSide)
     	{
     		//only for check in client side, can't call getTarget with this;
@@ -71,7 +71,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	pCompound.putInt("AnimationTick", this.getAnimationTick());
     	pCompound.putInt("AnimationState", this.getAnimationState());
     }
-    
+	
     @Override
     public void readAdditionalSaveData(CompoundTag pCompound) 
     {
@@ -90,13 +90,13 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     	return this.entityData.get(HAS_VALID_TARGET);
     }
     
-	@Override
+    @Override
 	public void setAnimationState(int state)
 	{
 		this.entityData.set(ANIMATION_STATE, state);
 	}
 	
-	@Override
+    @Override
 	public int getAnimationState()
 	{
 		return this.entityData.get(ANIMATION_STATE);
@@ -119,7 +119,7 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
     {
     	return this.stateHolder;
     }
-	
+    
 	@Override
 	public ModelPartPos getModelPartPos()
 	{

@@ -1,7 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.geom.JavaModelUnbakedGeometry;
+import com.min01.unleashed.api.geom.ModelPartUnbakedGeometry;
 import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -76,7 +76,7 @@ public class ClientEventHandler
 	@SubscribeEvent
 	public static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event)
 	{
-		event.register("java_model", JavaModelUnbakedGeometry.Loader.INSTANCE);
+		event.register("model_part", ModelPartUnbakedGeometry.Loader.INSTANCE);
 	}
 	
 	@SubscribeEvent

@@ -18,6 +18,8 @@ import net.minecraft.world.level.Level;
 
 public abstract class AbstractOwnableCreature<T extends Entity> extends AbstractAnimatableCreature
 {
+	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractOwnableCreature.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractOwnableCreature.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(AbstractOwnableCreature.class, EntityDataSerializers.OPTIONAL_UUID);
 	
 	public AbstractOwnableCreature(EntityType<? extends PathfinderMob> pEntityType, Level pLevel)
@@ -29,6 +31,8 @@ public abstract class AbstractOwnableCreature<T extends Entity> extends Abstract
 	protected void defineSynchedData()
 	{
 		super.defineSynchedData();
+		this.entityData.define(ANIMATION_STATE, 0);
+		this.entityData.define(ANIMATION_TICK, 0);
 		this.entityData.define(OWNER_UUID, Optional.empty());
 	}
 	
@@ -36,6 +40,8 @@ public abstract class AbstractOwnableCreature<T extends Entity> extends Abstract
 	public void readAdditionalSaveData(CompoundTag pCompound) 
 	{
 		super.readAdditionalSaveData(pCompound);
+    	this.setAnimationTick(pCompound.getInt("AnimationTick"));
+    	this.setAnimationState(pCompound.getInt("AnimationState"));
 		if(pCompound.hasUUID("Owner")) 
 		{
 			this.entityData.set(OWNER_UUID, Optional.of(pCompound.getUUID("Owner")));
@@ -46,6 +52,8 @@ public abstract class AbstractOwnableCreature<T extends Entity> extends Abstract
 	public void addAdditionalSaveData(CompoundTag pCompound) 
 	{
 		super.addAdditionalSaveData(pCompound);
+    	pCompound.putInt("AnimationTick", this.getAnimationTick());
+    	pCompound.putInt("AnimationState", this.getAnimationState());
 		Optional<UUID> optional = this.entityData.get(OWNER_UUID);
 		if(optional.isPresent())
 		{
@@ -73,5 +81,25 @@ public abstract class AbstractOwnableCreature<T extends Entity> extends Abstract
 			return (T) UnleashedUtil.getEntityByUUID(this.level, optional.get());
 		}
 		return null;
+	}
+	
+	public void setAnimationState(int state)
+	{
+		this.entityData.set(ANIMATION_STATE, state);
+	}
+	
+	public int getAnimationState()
+	{
+		return this.entityData.get(ANIMATION_STATE);
+	}
+	
+	public void setAnimationTick(int tick) 
+	{
+		this.entityData.set(ANIMATION_TICK, tick);
+	}
+	
+	public int getAnimationTick() 
+	{
+		return this.entityData.get(ANIMATION_TICK);
 	}
 }

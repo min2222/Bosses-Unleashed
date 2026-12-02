@@ -29,7 +29,7 @@ public class BossesUnleashed
 	{
 		IEventBus bus = ctx.getModEventBus();
 
-		UnleashedCreativeTabs.CREATIVE_MODE_TAB.register(bus);
+		UnleashedCreativeTabs.CREATIVE_MODE_TABS.register(bus);
 		UnleashedItems.ITEMS.register(bus);
 		UnleashedEntities.ENTITY_TYPES.register(bus);
 		UnleashedMobEffects.MOB_EFFECTS.register(bus);

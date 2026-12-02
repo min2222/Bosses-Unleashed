@@ -20,6 +20,8 @@ import net.minecraftforge.network.NetworkHooks;
 
 public abstract class AbstractOwnableEntity<T extends Entity> extends Entity
 {
+	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractOwnableEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractOwnableEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(AbstractOwnableEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 	
 	public AbstractOwnableEntity(EntityType<?> pEntityType, Level pLevel)
@@ -30,12 +32,16 @@ public abstract class AbstractOwnableEntity<T extends Entity> extends Entity
 	@Override
 	protected void defineSynchedData()
 	{
+		this.entityData.define(ANIMATION_STATE, 0);
+		this.entityData.define(ANIMATION_TICK, 0);
 		this.entityData.define(OWNER_UUID, Optional.empty());
 	}
 	
 	@Override
 	public void readAdditionalSaveData(CompoundTag pCompound) 
 	{
+    	this.setAnimationTick(pCompound.getInt("AnimationTick"));
+    	this.setAnimationState(pCompound.getInt("AnimationState"));
 		if(pCompound.hasUUID("Owner")) 
 		{
 			this.entityData.set(OWNER_UUID, Optional.of(pCompound.getUUID("Owner")));
@@ -45,11 +51,19 @@ public abstract class AbstractOwnableEntity<T extends Entity> extends Entity
 	@Override
 	public void addAdditionalSaveData(CompoundTag pCompound) 
 	{
+    	pCompound.putInt("AnimationTick", this.getAnimationTick());
+    	pCompound.putInt("AnimationState", this.getAnimationState());
 		Optional<UUID> optional = this.entityData.get(OWNER_UUID);
 		if(optional.isPresent())
 		{
 			pCompound.putUUID("Owner", optional.get());
 		}
+	}
+	
+	@Override
+	public Packet<ClientGamePacketListener> getAddEntityPacket()
+	{
+		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 	
 	public void setOwner(T owner)
@@ -74,9 +88,23 @@ public abstract class AbstractOwnableEntity<T extends Entity> extends Entity
 		return null;
 	}
 	
-	@Override
-	public Packet<ClientGamePacketListener> getAddEntityPacket()
+	public void setAnimationState(int state)
 	{
-		return NetworkHooks.getEntitySpawningPacket(this);
+		this.entityData.set(ANIMATION_STATE, state);
+	}
+	
+	public int getAnimationState()
+	{
+		return this.entityData.get(ANIMATION_STATE);
+	}
+	
+	public void setAnimationTick(int tick) 
+	{
+		this.entityData.set(ANIMATION_TICK, tick);
+	}
+	
+	public int getAnimationTick() 
+	{
+		return this.entityData.get(ANIMATION_TICK);
 	}
 }

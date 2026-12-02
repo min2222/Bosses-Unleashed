@@ -239,7 +239,7 @@ public class CelestialJellyfishCloneModel extends HierarchicalModel<CelestialJel
 	{
 		this.entity = entity;
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(entity.swimAnimationState, CelestialJellyfishAnimation.JELLYFISH_SWIM, ageInTicks);
+		this.animate(entity.swimAnimationState, CelestialJellyfishAnimation.SWIM, ageInTicks);
 		if(entity.isVertical())
 		{
 			this.root.y -= 95;

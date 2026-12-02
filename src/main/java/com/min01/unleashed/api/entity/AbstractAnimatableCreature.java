@@ -15,6 +15,7 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
 {
 	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractAnimatableCreature.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractAnimatableCreature.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> HAS_VALID_TARGET = SynchedEntityData.defineId(AbstractAnimatableCreature.class, EntityDataSerializers.BOOLEAN);
 
 	protected final AnimationStateHolder stateHolder = new AnimationStateHolder();
 	protected final ModelPartPos modelPartPos = new ModelPartPos();
@@ -30,13 +31,14 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
 		super.defineSynchedData();
 		this.entityData.define(ANIMATION_STATE, 0);
 		this.entityData.define(ANIMATION_TICK, 0);
+		this.entityData.define(HAS_VALID_TARGET, false);
 	}
     
     @Override
     public void tick()
     {
     	super.tick();
-		
+    	
     	if(this.getAnimationTick() > 0)
     	{
     		this.setAnimationTick(this.getAnimationTick() - 1);
@@ -51,7 +53,12 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
 			}
 		}
     	
-    	if(this.level.isClientSide)
+    	if(!this.level.isClientSide)
+    	{
+    		//only for check in client side, can't call getTarget with this;
+    		this.setValidTarget(this.getTarget() != null &&  this.getTarget().isAlive());
+    	}
+    	else if(this.level.isClientSide)
     	{
     		this.onAnimationTick();
     	}
@@ -72,14 +79,24 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
     	this.setAnimationTick(pCompound.getInt("AnimationTick"));
     	this.setAnimationState(pCompound.getInt("AnimationState"));
     }
+    
+    public void setValidTarget(boolean valid)
+    {
+    	this.entityData.set(HAS_VALID_TARGET, valid);
+    }
+    
+    public boolean hasValidTarget()
+    {
+    	return this.entityData.get(HAS_VALID_TARGET);
+    }
 
-	@Override
+    @Override
 	public void setAnimationState(int state)
 	{
 		this.entityData.set(ANIMATION_STATE, state);
 	}
-
-	@Override
+	
+    @Override
 	public int getAnimationState()
 	{
 		return this.entityData.get(ANIMATION_STATE);
@@ -96,7 +113,7 @@ public abstract class AbstractAnimatableCreature extends PathfinderMob implement
 	{
 		return this.entityData.get(ANIMATION_TICK);
 	}
-	
+    
     @Override
     public AnimationStateHolder getStateHolder()
     {

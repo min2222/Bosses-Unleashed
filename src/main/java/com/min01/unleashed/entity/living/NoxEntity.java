@@ -13,8 +13,8 @@ import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.util.GroundPos;
-import com.min01.unleashed.api.util.Laser;
-import com.min01.unleashed.api.util.Laser.LaserHitResult;
+import com.min01.unleashed.api.util.Raytrace;
+import com.min01.unleashed.api.util.Raytrace.RayHitResult;
 import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
 import com.min01.unleashed.entity.ai.goal.NoxFireballGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
@@ -157,8 +157,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
 		{
     		UnleashedUtil.syncBodyToHead(this);
        		Vec3 start = this.modelPartPos.getPos("groin");
-       		LaserHitResult laserHit = Laser.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, t -> t != this && !t.isAlliedTo(this), this);
-       		laserHit.entities.forEach(t ->
+       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, t -> t != this && !t.isAlliedTo(this), this);
+       		rayHit.entities.forEach(t ->
        		{
        			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), 2.5F))
        			{
@@ -168,8 +168,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
        		//TODO improvement;
 			if(this.level.isClientSide)
 			{
-				Vec3 collidePos = laserHit.collidePos;
-				BlockHitResult blockHit = laserHit.blockHit;
+				Vec3 collidePos = rayHit.collidePos;
+				BlockHitResult blockHit = rayHit.blockHit;
 				Direction direction = blockHit.getDirection();
 				Quaternionf rotation = direction.getRotation();
 				float xRot = (float) Math.toRadians(rotation.x);

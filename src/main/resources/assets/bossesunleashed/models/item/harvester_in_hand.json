@@ -1,5 +1,5 @@
 {
-	"loader": "bossesunleashed:java_model",
+	"loader": "bossesunleashed:model_part",
 	"model": "bossesunleashed:harvester",
 	"render_type": "cutout",
 	"textures": {

@@ -13,9 +13,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class UnleashedCreativeTabs 
 {
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TAB = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BossesUnleashed.MODID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BossesUnleashed.MODID);
 
-    public static final RegistryObject<CreativeModeTab> BOSSES_UNLEASHED = CREATIVE_MODE_TAB.register("unleashed", () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> BOSSES_UNLEASHED = CREATIVE_MODE_TABS.register("unleashed", () -> CreativeModeTab.builder()
     		.title(Component.translatable("itemGroup.unleashed"))
     		.icon(() -> new ItemStack(UnleashedItems.CELESTIAL_CORE.get()))
     		.displayItems((enabledFeatures, output) -> 

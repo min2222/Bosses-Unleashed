@@ -65,7 +65,7 @@ public class ForceChunkManager
 			ForgeChunkManager.forceChunk(serverLevel, BossesUnleashed.MODID, entity, pos.x, pos.z, add, true);
 		}
 	}
-	
+
 	//need to call ForgeChunkManager#setForcedChunkLoadingCallback in FMLCommonSetupEvent;
     public static void removeAllTickets(ServerLevel serverLevel, ForgeChunkManager.TicketHelper ticketHelper) 
     {

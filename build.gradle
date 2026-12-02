@@ -134,19 +134,6 @@ repositories {
             includeGroup "curse.maven"
         }
     }
-    
-   	exclusiveContent {
-        forRepository {
-            maven {
-                name = "Modrinth"
-                url = "https://api.modrinth.com/maven"
-            }
-        }
-        forRepositories(fg.repository)
-        filter {
-            includeGroup "maven.modrinth"
-        }
-    }
 }
 
 dependencies {
