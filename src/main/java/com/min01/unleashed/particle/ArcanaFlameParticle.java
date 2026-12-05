@@ -1,5 +1,7 @@
 package com.min01.unleashed.particle;
 
+import com.min01.unleashed.api.particle.OverrideParticleOption;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;

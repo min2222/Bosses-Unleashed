@@ -21,7 +21,7 @@ import net.minecraft.util.Mth;
 
 public class CelestialJellyfishModel extends HierarchicalModel<CelestialJellyfishEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "celestial_jellyfish"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "celestial_jellyfish"), "main");
 	private final ModelPart root;
 	private final ModelPart jellyfish;
 	private final ModelPart umbrella;

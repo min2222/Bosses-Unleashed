@@ -1,7 +1,7 @@
 package com.min01.unleashed.api.animation;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.entity.IAnimatable;
+import com.min01.unleashed.api.entity.animatable.IAnimatable;
 
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.world.entity.AnimationState;
@@ -16,11 +16,11 @@ public class AdvancedAnimationState extends AnimationState
 	protected AnimationDefinition definition;
 	
 	//lerp speed in second;
-	protected float lerpSpeed = 0.2F;
+	public float lerpSpeed = 0.2F;
 	//toggle lerp angle;
-	protected boolean lerpAngle = true;
+	public boolean lerpAngle = true;
 	//in case rotation value is too large (over 1000 degrees);
-	protected boolean normalizeAngle;
+	public boolean normalizeAngle;
 	
 	//stop() doesn't care it was actually started or not;
 	protected boolean started;
@@ -93,7 +93,10 @@ public class AdvancedAnimationState extends AnimationState
 	//start animations before rendering;
 	public void onAnimationStart()
 	{
-		this.animatable.onAnimationTick();
+		if(this.animatable != null)
+		{
+			this.animatable.onAnimationTick();
+		}
 	}
 	
 	//for walk animations;
@@ -107,6 +110,16 @@ public class AdvancedAnimationState extends AnimationState
 	public boolean isWalkAnim()
 	{
 		return this.limbSwing >= 0L && this.limbSwingAmount >= 0.0F;
+	}
+	
+	public long limbSwing()
+	{
+		return this.limbSwing;
+	}
+	
+	public float limbSwingAmount()
+	{
+		return this.limbSwingAmount;
 	}
 
 	//dark magic, prevent server crash while preserve logic;

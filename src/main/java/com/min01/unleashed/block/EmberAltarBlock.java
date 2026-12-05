@@ -1,6 +1,7 @@
 package com.min01.unleashed.block;
 
-import com.min01.unleashed.blockentity.EmberAltarBlockEntity;
+import com.min01.unleashed.block.entity.EmberAltarBlockEntity;
+import com.min01.unleashed.block.entity.UnleashedBlockEntities;
 import com.min01.unleashed.item.UnleashedItems;
 
 import net.minecraft.core.BlockPos;
@@ -66,7 +67,7 @@ public class EmberAltarBlock extends BaseEntityBlock implements SimpleWaterlogge
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType)
     {
-    	return createTickerHelper(pBlockEntityType, UnleashedBlocks.EMBER_ALTAR_BLOCK_ENTITY.get(), EmberAltarBlockEntity::tick);
+    	return createTickerHelper(pBlockEntityType, UnleashedBlockEntities.EMBER_ALTAR.get(), EmberAltarBlockEntity::tick);
     }
     
     @Override

@@ -2,7 +2,6 @@ package com.min01.unleashed.sound;
 
 import com.min01.unleashed.BossesUnleashed;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -10,7 +9,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class UnleashedSounds 
 {
-	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BossesUnleashed.MODID);
+	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BossesUnleashed.MOD_ID);
 
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_HURT = registerSound("celestial_jellyfish_hurt");
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_DASH = registerSound("celestial_jellyfish_dash");
@@ -26,6 +25,6 @@ public class UnleashedSounds
 	
 	public static RegistryObject<SoundEvent> registerSound(String name) 
 	{
-		return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, name)));
+		return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(BossesUnleashed.location(name)));
     }
 }

@@ -6,13 +6,13 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
-import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
-import com.min01.unleashed.api.util.GroundPos;
+import com.min01.unleashed.api.ai.navigation.NoSpinFlyingPathNavigation;
+import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
+import com.min01.unleashed.api.misc.GroundPos;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.CelestialJellyfishCloneDashGoal;
 import com.min01.unleashed.entity.ai.goal.CelestialJellyfishCloneOrbGoal;
-import com.min01.unleashed.entity.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity.JellyfishLookControl;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.misc.UnleashedEntityDataSerializers;

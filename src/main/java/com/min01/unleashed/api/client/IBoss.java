@@ -1,6 +1,7 @@
 package com.min01.unleashed.api.client;
 
-import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
+import com.min01.unleashed.api.client.gui.BossBar;
+import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;

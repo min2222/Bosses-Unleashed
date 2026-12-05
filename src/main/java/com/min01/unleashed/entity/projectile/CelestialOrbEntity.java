@@ -2,6 +2,7 @@ package com.min01.unleashed.entity.projectile;
 
 import java.util.List;
 
+import com.min01.unleashed.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.particle.UnleashedParticles;

@@ -3,7 +3,7 @@ package com.min01.unleashed.entity.living;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.min01.unleashed.api.entity.AbstractOwnableCreature;
+import com.min01.unleashed.api.entity.ownable.AbstractOwnableCreature;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;

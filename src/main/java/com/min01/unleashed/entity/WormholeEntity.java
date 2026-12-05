@@ -3,7 +3,7 @@ package com.min01.unleashed.entity;
 import java.util.List;
 import java.util.Set;
 
-import com.min01.unleashed.api.util.ForceChunkManager;
+import com.min01.unleashed.api.misc.ForceChunkManager;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.util.UnleashedUtil;

@@ -1,7 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.client.BossBar;
+import com.min01.unleashed.api.client.gui.BossBar;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -20,10 +20,10 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = BossesUnleashed.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandlerForge
 {
-	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/particle/trail.png");
+	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/particle/trail.png");
 	
     @SubscribeEvent
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) 

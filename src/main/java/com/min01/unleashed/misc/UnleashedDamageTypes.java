@@ -11,7 +11,7 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class UnleashedDamageTypes
 {
-	public static final ResourceKey<DamageType> ARCANA_FLAME = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "arcana_flame"));
+	public static final ResourceKey<DamageType> ARCANA_FLAME = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "arcana_flame"));
 	
 	public static DamageSource arcanaFlame(RegistryAccess access) 
 	{

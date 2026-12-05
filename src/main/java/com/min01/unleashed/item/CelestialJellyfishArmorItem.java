@@ -66,7 +66,7 @@ public class CelestialJellyfishArmorItem extends ArmorItem implements IGlowingAr
 	@Override
 	public ResourceLocation getGlowingArmorTexture() 
 	{
-		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/armor/celestial_jellyfish_armor.png");
+		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/armor/celestial_jellyfish_armor.png");
 	}
 	
 	@Override

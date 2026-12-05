@@ -32,12 +32,12 @@ import net.minecraft.world.phys.Vec3;
 
 public class CelestialJellyfishCloneRenderer extends MobRenderer<CelestialJellyfishCloneEntity, CelestialJellyfishCloneModel>
 {
-	private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/misc/white.png");
+	private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/misc/white.png");
 	
 	public CelestialJellyfishCloneRenderer(Context pContext)
 	{
 		super(pContext, new CelestialJellyfishCloneModel(pContext.bakeLayer(CelestialJellyfishCloneModel.LAYER_LOCATION)), 0.0F);
-		this.addLayer(new GlowingLayer<>(this, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/celestial_jellyfish.png"), 0.3F));
+		this.addLayer(new GlowingLayer<>(this, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/celestial_jellyfish.png"), 0.3F));
 	}
 	
 	@Override
@@ -143,6 +143,6 @@ public class CelestialJellyfishCloneRenderer extends MobRenderer<CelestialJellyf
 	@Override
 	public ResourceLocation getTextureLocation(CelestialJellyfishCloneEntity pEntity)
 	{
-		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/celestial_jellyfish.png");
+		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/celestial_jellyfish.png");
 	}
 }

@@ -21,7 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CultistModel extends HierarchicalModel<CultistEntity> 
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "cultist"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "cultist"), "main");
 
 	public final ModelPart root;
 	public final ModelPart cultist;

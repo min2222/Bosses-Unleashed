@@ -20,7 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CelestialJellyfishCloneModel extends HierarchicalModel<CelestialJellyfishCloneEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "celestial_jellyfish_clone"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "celestial_jellyfish_clone"), "main");
 	private final ModelPart root;
 	private CelestialJellyfishCloneEntity entity;
 

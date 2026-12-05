@@ -14,7 +14,7 @@ import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 @AutoRegisterCapability
 public interface IJellyfishCapability extends ICapabilitySerializable<CompoundTag>
 {
-	ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "jellyfish");
+	ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "jellyfish");
 	
 	void tick(Player player);
 

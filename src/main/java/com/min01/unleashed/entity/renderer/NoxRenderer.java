@@ -21,10 +21,10 @@ import net.minecraft.util.Mth;
 
 public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 {
-	public static final ResourceLocation NOX_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox.png");
-	public static final ResourceLocation PHASE2_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox_phase2.png");
-	public static final ResourceLocation ALPHA_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox_alpha.png");
-	public static final ResourceLocation LAYER_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/nox_layer.png");
+	public static final ResourceLocation NOX_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/nox.png");
+	public static final ResourceLocation PHASE2_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/nox_phase2.png");
+	public static final ResourceLocation ALPHA_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/nox_alpha.png");
+	public static final ResourceLocation LAYER_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/nox_layer.png");
 	
 	public NoxRenderer(Context pContext) 
 	{

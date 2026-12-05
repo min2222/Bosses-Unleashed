@@ -1,9 +1,10 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.client.renderer.NoneRenderer;
 import com.min01.unleashed.api.geom.ModelPartUnbakedGeometry;
 import com.min01.unleashed.block.UnleashedBlocks;
-import com.min01.unleashed.blockentity.renderer.EmberAltarRenderer;
+import com.min01.unleashed.block.entity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.model.CelestialJellyfishCloneModel;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
@@ -22,7 +23,6 @@ import com.min01.unleashed.entity.renderer.CelestialOrbRenderer;
 import com.min01.unleashed.entity.renderer.CultistRenderer;
 import com.min01.unleashed.entity.renderer.CultistShamanRenderer;
 import com.min01.unleashed.entity.renderer.MiniJellyfishRenderer;
-import com.min01.unleashed.entity.renderer.NoneRenderer;
 import com.min01.unleashed.entity.renderer.NoxRenderer;
 import com.min01.unleashed.entity.renderer.WormholeRenderer;
 import com.min01.unleashed.item.CelestialJellyfishUmbrellaItem;
@@ -51,7 +51,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-@Mod.EventBusSubscriber(modid = BossesUnleashed.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientEventHandler 
 {
 	@SubscribeEvent
@@ -70,7 +70,7 @@ public class ClientEventHandler
     @SubscribeEvent
     public static void onRegisterDimensionSpecialEffects(RegisterDimensionSpecialEffectsEvent event)
     {
-    	event.register(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "celestial_field"), new CelestialFieldDimensionSpecialEffects());
+    	event.register(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "celestial_field"), new CelestialFieldDimensionSpecialEffects());
     }
     
 	@SubscribeEvent

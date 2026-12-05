@@ -6,24 +6,24 @@ import org.joml.Quaternionf;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
+import com.min01.unleashed.api.ai.navigation.NoSpinGroundPathNavigation;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
-import com.min01.unleashed.api.client.BossBar;
-import com.min01.unleashed.api.client.ExtendedBossEvent;
 import com.min01.unleashed.api.client.IBoss;
-import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
+import com.min01.unleashed.api.client.gui.BossBar;
+import com.min01.unleashed.api.client.gui.ExtendedBossEvent;
+import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
+import com.min01.unleashed.api.misc.GroundPos;
+import com.min01.unleashed.api.misc.Raytrace;
+import com.min01.unleashed.api.misc.Raytrace.RayHitResult;
+import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
-import com.min01.unleashed.api.util.GroundPos;
-import com.min01.unleashed.api.util.Raytrace;
-import com.min01.unleashed.api.util.Raytrace.RayHitResult;
 import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
 import com.min01.unleashed.entity.ai.goal.NoxFireballGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
 import com.min01.unleashed.entity.ai.goal.NoxTornadoGoal;
-import com.min01.unleashed.entity.ai.navigation.NoSpinGroundPathNavigation;
 import com.min01.unleashed.misc.UnleashedBossBars;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
-import com.min01.unleashed.particle.OverrideParticleOption;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -332,23 +332,23 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
     }
     
     @Override
-    public boolean canMove()
+    public boolean canMoveToTarget()
     {
     	if(this.isAnimationPlaying())
     	{
     		return false;
     	}
-    	return super.canMove();
+    	return super.canMoveToTarget();
     }
     
     @Override
-    public boolean canLook()
+    public boolean canLookAtTarget()
     {
     	if(this.isAnimationPlaying(10))
     	{
     		return false;
     	}
-    	return super.canLook();
+    	return super.canLookAtTarget();
     }
     
     @Override

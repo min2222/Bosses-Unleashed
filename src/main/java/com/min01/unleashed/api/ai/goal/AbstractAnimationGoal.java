@@ -1,6 +1,6 @@
 package com.min01.unleashed.api.ai.goal;
 
-import com.min01.unleashed.api.entity.IAnimatable;
+import com.min01.unleashed.api.entity.animatable.IAnimatable;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

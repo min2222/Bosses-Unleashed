@@ -18,7 +18,7 @@ import net.minecraft.world.entity.Entity;
 
 public class CubeModel<T extends Entity> extends EntityModel<T>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "cube"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "cube"), "main");
 	public final ModelPart cube;
 
 	public CubeModel(ModelPart root) 

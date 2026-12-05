@@ -3,7 +3,7 @@ package com.min01.unleashed.entity.living;
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
-import com.min01.unleashed.api.entity.AbstractAnimatableMonster;
+import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.misc.UnleashedTags;

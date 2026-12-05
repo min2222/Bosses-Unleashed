@@ -16,7 +16,7 @@ public class MiniJellyfishRenderer extends MobRenderer<MiniJellyfishEntity, Mini
 	public MiniJellyfishRenderer(Context pContext)
 	{
 		super(pContext, new MiniJellyfishModel(pContext.bakeLayer(MiniJellyfishModel.LAYER_LOCATION)), 0.0F);
-		this.addLayer(new GlowingLayer<>(this, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/jellyfish.png"), 0.5F));
+		this.addLayer(new GlowingLayer<>(this, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/jellyfish.png"), 0.5F));
 	}
 	
 	@Override
@@ -34,6 +34,6 @@ public class MiniJellyfishRenderer extends MobRenderer<MiniJellyfishEntity, Mini
 	@Override
 	public ResourceLocation getTextureLocation(MiniJellyfishEntity pEntity)
 	{
-		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/jellyfish.png");
+		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/jellyfish.png");
 	}
 }

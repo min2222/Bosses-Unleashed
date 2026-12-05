@@ -1,7 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.util.ForceChunkManager;
+import com.min01.unleashed.api.misc.ForceChunkManager;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
@@ -20,7 +20,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
-@Mod.EventBusSubscriber(modid = BossesUnleashed.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class EventHandler 
 {
 	@SubscribeEvent
@@ -28,7 +28,7 @@ public class EventHandler
 	{
 		event.enqueueWork(() -> 
 		{
-			ForgeChunkManager.setForcedChunkLoadingCallback(BossesUnleashed.MODID, ForceChunkManager::removeAllTickets);
+			ForgeChunkManager.setForcedChunkLoadingCallback(BossesUnleashed.MOD_ID, ForceChunkManager::removeAllTickets);
 		});
 	}
 	

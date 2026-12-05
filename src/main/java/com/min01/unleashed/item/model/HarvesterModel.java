@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class HarvesterModel extends Model
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "harvester"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "harvester"), "main");
 
 	public final ModelPart weapon2;
 

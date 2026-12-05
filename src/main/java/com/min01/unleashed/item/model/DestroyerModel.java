@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class DestroyerModel extends Model
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "destroyer"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "destroyer"), "main");
 
 	public final ModelPart weapon;
 	public final ModelPart eye;

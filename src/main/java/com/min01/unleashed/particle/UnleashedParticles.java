@@ -1,6 +1,7 @@
 package com.min01.unleashed.particle;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.particles.BlockParticleOption;
@@ -12,7 +13,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class UnleashedParticles
 {
-	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, BossesUnleashed.MODID);
+	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, BossesUnleashed.MOD_ID);
 
 	public static final RegistryObject<SimpleParticleType> CELESTIAL_EXPLOSION = PARTICLES.register("celestial_explosion", () -> new SimpleParticleType(false));
 	public static final RegistryObject<ParticleType<OverrideParticleOption>> ARCANA_FLAME = PARTICLES.register("arcana_flame", () -> new ParticleType<OverrideParticleOption>(false, OverrideParticleOption.DESERIALIZER) 

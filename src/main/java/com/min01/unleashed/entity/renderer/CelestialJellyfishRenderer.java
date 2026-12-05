@@ -35,14 +35,14 @@ import net.minecraft.world.phys.Vec3;
 
 public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEntity, HierarchicalModel<CelestialJellyfishEntity>>
 {
-	private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/misc/white.png");
+	private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/misc/white.png");
 	private final HierarchicalModel<CelestialJellyfishEntity> celestialJellyfishModel;
 	private final HierarchicalModel<CelestialJellyfishEntity> jellyfishModel;
 	
 	public CelestialJellyfishRenderer(Context pContext)
 	{
 		super(pContext, new CelestialJellyfishModel(pContext.bakeLayer(CelestialJellyfishModel.LAYER_LOCATION)), 0.0F);
-		this.addLayer(new CelestialJellyfishLayer(this, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/celestial_jellyfish.png")));
+		this.addLayer(new CelestialJellyfishLayer(this, ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/celestial_jellyfish.png")));
 		this.celestialJellyfishModel = this.model;
 		this.jellyfishModel = new JellyfishModel(pContext.bakeLayer(JellyfishModel.LAYER_LOCATION));
 	}
@@ -181,8 +181,8 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 	{
 		if(pEntity.getPhase() > 0)
 		{
-			return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/celestial_jellyfish.png");
+			return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/celestial_jellyfish.png");
 		}
-		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "textures/entity/jellyfish.png");
+		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/jellyfish.png");
 	}
 }

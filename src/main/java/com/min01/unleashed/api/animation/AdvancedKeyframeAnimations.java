@@ -96,8 +96,8 @@ public class AdvancedKeyframeAnimations
 		//limbSwing and limbSwingAmount is greater than zero (default is -1);
 	    if(prevState.isWalkAnim())
 	    {
-	        prevElapsed = getElapsedSeconds(prevDefinition, prevState.limbSwing);
-	        prevScale = prevState.limbSwingAmount;
+	        prevElapsed = getElapsedSeconds(prevDefinition, prevState.limbSwing());
+	        prevScale = prevState.limbSwingAmount();
 	    }
 	    else
 	    {

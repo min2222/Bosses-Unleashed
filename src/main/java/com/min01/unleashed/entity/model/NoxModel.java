@@ -22,7 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class NoxModel extends HierarchicalModel<NoxEntity> 
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "nox"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "nox"), "main");
 
 	public final ModelPart root;
 	public final ModelPart nox;

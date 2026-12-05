@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class MaskModel extends Model
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "mask"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "mask"), "main");
 
 	public final ModelPart mask_of_blasphemy;
 

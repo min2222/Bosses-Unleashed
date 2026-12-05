@@ -20,7 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class MiniJellyfishModel extends HierarchicalModel<MiniJellyfishEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MODID, "mini_jellyfish"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "mini_jellyfish"), "main");
 	private final ModelPart root;
 	private final ModelPart jellyfish;
 

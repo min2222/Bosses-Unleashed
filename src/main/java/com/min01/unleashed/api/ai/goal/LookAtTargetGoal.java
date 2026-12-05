@@ -2,7 +2,7 @@ package com.min01.unleashed.api.ai.goal;
 
 import java.util.EnumSet;
 
-import com.min01.unleashed.api.entity.IAnimatable;
+import com.min01.unleashed.api.entity.animatable.IAnimatable;
 
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -20,7 +20,7 @@ public class LookAtTargetGoal<T extends Mob & IAnimatable> extends Goal
 	@Override
 	public boolean canUse() 
 	{
-		return this.mob.canLook() && this.mob.getTarget() != null && this.mob.getTarget().isAlive();
+		return this.mob.canLookAtTarget() && this.mob.getTarget() != null && this.mob.getTarget().isAlive();
 	}
 	
 	@Override

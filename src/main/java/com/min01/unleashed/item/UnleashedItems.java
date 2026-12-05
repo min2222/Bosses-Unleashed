@@ -24,7 +24,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class UnleashedItems
 {
-	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BossesUnleashed.MODID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BossesUnleashed.MOD_ID);
 	
 	public static final RegistryObject<Item> CELESTIAL_CORE = ITEMS.register("celestial_core", () -> new TooltipItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant(), ChatFormatting.AQUA));
 	public static final RegistryObject<Item> CELESTIAL_JELLY = ITEMS.register("celestial_jelly", () -> new TooltipItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().food(new FoodProperties.Builder().nutrition(20).saturationMod(0.1F).alwaysEat().fast().build()), ChatFormatting.AQUA));
@@ -52,7 +52,7 @@ public class UnleashedItems
 	public static final RegistryObject<Item> CULTIST_SPAWN_EGG = registerSpawnEgg("cultist_spawn_egg", () -> UnleashedEntities.CULTIST.get(), 0x1d0f25, 0xff00d4);
 	public static final RegistryObject<Item> CULTIST_SHAMAN_SPAWN_EGG = registerSpawnEgg("cultist_shaman_spawn_egg", () -> UnleashedEntities.CULTIST_SHAMAN.get(), 0x1d0f25, 0xff00d4);
 	
-	public static RegistryObject<Item> registerBlockItem(String name, Supplier<Block> block, Item.Properties properties)
+	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		return ITEMS.register(name, () -> new BlockItem(block.get(), properties));
 	}
