@@ -1,9 +1,10 @@
 package com.min01.unleashed.entity.ai.goal;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,11 +30,11 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 			Vec3 end = target.position().add(0.0F, target.getBbHeight() / 2.0F, 0.0F);
 			
 			//basically behind of target;
-			Vec2 rotation = UnleashedUtil.lookAt(start, end);
-			Vec3 view = UnleashedUtil.getViewVector(end, rotation.x, rotation.y, UnleashedConfig.miniJellyfishDashDist.get());
+			Vec2 rotation = CommonUtil.lookAt(start, end);
+			Vec3 view = CommonUtil.getViewVector(end, rotation.x, rotation.y, UnleashedConfig.miniJellyfishDashDist.get());
 			
-			double speed = UnleashedUtil.getSpeedToward(this.mob, start, view);
-			Vec3 motion = UnleashedUtil.getVectorToward(start, view, Math.min(speed, UnleashedConfig.miniJellyfishDashDist.get()));
+			double speed = CommonUtil.getSpeedToward(this.mob, start, view);
+			Vec3 motion = CommonUtil.getVectorToward(start, view, Math.min(speed, UnleashedConfig.miniJellyfishDashDist.get()));
 			
 			this.mob.lookAtTarget();
 			this.mob.setDeltaMovement(motion);
@@ -44,7 +45,7 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 	public void tick() 
 	{
 		super.tick();
-		UnleashedUtil.lookAtDirection(this.mob, Anchor.EYES);
+		CombatUtil.lookAtDirection(this.mob, Anchor.EYES);
 	}
 	
 	@Override

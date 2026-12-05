@@ -6,12 +6,13 @@ import java.util.UUID;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
 import com.min01.unleashed.misc.UnleashedArmorMaterials;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdateJellyfishCapabilityPacket;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -55,17 +56,17 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 	{
 		if(this.uuid.isPresent())
 		{
-			Entity entity = UnleashedUtil.getEntityByUUID(player.level, this.uuid.get());
+			Entity entity = CommonUtil.getEntityByUUID(player.level, this.uuid.get());
 			if(entity == null || !entity.isAlive())
 			{
 				this.uuid = Optional.empty();
 				this.send(player);
 			}
 		}
-		else if(UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		else if(CombatUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			float yRot = player.getRandom().nextFloat() * 360.0F;
-			Vec3 lookPos = UnleashedUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 2.5F);
+			Vec3 lookPos = CommonUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 2.5F);
 			MiniJellyfishEntity jellyfish = new MiniJellyfishEntity(UnleashedEntities.MINI_JELLYFISH.get(), player.level);
 			jellyfish.setPos(lookPos);
 			jellyfish.setOwner(player);

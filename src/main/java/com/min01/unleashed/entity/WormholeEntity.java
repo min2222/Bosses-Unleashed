@@ -4,9 +4,9 @@ import java.util.List;
 import java.util.Set;
 
 import com.min01.unleashed.api.misc.ForceChunkManager;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
-import com.min01.unleashed.util.UnleashedUtil;
 import com.min01.unleashed.world.UnleashedSavedData;
 import com.min01.unleashed.world.UnleashedSavedData.RespawnData;
 import com.min01.unleashed.world.UnleashedWorlds;
@@ -87,7 +87,7 @@ public class WormholeEntity extends Entity
 							{
 								CelestialJellyfishEntity jellyfish = new CelestialJellyfishEntity(UnleashedEntities.CELESTIAL_JELLYFISH.get(), serverLevel);
 								float yRot = this.random.nextFloat() * 360.0F;
-								Vec3 lookPos = UnleashedUtil.getViewVector(serverPlayer.position(), 0.0F, serverPlayer.getYHeadRot() + yRot, 0, 4.5F, this.random.nextInt(10, 20));
+								Vec3 lookPos = CommonUtil.getViewVector(serverPlayer.position(), 0.0F, serverPlayer.getYHeadRot() + yRot, 0, 4.5F, this.random.nextInt(10, 20));
 								jellyfish.setPos(lookPos);
 								serverLevel.addFreshEntity(jellyfish);
 								data.setJellyfishSpawned(true);

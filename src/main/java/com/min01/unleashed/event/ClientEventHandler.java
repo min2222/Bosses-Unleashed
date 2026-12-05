@@ -3,7 +3,7 @@ package com.min01.unleashed.event;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.renderer.NoneRenderer;
 import com.min01.unleashed.api.geom.ModelPartUnbakedGeometry;
-import com.min01.unleashed.block.UnleashedBlocks;
+import com.min01.unleashed.block.entity.UnleashedBlockEntities;
 import com.min01.unleashed.block.entity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.model.CelestialJellyfishCloneModel;
@@ -116,7 +116,7 @@ public class ClientEventHandler
     @SubscribeEvent
     public static void onRegisterBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
-        event.registerBlockEntityRenderer(UnleashedBlocks.EMBER_ALTAR_BLOCK_ENTITY.get(), EmberAltarRenderer::new);
+        event.registerBlockEntityRenderer(UnleashedBlockEntities.EMBER_ALTAR.get(), EmberAltarRenderer::new);
     }
     
     @SubscribeEvent

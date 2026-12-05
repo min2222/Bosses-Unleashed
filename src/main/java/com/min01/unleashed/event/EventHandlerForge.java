@@ -3,12 +3,14 @@ package com.min01.unleashed.event;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.misc.ForceChunkManager;
 import com.min01.unleashed.api.misc.GroundPos;
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
-import com.min01.unleashed.misc.UnleashedTags;
+import com.min01.unleashed.tags.UnleashedItemTags;
 import com.min01.unleashed.util.UnleashedUtil;
 import com.min01.unleashed.world.UnleashedWorlds;
 
@@ -38,7 +40,7 @@ public class EventHandlerForge
 	@SubscribeEvent
 	public static void onExplostionDetonate(ExplosionEvent.Detonate event)
 	{
-		event.getAffectedEntities().removeIf(t -> t instanceof ItemEntity itemEntity && itemEntity.getItem().is(UnleashedTags.EXPLOSION_IMMUNE));
+		event.getAffectedEntities().removeIf(t -> t instanceof ItemEntity itemEntity && itemEntity.getItem().is(UnleashedItemTags.EXPLOSION_IMMUNE));
 	}
     
     @SubscribeEvent
@@ -90,7 +92,7 @@ public class EventHandlerForge
 				//+ 1 since mob effect start from 0;
 				int amplifier = instance.getAmplifier() + 1;
 				//base amount + 10% of base amount per amplifier;
-				event.setAmount((float) (amount + UnleashedUtil.percent(amount, amplifier * 10.0F)));
+				event.setAmount((float) (amount + CommonUtil.percent(amount, amplifier * 10.0F)));
 			}
 		}
 	}
@@ -117,16 +119,16 @@ public class EventHandlerForge
 			if(player.horizontalCollision && UnleashedConfig.umbrellaClimbMode.get())
 			{
 				Vec3 start = player.position();
-				Vec3 end = UnleashedUtil.getViewVector(player.position(), 0.0F, player.getYHeadRot(), 1.0F);
+				Vec3 end = CommonUtil.getViewVector(player.position(), 0.0F, player.getYHeadRot(), 1.0F);
 				
 				BlockPos groundPos = GroundPos.getGroundPos(player.level, end);
 				Vec3 ground = Vec3.atCenterOf(groundPos);
 				Vec3 dir = ground.subtract(start);
 				
-				double dist = UnleashedUtil.getSpeedToward(player, start, end);
+				double dist = CommonUtil.getSpeedToward(player, start, end);
 				double distY = Math.sqrt(dir.y * dir.y) / 2.2F;
 				
-				UnleashedUtil.dashToward(player, Math.min(dist, 1.0F), Math.min(distY, 0.1F));
+				CombatUtil.dashToward(player, Math.min(dist, 1.0F), Math.min(distY, 0.1F));
 				UnleashedUtil.setDashTick(player, tick + 1);
 			}
 		}

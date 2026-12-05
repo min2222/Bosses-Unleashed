@@ -4,6 +4,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import com.min01.unleashed.api.entity.ownable.AbstractOwnableCreature;
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.ai.goal.MiniJellyfishDashGoal;
@@ -101,7 +103,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			this.swimAnimationState.startIfStopped(this.tickCount);
 		}
 		Player player = this.getOwner();
-		if(player == null || !player.isAlive() || !UnleashedUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		if(player == null || !player.isAlive() || !CombatUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			this.discard();
 		}
@@ -148,7 +150,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			}
 			else if(this.distanceTo(player) >= 3.0F)
 			{
-				Vec3 motion = UnleashedUtil.getVectorToward(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
+				Vec3 motion = CommonUtil.getVectorToward(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
 				this.setDeltaMovement(motion);
 			}
 		}

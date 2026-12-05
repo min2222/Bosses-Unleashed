@@ -3,7 +3,7 @@ package com.min01.unleashed.entity.renderer;
 import com.min01.unleashed.entity.WormholeEntity;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
-import com.min01.unleashed.util.UnleashedClientUtil;
+import com.min01.unleashed.util.ClientUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -39,7 +39,7 @@ public class WormholeRenderer extends EntityRenderer<WormholeEntity>
 		pPoseStack.translate(pos.x, pos.y + pEntity.getEyeHeight(), pos.z);
 		if(shader != null)
 		{
-			shader.safeGetUniform("InverseTransformMatrix").set(UnleashedClientUtil.getInverseTransformMatrix(pPoseStack.last().pose()));
+			shader.safeGetUniform("InverseTransformMatrix").set(ClientUtil.getInverseTransformMatrix(pPoseStack.last().pose()));
 			shader.safeGetUniform("ProjectionMatrix").set(RenderSystem.getProjectionMatrix());
 			shader.safeGetUniform("ViewMatrix").set(pPoseStack.last().pose());
 			shaderChain.process(pPartialTick);

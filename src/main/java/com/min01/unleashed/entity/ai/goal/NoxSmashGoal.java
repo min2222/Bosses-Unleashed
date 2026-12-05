@@ -4,9 +4,10 @@ import java.util.EnumSet;
 import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.sound.UnleashedSounds;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -38,7 +39,7 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	public void tick()
 	{
 		super.tick();
-		UnleashedUtil.syncBodyToHead(this.mob);
+		CommonUtil.syncBodyToHead(this.mob);
 		if(this.getPassedTick() < this.convertToTick(0.5F))
 		{
 			if(this.mob.getTarget() != null)
@@ -51,9 +52,9 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 			double speed = 0.5F;
 			if(this.mob.getTarget() != null)
 			{
-				speed = UnleashedUtil.getSpeedToward(this.mob, this.mob.position(), this.mob.getTarget().position());
+				speed = CommonUtil.getSpeedToward(this.mob, this.mob.position(), this.mob.getTarget().position());
 			}
-			UnleashedUtil.dashToward(this.mob, Math.min(speed, 1.0F), 0.0F);
+			CombatUtil.dashToward(this.mob, Math.min(speed, 1.0F), 0.0F);
 		}
 	}
 
@@ -72,7 +73,7 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 		Vec3 pos = this.mob.getModelPartPos().getPos("eye");
 		AABB aabb = AABB.ofSize(pos, 4.0F, 2.5F, 4.0F);
 		//debug;
-		//UnleashedUtil.spawnDebugParticle(this.mob.level, aabb);
+		//CommonUtil.spawnDebugParticle(this.mob.level, aabb);
 		
 		List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this.mob && !t.isAlliedTo(this.mob));
 		list.forEach(t -> 

@@ -2,9 +2,9 @@ package com.min01.unleashed.entity.model;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
+import com.min01.unleashed.api.util.ClientUtil;
 import com.min01.unleashed.entity.animation.CultistShamanAnimation;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
-import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -93,7 +93,7 @@ public class CultistShamanModel extends HierarchicalModel<CultistShamanEntity>
 	public void setupAnim(CultistShamanEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		UnleashedClientUtil.animateHead(this.head, netHeadYaw, headPitch);
+		ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 
 		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, CultistShamanAnimation.IDLE, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.swingAnimationState, CultistShamanAnimation.SWING, ageInTicks);

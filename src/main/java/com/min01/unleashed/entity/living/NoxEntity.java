@@ -17,6 +17,8 @@ import com.min01.unleashed.api.misc.Raytrace;
 import com.min01.unleashed.api.misc.Raytrace.RayHitResult;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
 import com.min01.unleashed.entity.ai.goal.NoxFireballGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
@@ -26,7 +28,6 @@ import com.min01.unleashed.misc.UnleashedBossBars;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.sound.UnleashedSounds;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -155,7 +156,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
 		//breath attack;
 		if(this.isAnimationPlaying(8))
 		{
-    		UnleashedUtil.syncBodyToHead(this);
+    		CommonUtil.syncBodyToHead(this);
        		Vec3 start = this.modelPartPos.getPos("groin");
        		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, t -> t != this && !t.isAlliedTo(this), this);
        		rayHit.entities.forEach(t ->
@@ -206,13 +207,13 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
     			double speed = 0.1F;
     			if(this.getTarget() != null)
     			{
-    				speed = UnleashedUtil.getSpeedToward(this, this.position(), this.getTarget().position());
+    				speed = CommonUtil.getSpeedToward(this, this.position(), this.getTarget().position());
     			}
-        		UnleashedUtil.dashToward(this, Math.min(speed, 0.75F), 0);
+        		CombatUtil.dashToward(this, Math.min(speed, 0.75F), 0);
     		}
     		AABB aabb = AABB.ofSize(this.getEyePosition().subtract(0.0F, 1.0F, 0.0F), 3.5F, 3.5F, 3.5F);
     		//debug
-    		//UnleashedUtil.spawnDebugParticle(this.level, aabb);
+    		//CommonUtil.spawnDebugParticle(this.level, aabb);
 			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this && !t.isAlliedTo(this));
 			list.forEach(t -> 
 			{
@@ -238,8 +239,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
     public void onAnimationTick()
     {
     	double threshold = 2.5000003E-2D;
-    	this.idleAnimationState.animateWhen((!this.isAnimationPlaying() || this.isAnimationPlaying(-1)) && !UnleashedUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
-    	this.moveAnimationState.animateWhen(!this.isAnimationPlaying() && UnleashedUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
+    	this.idleAnimationState.animateWhen((!this.isAnimationPlaying() || this.isAnimationPlaying(-1)) && !CommonUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
+    	this.moveAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold) && this.isAlive(), this.tickCount);
     	
     	this.swingAnimationState.animateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
     	this.hitCombo2AnimationState.animateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);

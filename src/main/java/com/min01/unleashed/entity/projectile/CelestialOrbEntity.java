@@ -3,10 +3,10 @@ package com.min01.unleashed.entity.projectile;
 import java.util.List;
 
 import com.min01.unleashed.api.entity.ownable.AbstractThrowableProjectile;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.CelestialJellyfishCloneEntity;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.particle.UnleashedParticles;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -77,7 +77,7 @@ public class CelestialOrbEntity extends AbstractThrowableProjectile
 				return;
 			}
 			int animationTick = jellyfish.getAnimationTick();
-			float dist = UnleashedUtil.horizontalDistanceTo(this, jellyfish);
+			float dist = CommonUtil.horizontalDistanceTo(this, jellyfish);
 			//phase2 transition;
 			if(!jellyfish.isAlive())
 			{

@@ -6,8 +6,8 @@ import com.min01.unleashed.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
-import com.min01.unleashed.misc.UnleashedTags;
 import com.min01.unleashed.particle.UnleashedParticles;
+import com.min01.unleashed.tags.UnleashedEntityTypeTags;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -125,7 +125,7 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		if(owner != null)
 		{
 			//cultist doesn't take damage from other cultist;
-			if(entity.getType().is(UnleashedTags.NOX_CULTISTS) && owner.getType().is(UnleashedTags.NOX_CULTISTS))
+			if(entity.getType().is(UnleashedEntityTypeTags.NOX_CULTISTS) && owner.getType().is(UnleashedEntityTypeTags.NOX_CULTISTS))
 			{
 				return false;
 			}

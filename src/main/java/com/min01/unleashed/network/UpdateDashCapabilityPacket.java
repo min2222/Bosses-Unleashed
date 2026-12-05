@@ -3,9 +3,9 @@ package com.min01.unleashed.network;
 import java.util.UUID;
 import java.util.function.Supplier;
 
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.capabilities.DashCapabilityImpl;
 import com.min01.unleashed.capabilities.IDashCapability;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -36,11 +36,11 @@ public class UpdateDashCapabilityPacket
 	
 	public static boolean handle(UpdateDashCapabilityPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		UnleashedUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
+		CommonUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
 		{
-			UnleashedUtil.getClientLevel(level -> 
+			CommonUtil.getClientLevel(level -> 
 			{
-				Entity entity = UnleashedUtil.getEntityByUUID(level, message.entityUUID);
+				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
 				IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
 				cap.setDashTick(message.dashTick);
 			});

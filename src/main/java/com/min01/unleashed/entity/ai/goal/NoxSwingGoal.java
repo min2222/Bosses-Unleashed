@@ -4,10 +4,11 @@ import java.util.EnumSet;
 import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.living.NoxEntity.SwingType;
 import com.min01.unleashed.sound.UnleashedSounds;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -39,7 +40,6 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) <= 6.0F;
 	}
 	
-	//FIXME doesn't hit sometimes
 	@Override
 	public void tick()
 	{
@@ -53,9 +53,9 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 				double speed = 1.0F;
 				if(this.mob.getTarget() != null)
 				{
-					speed = UnleashedUtil.getSpeedToward(this.mob, this.mob.position(), this.mob.getTarget().position());
+					speed = CommonUtil.getSpeedToward(this.mob, this.mob.position(), this.mob.getTarget().position());
 				}
-				UnleashedUtil.dashToward(this.mob, Math.min(speed, 3.0F), 0.0F);
+				CombatUtil.dashToward(this.mob, Math.min(speed, 3.0F), 0.0F);
 				this.mob.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
 			}
 			if(passedTick <= startTick)
@@ -70,7 +70,7 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 				Vec3 pos = this.mob.getModelPartPos().getPos("eye");
 				AABB aabb = AABB.ofSize(pos, 3.0F, 3.0F, 3.0F);
 				//debug;
-				//UnleashedUtil.spawnDebugParticle(this.mob.level, aabb);
+				//CommonUtil.spawnDebugParticle(this.mob.level, aabb);
 				
 				List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this.mob && !t.isAlliedTo(this.mob));
 				list.forEach(t -> 

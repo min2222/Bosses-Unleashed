@@ -1,9 +1,9 @@
 package com.min01.unleashed.entity.model;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.util.ClientUtil;
 import com.min01.unleashed.entity.animation.JellyfishAnimation;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
-import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -49,7 +49,7 @@ public class MiniJellyfishModel extends HierarchicalModel<MiniJellyfishEntity>
 	public void setupAnim(MiniJellyfishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		UnleashedClientUtil.animateHead(this.jellyfish, netHeadYaw, headPitch + 90.0F);
+		ClientUtil.animateHead(this.jellyfish, netHeadYaw, headPitch + 90.0F);
 		this.animate(entity.swimAnimationState, JellyfishAnimation.SWIM, ageInTicks);
 	}
 	

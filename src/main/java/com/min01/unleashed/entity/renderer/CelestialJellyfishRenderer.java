@@ -11,7 +11,7 @@ import com.min01.unleashed.entity.model.JellyfishModel;
 import com.min01.unleashed.entity.renderer.layer.CelestialJellyfishLayer;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
-import com.min01.unleashed.util.UnleashedClientUtil;
+import com.min01.unleashed.util.ClientUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -89,7 +89,7 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
                 pPoseStack.mulPose(Axis.ZP.rotationDegrees(Mth.rotLerp(pPartialTicks, pEntity.yHeadRotO, pEntity.getYHeadRot())));
                 pPoseStack.scale(1.0F, 100.0F, 1.0F);
                 pPoseStack.translate(0, scale, 0);
-                UnleashedClientUtil.drawQuad(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(WHITE)), scale, scale, 1.0F, 0.0F, 0.0F, 0.5F, pPackedLight);
+                ClientUtil.drawQuad(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(WHITE)), scale, scale, 1.0F, 0.0F, 0.0F, 0.5F, pPackedLight);
                 pPoseStack.popPose();
 			}
 		}
@@ -122,8 +122,8 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 
 	        Tesselator tess = Tesselator.getInstance();
 	        BufferBuilder buffer = tess.getBuilder();
-	        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
-	        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
+	        ClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
+	        ClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
 
 	        RenderSystem.disableDepthTest();
 	        RenderSystem.disableCull();
@@ -153,7 +153,7 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 		pPoseStack.translate(0, offset, 0);
 		if(shader != null)
 		{
-			shader.safeGetUniform("InverseTransformMatrix").set(UnleashedClientUtil.getInverseTransformMatrix(pPoseStack.last().pose()));
+			shader.safeGetUniform("InverseTransformMatrix").set(ClientUtil.getInverseTransformMatrix(pPoseStack.last().pose()));
 			shader.safeGetUniform("iTime").set(((minecraft.level.getGameTime() % 2400000) + pPartialTick) / 20.0F);
 			shader.safeGetUniform("Scale").set(scale);
 			shader.safeGetUniform("CamForward").set(forward.x, forward.y, forward.z);

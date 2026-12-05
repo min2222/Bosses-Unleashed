@@ -4,9 +4,9 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
 
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.capabilities.IJellyfishCapability;
 import com.min01.unleashed.capabilities.JellyfishCapabilityImpl;
-import com.min01.unleashed.util.UnleashedUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -37,11 +37,11 @@ public class UpdateJellyfishCapabilityPacket
 	
 	public static boolean handle(UpdateJellyfishCapabilityPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		UnleashedUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
+		CommonUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
 		{
-			UnleashedUtil.getClientLevel(level -> 
+			CommonUtil.getClientLevel(level -> 
 			{
-				Entity entity = UnleashedUtil.getEntityByUUID(level, message.entityUUID);
+				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
 				IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
 				cap.setJellyfishUUID(message.jellyfishUUID);
 			});

@@ -1,9 +1,9 @@
 package com.min01.unleashed.entity.model;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.util.ClientUtil;
 import com.min01.unleashed.entity.animation.CelestialJellyfishAnimation;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
-import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -251,7 +251,7 @@ public class CelestialJellyfishModel extends HierarchicalModel<CelestialJellyfis
 		}
 		else if(entity.isAlive())
 		{
-			UnleashedClientUtil.animateHead(this.root, netHeadYaw, headPitch + 90.0F);
+			ClientUtil.animateHead(this.root, netHeadYaw, headPitch + 90.0F);
 		}
 		else if(entity.getPhase() == 1)
 		{

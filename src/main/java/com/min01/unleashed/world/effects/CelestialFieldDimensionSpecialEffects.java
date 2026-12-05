@@ -4,10 +4,10 @@ import javax.annotation.Nullable;
 
 import org.joml.Matrix4f;
 
+import com.min01.unleashed.api.util.ClientUtil;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
-import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -127,7 +127,7 @@ public class CelestialFieldDimensionSpecialEffects extends DimensionSpecialEffec
 
 		if(shader != null)
 		{
-			shader.safeGetUniform("InverseTransformMatrix").set(UnleashedClientUtil.getInverseTransformMatrix(stack.last().pose()));
+			shader.safeGetUniform("InverseTransformMatrix").set(ClientUtil.getInverseTransformMatrix(stack.last().pose()));
 			shaderChain.process(partialTick);
 			minecraft.getMainRenderTarget().bindWrite(false);
 		}

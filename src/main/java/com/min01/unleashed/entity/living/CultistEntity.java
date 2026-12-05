@@ -6,7 +6,7 @@ import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
 import com.min01.unleashed.item.UnleashedItems;
-import com.min01.unleashed.misc.UnleashedTags;
+import com.min01.unleashed.tags.UnleashedBlockTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -105,6 +105,6 @@ public class CultistEntity extends AbstractAnimatableMonster
 	public static boolean checkCultistSpawnRules(EntityType<? extends AbstractAnimatableMonster> pType, ServerLevelAccessor pLevel, MobSpawnType pSpawnType, BlockPos pPos, RandomSource pRandom) 
 	{
 		BlockState below = pLevel.getBlockState(pPos.below());
-		return pLevel.getDifficulty() != Difficulty.PEACEFUL && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom) && !pLevel.canSeeSky(pPos) && below.is(UnleashedTags.CULTIST_SPAWNABLE);
+		return pLevel.getDifficulty() != Difficulty.PEACEFUL && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom) && !pLevel.canSeeSky(pPos) && below.is(UnleashedBlockTags.CULTIST_SPAWNABLE);
 	}
 }
