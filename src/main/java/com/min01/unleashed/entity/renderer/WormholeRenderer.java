@@ -1,9 +1,9 @@
 package com.min01.unleashed.entity.renderer;
 
+import com.min01.unleashed.api.util.ClientUtil;
 import com.min01.unleashed.entity.WormholeEntity;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
-import com.min01.unleashed.util.ClientUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 

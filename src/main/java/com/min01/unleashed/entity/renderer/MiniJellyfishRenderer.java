@@ -1,9 +1,9 @@
 package com.min01.unleashed.entity.renderer;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.client.renderer.layer.GlowingLayer;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
 import com.min01.unleashed.entity.model.MiniJellyfishModel;
-import com.min01.unleashed.entity.renderer.layer.GlowingLayer;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;

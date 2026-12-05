@@ -1,5 +1,6 @@
 package com.min01.unleashed.entity.renderer.layer;
 
+import com.min01.unleashed.api.client.renderer.layer.ItemInHandLayer;
 import com.min01.unleashed.entity.living.CultistEntity;
 import com.min01.unleashed.entity.model.CultistModel;
 import com.mojang.blaze3d.vertex.PoseStack;

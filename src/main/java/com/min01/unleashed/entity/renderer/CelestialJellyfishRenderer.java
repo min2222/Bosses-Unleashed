@@ -3,7 +3,8 @@ package com.min01.unleashed.entity.renderer;
 import org.joml.Vector3f;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.util.GroundPos;
+import com.min01.unleashed.api.misc.GroundPos;
+import com.min01.unleashed.api.util.ClientUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.model.CelestialJellyfishModel;
@@ -11,7 +12,7 @@ import com.min01.unleashed.entity.model.JellyfishModel;
 import com.min01.unleashed.entity.renderer.layer.CelestialJellyfishLayer;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
-import com.min01.unleashed.util.ClientUtil;
+import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -122,8 +123,8 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 
 	        Tesselator tess = Tesselator.getInstance();
 	        BufferBuilder buffer = tess.getBuilder();
-	        ClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
-	        ClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
+	        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
+	        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
 
 	        RenderSystem.disableDepthTest();
 	        RenderSystem.disableCull();

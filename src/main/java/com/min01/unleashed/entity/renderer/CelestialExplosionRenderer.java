@@ -1,7 +1,7 @@
 package com.min01.unleashed.entity.renderer;
 
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
-import com.min01.unleashed.util.ClientUtil;
+import com.min01.unleashed.util.UnleashedClientUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -44,8 +44,8 @@ public class CelestialExplosionRenderer extends EntityRenderer<CelestialExplosio
 
         Tesselator tess = Tesselator.getInstance();
         BufferBuilder buffer = tess.getBuilder();
-        ClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
-        ClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
+        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
+        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
 
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();

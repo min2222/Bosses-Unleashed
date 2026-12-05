@@ -1,6 +1,7 @@
 package com.min01.unleashed.entity.renderer.layer;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.client.renderer.layer.GlowingLayer;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.model.NoxModel;
 import com.min01.unleashed.misc.UnleashedRenderType;
