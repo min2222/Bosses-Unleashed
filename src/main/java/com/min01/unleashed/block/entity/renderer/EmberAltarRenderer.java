@@ -16,8 +16,8 @@ import net.minecraft.resources.ResourceLocation;
 
 public class EmberAltarRenderer implements BlockEntityRenderer<EmberAltarBlockEntity>
 {
-	private static final ResourceLocation MASK_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/mask.png");
-	private static final ResourceLocation MASK_ALPHA_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/mask_alpha.png");
+	private static final ResourceLocation MASK_TEXTURE = BossesUnleashed.location("textures/entity/mask.png");
+	private static final ResourceLocation MASK_ALPHA_TEXTURE = BossesUnleashed.location("textures/entity/mask_alpha.png");
 	private final MaskModel model;
 	
 	public EmberAltarRenderer(BlockEntityRendererProvider.Context pContext) 

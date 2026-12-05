@@ -23,7 +23,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandlerForge
 {
-	public static final ResourceLocation TRAIL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/particle/trail.png");
+	public static final ResourceLocation TRAIL_TEXTURE = BossesUnleashed.location("textures/particle/trail.png");
 	
     @SubscribeEvent
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) 

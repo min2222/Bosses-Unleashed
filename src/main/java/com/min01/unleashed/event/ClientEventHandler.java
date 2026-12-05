@@ -70,7 +70,7 @@ public class ClientEventHandler
     @SubscribeEvent
     public static void onRegisterDimensionSpecialEffects(RegisterDimensionSpecialEffectsEvent event)
     {
-    	event.register(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "celestial_field"), new CelestialFieldDimensionSpecialEffects());
+    	event.register(BossesUnleashed.location("celestial_field"), new CelestialFieldDimensionSpecialEffects());
     }
     
 	@SubscribeEvent

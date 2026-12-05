@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public class WormholeStructure extends Structure
 {
 	public static final Codec<WormholeStructure> CODEC = simpleCodec(WormholeStructure::new);
-	private static final ResourceLocation WORMHOLE = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "wormhole");
+	private static final ResourceLocation WORMHOLE = BossesUnleashed.location("wormhole");
 
 	public WormholeStructure(Structure.StructureSettings settings)
 	{

@@ -33,7 +33,7 @@ public class CelestialJellyfishLayer extends GlowingLayer<CelestialJellyfishEnti
 		else
 		{
 			float color = 0.5F;
-			ResourceLocation location = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/jellyfish.png");
+			ResourceLocation location = BossesUnleashed.location("textures/entity/jellyfish.png");
 			VertexConsumer consumer = bufferIn.getBuffer(UnleashedRenderType.eyesFix(location));
 			this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_SKY, OverlayTexture.NO_OVERLAY, color, color, color, 1.0F);
 		}

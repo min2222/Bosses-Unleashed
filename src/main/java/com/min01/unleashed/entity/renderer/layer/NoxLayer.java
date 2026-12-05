@@ -33,7 +33,7 @@ public class NoxLayer extends GlowingLayer<NoxEntity, NoxModel>
 		}
 		else
 		{
-			ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/nox_layer2.png");
+			ResourceLocation texture = BossesUnleashed.location("textures/entity/nox_layer2.png");
 			VertexConsumer consumer = pBuffer.getBuffer(UnleashedRenderType.eyesFix(texture));
 			this.getParentModel().renderToBuffer(pPoseStack, consumer, LightTexture.FULL_SKY, OverlayTexture.NO_OVERLAY, this.color, this.color, this.color, 1.0F);
 		}

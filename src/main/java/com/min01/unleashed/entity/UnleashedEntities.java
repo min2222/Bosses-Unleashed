@@ -13,7 +13,6 @@ import com.min01.unleashed.entity.projectile.ArcanaFlamePillarEntity;
 import com.min01.unleashed.entity.projectile.CelestialExplosionEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -49,6 +48,6 @@ public class UnleashedEntities
 	
 	public static <T extends Entity> RegistryObject<EntityType<T>> registerEntity(String name, EntityType.Builder<T> builder) 
 	{
-		return ENTITY_TYPES.register(name, () -> builder.build(ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, name).toString()));
+		return ENTITY_TYPES.register(name, () -> builder.build(BossesUnleashed.location(name).toString()));
 	}
 }

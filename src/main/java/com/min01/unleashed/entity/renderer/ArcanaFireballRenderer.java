@@ -44,6 +44,6 @@ public class ArcanaFireballRenderer extends EntityRenderer<ArcanaFireballEntity>
 	@Override
 	public ResourceLocation getTextureLocation(ArcanaFireballEntity pEntity) 
 	{
-		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/arcana_fireball.png");
+		return BossesUnleashed.location("textures/entity/arcana_fireball.png");
 	}
 }

@@ -27,10 +27,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public class ChurchStructure extends Structure
 {
 	public static final Codec<ChurchStructure> CODEC = simpleCodec(ChurchStructure::new);
-	private static final ResourceLocation CHURCH_TOP = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "church_top");
-	private static final ResourceLocation CHURCH_FLOOR1 = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "church_floor1");
-	private static final ResourceLocation CHURCH_FLOOR2 = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "church_floor2");
-	private static final ResourceLocation CHURCH_FLOOR3 = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "church_floor3");
+	private static final ResourceLocation CHURCH_TOP = BossesUnleashed.location("church_top");
+	private static final ResourceLocation CHURCH_FLOOR1 = BossesUnleashed.location("church_floor1");
+	private static final ResourceLocation CHURCH_FLOOR2 = BossesUnleashed.location("church_floor2");
+	private static final ResourceLocation CHURCH_FLOOR3 = BossesUnleashed.location("church_floor3");
 	public static final Map<ResourceLocation, BlockPos> OFFSETS = ImmutableMap.of(CHURCH_TOP, BlockPos.ZERO, CHURCH_FLOOR1, new BlockPos(-20, 0, -34), CHURCH_FLOOR2, new BlockPos(-14, 0, -64), CHURCH_FLOOR3, new BlockPos(-53, 0, -78));
 
 	public ChurchStructure(Structure.StructureSettings settings)

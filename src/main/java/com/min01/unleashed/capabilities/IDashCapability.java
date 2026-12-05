@@ -11,7 +11,7 @@ import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 @AutoRegisterCapability
 public interface IDashCapability extends ICapabilitySerializable<CompoundTag>
 {
-	ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "dash");
+	ResourceLocation ID = BossesUnleashed.location("dash");
 	
 	void tick(Entity entity);
 	

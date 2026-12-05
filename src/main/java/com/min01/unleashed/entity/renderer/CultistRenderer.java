@@ -26,6 +26,6 @@ public class CultistRenderer extends MobRenderer<CultistEntity, CultistModel>
 	@Override
 	public ResourceLocation getTextureLocation(CultistEntity pEntity) 
 	{
-		return ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "textures/entity/cultist.png");
+		return BossesUnleashed.location("textures/entity/cultist.png");
 	}
 }

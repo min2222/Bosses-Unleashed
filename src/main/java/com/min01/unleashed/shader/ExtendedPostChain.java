@@ -24,7 +24,7 @@ public class ExtendedPostChain extends PostChain
 
 	public ExtendedPostChain(String name) throws JsonSyntaxException, IOException
 	{
-		this(Minecraft.getInstance().getTextureManager(), Minecraft.getInstance().getResourceManager(), Minecraft.getInstance().getMainRenderTarget(), ResourceLocation.fromNamespaceAndPath(BossesUnleashed.MOD_ID, "shaders/post/" + name + ".json"));
+		this(Minecraft.getInstance().getTextureManager(), Minecraft.getInstance().getResourceManager(), Minecraft.getInstance().getMainRenderTarget(), BossesUnleashed.location("shaders/post/" + name + ".json"));
 		Minecraft minecraft = Minecraft.getInstance();
 		Window window = minecraft.getWindow();
 		this.resize(window.getWidth(), window.getHeight());
