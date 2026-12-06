@@ -9,6 +9,8 @@ import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.ai.navigation.NoSpinGroundPathNavigation;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.client.IBoss;
+import com.min01.unleashed.api.client.IModelPartPos;
+import com.min01.unleashed.api.client.ModelPartPos;
 import com.min01.unleashed.api.client.gui.BossBar;
 import com.min01.unleashed.api.client.gui.ExtendedBossEvent;
 import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
@@ -57,11 +59,12 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-public class NoxEntity extends AbstractAnimatableMonster implements IBoss
+public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IModelPartPos
 {
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
 
-	public final ExtendedBossEvent bossEvent;
+	protected final ExtendedBossEvent bossEvent;
+	protected final ModelPartPos modelPartPos = new ModelPartPos();
 	
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState(this);
@@ -92,9 +95,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
         this.setMaxUpStep(1.5F);
         
 		this.bossEvent = new ExtendedBossEvent(this);
-
-		this.modelPartPos.addPos("groin", Vec3.ZERO);
-		this.modelPartPos.addPos("eye", Vec3.ZERO);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -405,6 +405,12 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss
             BossMusicPlayer.play(this);
     	}
     }
+	
+	@Override
+	public ModelPartPos getModelPartPos()
+	{
+		return this.modelPartPos;
+	}
 	
 	@Override
 	public BossBar getBossBar()

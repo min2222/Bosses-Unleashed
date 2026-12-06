@@ -1,7 +1,7 @@
 package com.min01.unleashed.entity.renderer;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.client.ModelPartChain;
+import com.min01.unleashed.api.client.ModelPartPos;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.model.NoxModel;
 import com.min01.unleashed.entity.renderer.layer.NoxLayer;
@@ -25,6 +25,9 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 	public static final ResourceLocation PHASE2_TEXTURE = BossesUnleashed.location("textures/entity/nox_phase2.png");
 	public static final ResourceLocation ALPHA_TEXTURE = BossesUnleashed.location("textures/entity/nox_alpha.png");
 	public static final ResourceLocation LAYER_TEXTURE = BossesUnleashed.location("textures/entity/nox_layer.png");
+	
+	public static final String[] EYE = new String[] { "nox", "torso", "arm1", "hand1", "middle", "weapon", "eye" };
+	public static final String[] GROIN = new String[] { "nox", "groin" };
 	
 	public NoxRenderer(Context pContext) 
 	{
@@ -70,7 +73,9 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 			return;
 		}
 		super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
-		ModelPartChain.setPos(pEntity, this.model.root);
+		ModelPartPos modelPartPos = pEntity.getModelPartPos();
+		modelPartPos.setPos(pEntity, this.model.root, "eye", EYE);
+		modelPartPos.setPos(pEntity, this.model.root, "groin", GROIN);
 	}
 	
 	@Override
