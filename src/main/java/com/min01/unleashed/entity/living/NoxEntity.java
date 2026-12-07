@@ -389,16 +389,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				this.level.addAlwaysVisibleParticle(new BlockParticleOption(UnleashedParticles.DUST_PILLAR.get(), this.level.getBlockState(groundPos)), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, 0.0F, 0.0F, 0.0F);
 			}
 			
-			for(int i = 0; i < 30; i++)
-			{
-				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-				
-				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-				
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, motionX, 0.0F, motionZ);
-			}
+			this.level.addAlwaysVisibleParticle(UnleashedParticles.SHOCKWAVE.get(), pos.x, this.getY() + 0.1F, pos.z, 0.0F, 0.0F, 0.0F);
     	}
     	if(pId == 99)
     	{
