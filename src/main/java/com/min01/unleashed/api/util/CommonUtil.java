@@ -6,6 +6,8 @@ import java.util.function.Supplier;
 
 import org.joml.Math;
 
+import com.min01.unleashed.mixin.LevelInvoker;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -31,7 +33,6 @@ import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
-import com.min01.unleashed.mixin.LevelInvoker;
 
 public class CommonUtil
 {
@@ -77,23 +78,40 @@ public class CommonUtil
 	
 	public static void spawnDebugParticle(Level level, AABB aabb)
 	{
-		spawnDebugParticle(level, aabb, ParticleTypes.FLAME);
+		//0.625 = 10 / 16 (block size);
+		spawnDebugParticle(level, aabb, ParticleTypes.FLAME, 0.625F);
 	}
 
 	//for visualize AABB;
-	public static void spawnDebugParticle(Level level, AABB aabb, ParticleOptions particle)
+	public static void spawnDebugParticle(Level level, AABB aabb, ParticleOptions particle, float offset)
 	{
 		if(level instanceof ServerLevel serverLevel)
 		{
-			for(double x = aabb.minX; x < aabb.maxX; x++)
+			for(double x = aabb.minX; x < aabb.maxX; x += offset)
 			{
-				for(double y = aabb.minY; y < aabb.maxY; y++)
-				{
-					for(double z = aabb.minZ; z < aabb.maxZ; z++)
-					{
-						serverLevel.sendParticles(particle, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
-					}
-				}
+				serverLevel.sendParticles(particle, x, aabb.minY, aabb.minZ, 1, 0.0, 0.0, 0.0, 0.0);
+				serverLevel.sendParticles(particle, x, aabb.minY, aabb.maxZ, 1, 0.0, 0.0, 0.0, 0.0);
+				
+				serverLevel.sendParticles(particle, x, aabb.maxY, aabb.minZ, 1, 0.0, 0.0, 0.0, 0.0);
+				serverLevel.sendParticles(particle, x, aabb.maxY, aabb.maxZ, 1, 0.0, 0.0, 0.0, 0.0);
+			}
+			
+			for(double y = aabb.minY; y < aabb.maxY; y += offset)
+			{
+				serverLevel.sendParticles(particle, aabb.minX, y, aabb.minZ, 1, 0.0, 0.0, 0.0, 0.0);
+				serverLevel.sendParticles(particle, aabb.maxX, y, aabb.maxZ, 1, 0.0, 0.0, 0.0, 0.0);
+				
+				serverLevel.sendParticles(particle, aabb.maxX, y, aabb.minZ, 1, 0.0, 0.0, 0.0, 0.0);
+				serverLevel.sendParticles(particle, aabb.minX, y, aabb.maxZ, 1, 0.0, 0.0, 0.0, 0.0);
+			}
+			
+			for(double z = aabb.minZ; z < aabb.maxZ; z += offset)
+			{
+				serverLevel.sendParticles(particle, aabb.minX, aabb.minY, z, 1, 0.0, 0.0, 0.0, 0.0);
+				serverLevel.sendParticles(particle, aabb.maxX, aabb.minY, z, 1, 0.0, 0.0, 0.0, 0.0);
+				
+				serverLevel.sendParticles(particle, aabb.minX, aabb.maxY, z, 1, 0.0, 0.0, 0.0, 0.0);
+				serverLevel.sendParticles(particle, aabb.maxX, aabb.maxY, z, 1, 0.0, 0.0, 0.0, 0.0);
 			}
 		}
 	}
