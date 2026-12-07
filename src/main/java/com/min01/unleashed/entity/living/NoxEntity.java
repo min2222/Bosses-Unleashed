@@ -63,9 +63,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 {
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
 
-	protected final ExtendedBossEvent bossEvent;
-	protected final ModelPartPos modelPartPos = new ModelPartPos();
-	
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
@@ -81,6 +78,9 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	public final AdvancedAnimationState tornadoStartAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState tornadoSpinningAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState deathAnimationState = new AdvancedAnimationState(this);
+	
+	protected final ExtendedBossEvent bossEvent;
+	protected final ModelPartPos modelPartPos = new ModelPartPos();
 	
 	public NoxEntity(EntityType<? extends Monster> pEntityType, Level pLevel)
 	{
