@@ -65,10 +65,9 @@ public class ClientUtil
         	current.translateAndRotate(poseStack);
         }
         
-        poseStack.translate(offsetX, offsetY, offsetZ);
         PoseStack.Pose last = poseStack.last();
         Matrix4f matrix4f = last.pose();
-        Vector4f vector4f = new Vector4f(0, 0, 0, 1);
+        Vector4f vector4f = new Vector4f(offsetX, offsetY, offsetZ, 1.0F);
         vector4f.mul(matrix4f);
         return new Vec3(vector4f.x(), vector4f.y(), vector4f.z());
     }
