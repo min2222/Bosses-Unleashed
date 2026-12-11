@@ -3,7 +3,6 @@ package com.min01.unleashed.item;
 import java.util.function.Supplier;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.block.UnleashedBlocks;
 import com.min01.unleashed.entity.UnleashedEntities;
 
 import net.minecraft.ChatFormatting;
@@ -41,8 +40,6 @@ public class UnleashedItems
 	public static final RegistryObject<Item> DARK_MATTER = ITEMS.register("dark_matter", () -> new TooltipItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant(), ChatFormatting.DARK_PURPLE));
 
 	public static final RegistryObject<Item> SILVER_DAGGER = ITEMS.register("silver_dagger", () -> new SwordItem(Tiers.STONE, 3, -2.0F, new Item.Properties()));
-	
-	public static final RegistryObject<Item> EMBER_ALTAR = registerBlockItem("ember_altar", () -> UnleashedBlocks.EMBER_ALTAR.get(), new Item.Properties());
 	
 	public static final RegistryObject<Item> ARCANA_CANNON = ITEMS.register("arcana_cannon", () -> new ArcanaCannonItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
 	public static final RegistryObject<Item> HARVESTER = ITEMS.register("harvester", () -> new HarvesterItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));

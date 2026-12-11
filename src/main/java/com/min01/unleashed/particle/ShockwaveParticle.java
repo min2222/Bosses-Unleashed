@@ -4,6 +4,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -58,7 +59,7 @@ public class ShockwaveParticle extends TextureSheetParticle
 		float x = (float) (Mth.lerp(pPartialTicks, this.xo, this.x) - vec3.x());
 		float y = (float) (Mth.lerp(pPartialTicks, this.yo, this.y) - vec3.y());
 		float z = (float) (Mth.lerp(pPartialTicks, this.zo, this.z) - vec3.z());
-		Quaternionf quaternionf = new Quaternionf().rotateZYX(0, 0, (float) Math.toRadians(90));
+		Quaternionf quaternionf = Axis.XP.rotationDegrees(90.0F);
 
 		Vector3f[] avector3f = new Vector3f[] { new Vector3f(-1.0F, -1.0F, 0.0F), new Vector3f(-1.0F, 1.0F, 0.0F), new Vector3f(1.0F, 1.0F, 0.0F), new Vector3f(1.0F, -1.0F, 0.0F) };
 		float size = this.getQuadSize(pPartialTicks);

@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import com.min01.unleashed.api.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.unleashed.api.misc.GroundPos;
+import com.min01.unleashed.api.util.AnimalUtil;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
@@ -112,13 +113,7 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
     @Override
     public void travel(Vec3 pTravelVector)
     {
-    	if(this.isEffectiveAi())
-    	{
-    		this.moveRelative(0.1F, pTravelVector);
-    		this.move(MoverType.SELF, this.getDeltaMovement());
-    		this.setDeltaMovement(this.getDeltaMovement().scale(0.9F));
-    	}
-    	this.calculateEntityAnimation(true);
+    	AnimalUtil.travel(this, pTravelVector, 0.1F);
     }
     
     @Override

@@ -17,7 +17,7 @@ public class UnleashedBlocks
 {
 	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, BossesUnleashed.MOD_ID);
 
-    public static final RegistryObject<Block> EMBER_ALTAR = BLOCKS.register("ember_altar", () -> new EmberAltarBlock(BlockBehaviour.Properties.copy(Blocks.BEDROCK)));
+    public static final RegistryObject<Block> EMBER_ALTAR = registerBlockItem("ember_altar", () -> new EmberAltarBlock(BlockBehaviour.Properties.copy(Blocks.BEDROCK)));
     
 	public static <T extends Block> RegistryObject<T> registerBlockItem(String name, Supplier<T> block)
 	{
