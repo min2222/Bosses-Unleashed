@@ -75,19 +75,9 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 		
 		super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
 		
-		pPoseStack.pushPose();
-
-		float yBodyRot = Mth.rotLerp(pPartialTicks, pEntity.yBodyRotO, pEntity.yBodyRot);
-		//sync position with other rotations;
-		this.setupRotations(pEntity, pPoseStack, this.getBob(pEntity, pPartialTicks), yBodyRot, pPartialTicks);
-		//undo rotation inside setupRotations;
-        pPoseStack.mulPose(Axis.YN.rotationDegrees(180.0F - yBodyRot));
-        
 		ModelPartPos modelPartPos = pEntity.getModelPartPos();
-		modelPartPos.setPos(pEntity, this.model.root, "eye", EYE, yBodyRot);
-		modelPartPos.setPos(pEntity, this.model.root, "groin", GROIN, yBodyRot);
-		
-		pPoseStack.popPose();
+		modelPartPos.setPos(pEntity, this, this.model.root, "eye", EYE, pPartialTicks);
+		modelPartPos.setPos(pEntity, this, this.model.root, "groin", GROIN, pPartialTicks);
 	}
 	
 	@Override
