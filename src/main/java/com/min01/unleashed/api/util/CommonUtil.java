@@ -182,25 +182,25 @@ public class CommonUtil
     
     public static float horizontalDistanceTo(Entity entity, Entity target)
     {
-    	return horizontalDistanceTo(entity, target.getX(), target.getZ());
+    	return horizontalDistanceTo(entity.getX(), entity.getZ(), target.getX(), target.getZ());
     }
     
     public static float verticalDistanceTo(Entity entity, Entity target)
     {
-    	return verticalDistanceTo(entity, target.getY());
+    	return verticalDistanceTo(entity.getY(), target.getY());
     }
     
-	public static float horizontalDistanceTo(Entity entity, double x, double z)
+	public static float horizontalDistanceTo(double startX, double startZ, double endX, double endZ)
 	{
-		double relX = entity.getX() - x;
-		double relZ = entity.getZ() - z;
-		return Mth.sqrt((float) (relX * relX + relZ * relZ));
+		double lenX = startX - endX;
+		double lenZ = startZ - endZ;
+		return Mth.sqrt((float) (lenX * lenX + lenZ * lenZ));
 	}
 	
-	public static float verticalDistanceTo(Entity entity, double y)
+	public static float verticalDistanceTo(double startY, double endY)
 	{
-		double rel = entity.getY() - y;
-		return Mth.sqrt((float) (rel * rel));
+		double length = startY - endY;
+		return Mth.sqrt((float) (length * length));
 	}
     
 	public static float distanceTo(Entity entity, Vec3 pos)
