@@ -33,7 +33,7 @@ import net.minecraftforge.client.model.geometry.IGeometryLoader;
 import net.minecraftforge.client.model.geometry.SimpleUnbakedGeometry;
 import net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer;
 
-//for use none json model to item or block via json;
+//for use non-json model to item or block via json;
 public class ModelPartUnbakedGeometry extends SimpleUnbakedGeometry<ModelPartUnbakedGeometry>
 {
 	//copied from EntityModelSet;

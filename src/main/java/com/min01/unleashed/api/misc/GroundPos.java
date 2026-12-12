@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3;
 public class GroundPos
 {
 	public static final BiPredicate<BlockGetter, BlockPos> FULL_BLOCK = (level, mutablePos) -> level.getBlockState(mutablePos).isAir() || !level.getFluidState(mutablePos).isEmpty() || !level.getBlockState(mutablePos).isCollisionShapeFullBlock(level, mutablePos);
-	public static final BiPredicate<BlockGetter, BlockPos> NONE_AIR = (level, mutablePos) -> level.getBlockState(mutablePos).isAir() || level.getFluidState(mutablePos).isEmpty() || !level.getBlockState(mutablePos).isCollisionShapeFullBlock(level, mutablePos);
+	public static final BiPredicate<BlockGetter, BlockPos> FLUID = (level, mutablePos) -> level.getBlockState(mutablePos).isAir() || level.getFluidState(mutablePos).isEmpty() || !level.getBlockState(mutablePos).isCollisionShapeFullBlock(level, mutablePos);
 
 	public static BlockPos getGroundPos(BlockGetter level, Vec3 pos)
     {
@@ -24,11 +24,11 @@ public class GroundPos
 		return getPos(level, Direction.DOWN, FULL_BLOCK, x, y, z, Integer.MAX_VALUE);
     }
 	
-	//any none air block, including fluids;
+	//full collision block or fluid;
 	public static BlockPos getSurfacePos(BlockGetter level, double x, double y, double z)
     {
 		//1 block above;
-		return getPos(level, Direction.DOWN, NONE_AIR, x, y, z, Integer.MAX_VALUE);
+		return getPos(level, Direction.DOWN, FLUID, x, y, z, Integer.MAX_VALUE);
     }
 	
 	//upward direction;

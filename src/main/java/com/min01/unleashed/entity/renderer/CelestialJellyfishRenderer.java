@@ -13,18 +13,15 @@ import com.min01.unleashed.entity.renderer.layer.CelestialJellyfishLayer;
 import com.min01.unleashed.shader.ExtendedPostChain;
 import com.min01.unleashed.shader.UnleashedShaders;
 import com.min01.unleashed.util.UnleashedClientUtil;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.renderer.EffectInstance;
-import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -32,6 +29,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEntity, HierarchicalModel<CelestialJellyfishEntity>>
@@ -100,36 +98,15 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 		}
 		if(pEntity.explosionTick > 0)
 		{
+	        Vec3 color = Vec3.fromRGB24(8364799);
 			int tick = 10 - pEntity.explosionTick;
-	        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-
 			float offset = pEntity.isVertical() ? 4.5F : 0.0F;
+	        float scale = 16.0F * (tick + pPartialTicks - 1.0F) / 10.0F;
+	        float alpha = 0.8F * (1.0F - (tick + pPartialTicks - 1.0F) / 10.0F);
 
 			pPoseStack.pushPose();
-			pPoseStack.translate(0, offset, 0);
-	        
-	        RenderSystem.enableBlend();
-	        RenderSystem.enableCull();
-	        RenderSystem.enableDepthTest();
-	        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
-
-	        Vec3 color = Vec3.fromRGB24(8364799);
-	        
-	        float latStep = (float) Math.PI / 20;
-	        float longStep = (float) Math.PI / 20;
-
-	        float sphereRadius = 16.0F * (tick + pPartialTicks - 1) / 10;
-	        float alpha = 0.8F * (1 - (tick + pPartialTicks - 1) / 10);
-
-	        Tesselator tess = Tesselator.getInstance();
-	        BufferBuilder buffer = tess.getBuilder();
-	        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, true, (float) color.x, (float) color.y, (float) color.z, alpha);
-	        UnleashedClientUtil.drawSphere(pPoseStack, buffer, sphereRadius, latStep, longStep, false, (float) color.x, (float) color.y, (float) color.z, alpha);
-
-	        RenderSystem.disableDepthTest();
-	        RenderSystem.disableCull();
-	        RenderSystem.disableBlend();
-
+			pPoseStack.translate(0.0F, offset, 0.0F);
+	        UnleashedClientUtil.drawBox(AABB.ofSize(Vec3.ZERO, scale, scale, scale), pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(WHITE)), (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
 	        pPoseStack.popPose();
 		}
 		if(pEntity.getEffectTick() > 0)

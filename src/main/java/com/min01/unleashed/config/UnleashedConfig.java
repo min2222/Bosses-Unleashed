@@ -32,8 +32,8 @@ public class UnleashedConfig
 	
 	//celestial jellyfish;
 	public static ForgeConfigSpec.IntValue explosionTime;
-	public static ForgeConfigSpec.IntValue phase1DealTime;
-	public static ForgeConfigSpec.IntValue phase2DealTime;
+	public static ForgeConfigSpec.IntValue phase1DamagePhase;
+	public static ForgeConfigSpec.IntValue phase2DamagePhase;
 	public static ForgeConfigSpec.IntValue phase1DashCount;
 	public static ForgeConfigSpec.IntValue phase2DashCount;
 	public static ForgeConfigSpec.IntValue cloneDashCount;
@@ -79,8 +79,8 @@ public class UnleashedConfig
         
     	config.push("Celestial Jellyfish Settings");
     	explosionTime = config.comment("min tick before jellyfish explode in final phase").defineInRange("explosionTime", 200, 1, Integer.MAX_VALUE);
-    	phase1DealTime = config.comment("max deal time (in ticks) in phase 1").defineInRange("phase1DealTime", 100, 0, Integer.MAX_VALUE);
-    	phase2DealTime = config.comment("max deal time (in ticks) in phase 2").defineInRange("phase2DealTime", 60, 0, Integer.MAX_VALUE);
+    	phase1DamagePhase = config.comment("max duration (in ticks) of damage phase in phase 1").defineInRange("phase1DamagePhase", 100, 0, Integer.MAX_VALUE);
+    	phase2DamagePhase = config.comment("max duration (in ticks) of damage phase in phase 2").defineInRange("phase2DamagePhase", 60, 0, Integer.MAX_VALUE);
     	phase1DashCount = config.comment("max dash count in phase 1").defineInRange("phase1DashCount", 3, 1, Integer.MAX_VALUE);
     	phase2DashCount = config.comment("max dash count in phase 2").defineInRange("phase2DashCount", 5, 1, Integer.MAX_VALUE);
     	cloneDashCount = config.comment("max dash count of clones in phase 2").defineInRange("cloneDashCount", 2, 1, Integer.MAX_VALUE);

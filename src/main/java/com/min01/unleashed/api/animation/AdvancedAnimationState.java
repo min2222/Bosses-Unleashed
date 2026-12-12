@@ -39,7 +39,7 @@ public class AdvancedAnimationState extends AnimationState
 		this.animatable = animatable;
 	}
 	
-	//for none entities;
+	//for non-entities;
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
 	{
 		this.stateHolder = stateHolder;
