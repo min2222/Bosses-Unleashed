@@ -1,6 +1,7 @@
 {
 	"itemGroup.unleashed": "보시즈 언리쉬드",
 	"biome.bossesunleashed.celestial_field": "천상의 필드",
+	"entity.bossesunleashed.camera_shake": "카메라 흔들림",
 	"entity.bossesunleashed.jellyfish": "해파리",
 	"entity.bossesunleashed.celestial_jellyfish": "천상의 해파리",
 	"entity.bossesunleashed.celestial_jellyfish_clone": "천상의 해파리",
@@ -13,7 +14,6 @@
 	"entity.bossesunleashed.arcana_flame_pillar": "아르카나 불기둥",
 	"entity.bossesunleashed.cultist": "광신도",
 	"entity.bossesunleashed.cultist_shaman": "광신도 주술사",
-	"entity.bossesunleashed.camera_shake": "카메라 흔들림",
 	"block.bossesunleashed.ember_altar": "잉걸불 제단",
 	"effect.bossesunleashed.curse_of_ember": "잉걸불의 저주",
 	"effect.bossesunleashed.curse_of_ember.description": "레벨이 증가할 때마다 받는 모든 화염 피해가 10% 증가합니다.",

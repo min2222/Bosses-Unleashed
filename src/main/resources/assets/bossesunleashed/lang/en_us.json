@@ -1,6 +1,7 @@
 {
 	"itemGroup.unleashed": "Bosses Unleashed",
 	"biome.bossesunleashed.celestial_field": "Celestial Field",
+	"entity.bossesunleashed.camera_shake": "Camera Shake",
 	"entity.bossesunleashed.jellyfish": "Jellyfish",
 	"entity.bossesunleashed.celestial_jellyfish": "Celestial Jellyfish",
 	"entity.bossesunleashed.celestial_jellyfish_clone": "Celestial Jellyfish",
@@ -13,7 +14,6 @@
 	"entity.bossesunleashed.arcana_flame_pillar": "Arcana Flame Pillar",
 	"entity.bossesunleashed.cultist": "Cultist",
 	"entity.bossesunleashed.cultist_shaman": "Cultist Shaman",
-	"entity.bossesunleashed.camera_shake": "Camera Shake",
 	"block.bossesunleashed.ember_altar": "Ember Altar",
 	"effect.bossesunleashed.curse_of_ember": "Curse of Ember",
 	"effect.bossesunleashed.curse_of_ember.description": "Increases all Fire Damage taken by 10% with each level.",

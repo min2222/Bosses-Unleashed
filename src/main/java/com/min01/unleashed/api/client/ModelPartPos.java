@@ -32,9 +32,9 @@ public class ModelPartPos
 	}
 	
 	@OnlyIn(Dist.CLIENT)
-	public void setPos(LivingEntity entity, ModelPart root, String name, String[] partName)
+	public void setPos(LivingEntity entity, ModelPart root, String name, String[] partName, float yBodyRot)
 	{
-		this.setPos(entity, root, name, partName, entity.yBodyRot, 0.0F, 0.0F, 0.0F);
+		this.setPos(entity, root, name, partName, yBodyRot, 0.0F, 0.0F, 0.0F);
 	}
 	
 	@OnlyIn(Dist.CLIENT)
