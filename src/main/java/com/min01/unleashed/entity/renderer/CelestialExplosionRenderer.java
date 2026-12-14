@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialExplosionRenderer extends EntityRenderer<CelestialExplosionEntity>
@@ -31,7 +30,7 @@ public class CelestialExplosionRenderer extends EntityRenderer<CelestialExplosio
         float alpha = 0.8F * (1.0F - (pEntity.tickCount + pPartialTick - 1.0F) / 30.0F);
 
 		pPoseStack.pushPose();
-        UnleashedClientUtil.drawBox(AABB.ofSize(Vec3.ZERO, scale, scale, scale), pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(WHITE)), (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
+        UnleashedClientUtil.drawSphere(pPoseStack, pBuffer.getBuffer(RenderType.eyes(WHITE)), scale, (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
         pPoseStack.popPose();
 	}
 

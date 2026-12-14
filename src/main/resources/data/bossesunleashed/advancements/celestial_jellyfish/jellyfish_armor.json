@@ -1,0 +1,53 @@
+{
+	"parent": "bossesunleashed:celestial_jellyfish/kill_jellyfish",
+	"criteria": {
+		"jellyfish_armor": {
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"bossesunleashed:celestial_jellyfish_mask"
+						]
+					},
+					{
+						"items": [
+							"bossesunleashed:celestial_jellyfish_chestplate"
+						]
+					},
+					{
+						"items": [
+							"bossesunleashed:celestial_jellyfish_leggings"
+						]
+					},
+					{
+						"items": [
+							"bossesunleashed:celestial_jellyfish_boots"
+						]
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.jellyfish_armor.description"
+		},
+		"frame": "challenge",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:celestial_jellyfish_chestplate"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.jellyfish_armor.title"
+		}
+	},
+	"requirements": [
+		[
+			"jellyfish_armor"
+		]
+	],
+	"sends_telemetry_event": true
+}

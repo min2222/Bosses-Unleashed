@@ -2,6 +2,7 @@ package com.min01.unleashed.entity.projectile;
 
 import java.util.List;
 
+import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -76,10 +77,13 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 	
 	public void explode(HitResult pResult)
 	{
+		CameraShakeEntity.cameraShake(this.level, pResult.getLocation(), 10.0F, 0.07F, 0, 10);
+		
 		if(pResult instanceof EntityHitResult entityHit && !this.canHit(entityHit.getEntity()))
 		{
 			return;
 		}
+		
 		if(this.spawnPillar())
 		{
 			ArcanaFlamePillarEntity pillar = new ArcanaFlamePillarEntity(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), this.level);

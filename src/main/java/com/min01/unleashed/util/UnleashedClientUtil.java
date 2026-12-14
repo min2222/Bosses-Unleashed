@@ -1,76 +1,67 @@
 package com.min01.unleashed.util;
 
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.util.Mth;
 
 public class UnleashedClientUtil
 {
-    public static void drawBox(AABB boundingBox, PoseStack poseStack, VertexConsumer consumer, float red, float green, float blue, float alpha, int light) 
+	//https://www.songho.ca/opengl/gl_sphere.html#sphere
+    public static void drawSphere(PoseStack poseStack, VertexConsumer consumer, float radius, float red, float green, float blue, float alpha, int light) 
     {
     	PoseStack.Pose pose = poseStack.last();
+        Matrix3f matrix3f = pose.normal();
         Matrix4f matrix4f = pose.pose();
-        //10 / 16 (block size) = 0.625;
-        float maxX = (float) boundingBox.maxX * 0.625F;
-        float minX = (float) boundingBox.minX * 0.625F;
-        float maxY = (float) boundingBox.maxY * 0.625F;
-        float minY = (float) boundingBox.minY * 0.625F;
-        float maxZ = (float) boundingBox.maxZ * 0.625F;
-        float minZ = (float) boundingBox.minZ * 0.625F;
-
-        float maxU = maxZ - minZ;
-        float maxV = maxY - minY;
-        float minU = minZ - maxZ;
-        float minV = minY - maxY;
         
-        //X+
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(1.0F, 0.0F, 0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.maxY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(1.0F, 0.0F, 0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.maxY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(1.0F, 0.0F, 0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(1.0F, 0.0F, 0F).endVertex();
+        poseStack.pushPose();
+		
+		int sectorCount = (int) (36 * radius);
+		int stackCount = sectorCount / 2;
 
-        //X-
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(-1.0F, 0.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.maxY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(-1.0F, 0.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.maxY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(-1.0F, 0.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.minY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(-1.0F, 0.0F, 0.0F).endVertex();
-
-        maxU = maxX - minX;
-        maxV = maxY - minY;
-        minU = minX - maxX;
-        minV = minY - maxY;
+		float lengthInv = 1.0F / radius;
         
-        //Z-
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.minY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, -1.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.maxY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, -1.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.maxY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, -1.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, -1.0F).endVertex();
+		float sectorStep = Mth.TWO_PI / sectorCount;
+		float stackStep = Mth.PI / stackCount;
 
-        //Z+
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, 1.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.maxY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, 1.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.maxY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, 1.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 0.0F, 1.0F).endVertex();
+		for(int i = 0; i < stackCount; ++i)
+		{
+		    float stackAngle1 = Mth.HALF_PI - i * stackStep;
+		    float stackAngle2 = Mth.HALF_PI - (i + 1) * stackStep;
+		    
+		    float xy1 = radius * Mth.cos(stackAngle1);
+		    float xy2 = radius * Mth.cos(stackAngle2);
+		    
+		    float z1 = radius * Mth.sin(stackAngle1);
+		    float z2 = radius * Mth.sin(stackAngle2);
 
-        maxU = maxZ - minZ;
-        maxV = maxX - minX;
-        minU = minZ - maxZ;
-        minV = minX - maxX;
-        
-        //Y+
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.maxY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.maxY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.maxY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.maxY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, 1.0F, 0.0F).endVertex();
+		    for(int j = 0; j < sectorCount; ++j)
+		    {
+		        float sectorAngle1 = j * sectorStep;
+		        float sectorAngle2 = (j + 1) * sectorStep;
 
-        //Y-
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, -1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.minX, (float) boundingBox.minY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, -1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.minZ).color(red, green, blue, alpha).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, -1.0F, 0.0F).endVertex();
-        consumer.vertex(matrix4f, (float) boundingBox.maxX, (float) boundingBox.minY, (float) boundingBox.maxZ).color(red, green, blue, alpha).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(0.0F, -1.0F, 0.0F).endVertex();
+		        float x1 = Mth.cos(sectorAngle1);
+		        float x2 = Mth.cos(sectorAngle2);
+		        
+		        float y1 = Mth.sin(sectorAngle1);
+		        float y2 = Mth.sin(sectorAngle2);
+		        
+		        float u1 = (float) j / sectorCount;
+		        float u2 = (float) (j + 1) / sectorCount;
+		        
+		        float v1 = (float) i / stackCount;
+		        float v2 = (float) (i + 1) / stackCount;
+		        
+		        consumer.vertex(matrix4f, xy1 * x1, xy1 * y1, z1).color(red, green, blue, alpha).uv(u1, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, xy1 * x1 * lengthInv, xy1 * y1 * lengthInv, z1 * lengthInv).endVertex();
+		        consumer.vertex(matrix4f, xy2 * x1, xy2 * y1, z2).color(red, green, blue, alpha).uv(u1, v2).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, xy2 * x1 * lengthInv, xy2 * y1 * lengthInv, z2 * lengthInv).endVertex();
+		        consumer.vertex(matrix4f, xy2 * x2, xy2 * y2, z2).color(red, green, blue, alpha).uv(u2, v2).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, xy2 * x2 * lengthInv, xy2 * y2 * lengthInv, z2 * lengthInv).endVertex();
+		        consumer.vertex(matrix4f, xy1 * x2, xy1 * y2, z1).color(red, green, blue, alpha).uv(u2, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(matrix3f, xy1 * x2 * lengthInv, xy1 * y2 * lengthInv, z1 * lengthInv).endVertex();
+		    }
+		}
+        poseStack.popPose();
     }
 }

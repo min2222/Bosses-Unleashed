@@ -21,8 +21,6 @@ import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
-import com.min01.unleashed.entity.ai.goal.NoxFireballGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
 import com.min01.unleashed.entity.ai.goal.NoxTornadoGoal;
@@ -41,7 +39,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -103,8 +100,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
         		.add(Attributes.MAX_HEALTH, 450.0F)
         		.add(Attributes.ATTACK_DAMAGE, 10.0F)
         		.add(Attributes.FOLLOW_RANGE, 150.0F)
-        		.add(Attributes.ARMOR, 20.0F)
-        		.add(Attributes.ARMOR_TOUGHNESS, 20.0F)
+        		.add(Attributes.ARMOR, 10.0F)
+        		.add(Attributes.ARMOR_TOUGHNESS, 10.0F)
         		.add(Attributes.KNOCKBACK_RESISTANCE, 1.0F)
     			.add(Attributes.MOVEMENT_SPEED, 0.36F);
     }
@@ -123,8 +120,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
     	this.goalSelector.addGoal(0, new NoxSmashGoal(this));
-    	this.goalSelector.addGoal(0, new NoxFireballGoal(this));
-    	this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxFireballGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
     	this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
@@ -481,73 +478,5 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     public int getPhase()
     {
     	return this.entityData.get(PHASE);
-    }
-    
-    public static enum SwingType
-    {
-    	SINGLE(30, 15, 30, 1, new int[][] {{14, 2}}),
-    	COMBO2(80, 15, 30, 2, new int[][] {{16, 2}, {60, 2}}),
-    	COMBO3(80, 15, 20, 3, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
-    	COMBO4(100, 15, 20, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
-    	
-    	private final int duration;
-    	private final int interval;
-    	private final int weight;
-    	private final int animationState;
-    	private final int[][] tick;
-    	
-    	private SwingType(int duration, int interval, int weight, int animationState, int[][] tick)
-    	{
-    		this.duration = duration;
-    		this.interval = interval;
-    		this.weight = weight;
-    		this.animationState = animationState;
-    		this.tick = tick;
-		}
-    	
-    	public int getDuration() 
-    	{
-			return this.duration;
-		}
-    	
-    	public int getInterval()
-    	{
-    		return this.interval;
-    	}
-    	
-    	public int getAnimationState()
-    	{
-    		return this.animationState;
-    	}
-    	
-    	public int[][] getTick()
-    	{
-    		return this.tick;
-    	}
-    	
-    	//https://stackoverflow.com/questions/11250154/choosing-an-element-from-at-random-from-an-array-with-specific-probabilities-per
-    	public static SwingType getRandom(NoxEntity nox)
-    	{
-    		RandomSource random = nox.getRandom();
-    	    int totalWeight = 0;
-    	    for(SwingType type : SwingType.values())
-    	    {
-    	    	totalWeight += type.weight;
-    	    }
-    	    int index = random.nextInt(totalWeight);
-    	    for(SwingType type : SwingType.values())
-    	    {
-    	    	if(type == COMBO4 && nox.getPhase() < 1)
-    	    	{
-    	    		continue;
-    	    	}
-    	    	if(index < type.weight)
-    	    	{
-    	    		return type;
-    	    	}
-    	    	index -= type.weight;
-    	    }
-    		return SINGLE;
-    	}
     }
 }

@@ -1,0 +1,32 @@
+{
+	"parent": "bossesunleashed:nox/kill_nox",
+	"criteria": {
+		"destroyer": {
+			"conditions": {
+				"recipe_id": "bossesunleashed:destroyer"
+			},
+			"trigger": "minecraft:recipe_crafted"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.destroyer.description"
+		},
+		"frame": "challenge",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:destroyer"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.destroyer.title"
+		}
+	},
+	"requirements": [
+		[
+			"destroyer"
+		]
+	],
+	"sends_telemetry_event": true
+}

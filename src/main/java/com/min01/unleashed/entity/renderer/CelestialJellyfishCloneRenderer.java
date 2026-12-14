@@ -26,7 +26,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class CelestialJellyfishCloneRenderer extends MobRenderer<CelestialJellyfishCloneEntity, CelestialJellyfishCloneModel>
@@ -70,7 +69,7 @@ public class CelestialJellyfishCloneRenderer extends MobRenderer<CelestialJellyf
 
 			pPoseStack.pushPose();
 			pPoseStack.translate(0.0F, offset, 0.0F);
-	        UnleashedClientUtil.drawBox(AABB.ofSize(Vec3.ZERO, scale, scale, scale), pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(WHITE)), (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
+	        UnleashedClientUtil.drawSphere(pPoseStack, pBuffer.getBuffer(RenderType.eyes(WHITE)), scale, (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
 	        pPoseStack.popPose();
 		}
 		if(pEntity.getEffectTick() > 0)

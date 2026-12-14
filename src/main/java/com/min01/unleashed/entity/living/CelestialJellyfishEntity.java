@@ -2,6 +2,8 @@ package com.min01.unleashed.entity.living;
 
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.min01.unleashed.api.ai.navigation.NoSpinFlyingPathNavigation;
 import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.api.client.gui.BossBar;
@@ -89,6 +91,10 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 	public final AnimationState swimAnimationState = new AnimationState();
 	public final ExtendedBossEvent bossEvent;
 	
+	//same logic with EnderDragon;
+	@Nullable
+	private Player unlimitedLastHurtByPlayer = null;
+	
 	public CelestialJellyfishEntity(EntityType<? extends AbstractAnimatableMonster> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
@@ -174,8 +180,8 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		this.noPhysics = false;
 
 		//FIXME
-		//sometimes happen due to target lose;
-		if(!this.isVertical() && this.isDamagePhase() && this.getAnimationState() == 0 && this.getTeleportPos().equals(Vec3.ZERO))
+		//lost target while goal is running causing them stuck in damage phase since goal isn't persistent through reload;
+		if(!this.hasValidTarget() && this.isDamagePhase())
 		{
 			this.setDamagePhase(false);
 		}
@@ -263,6 +269,10 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			//death tick + teleport tick (32);
     			this.setAnimationTick(UnleashedConfig.explosionTime.get() + 32);
     			this.setVertical(true);
+    			if(this.lastHurtByPlayer != null)
+    			{
+    				this.unlimitedLastHurtByPlayer = this.lastHurtByPlayer;
+    			}
     		}
         	
         	//dash;
@@ -326,6 +336,11 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 			{
 				//manual drop;
 				this.dropAllDeathLoot(this.damageSources().generic());
+				if(this.unlimitedLastHurtByPlayer instanceof ServerPlayer serverPlayer && !serverPlayer.isRemoved())
+				{
+					//manual trigger;
+					CommonUtil.awardAdvancement(serverPlayer, "bossesunleashed:celestial_jellyfish/kill_a_jellyfish");
+				}
 			}
 			this.spawnWormhole();
 			this.setHealth(0.0F);

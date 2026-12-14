@@ -1,0 +1,32 @@
+{
+	"parent": "bossesunleashed:celestial_jellyfish/kill_jellyfish",
+	"criteria": {
+		"jellyfish_umbrella": {
+			"conditions": {
+				"recipe_id": "bossesunleashed:celestial_jellyfish_umbrella"
+			},
+			"trigger": "minecraft:recipe_crafted"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.jellyfish_umbrella.description"
+		},
+		"frame": "challenge",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:celestial_jellyfish_umbrella"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.jellyfish_umbrella.title"
+		}
+	},
+	"requirements": [
+		[
+			"jellyfish_umbrella"
+		]
+	],
+	"sends_telemetry_event": true
+}

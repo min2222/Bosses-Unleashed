@@ -1,0 +1,38 @@
+{
+	"parent": "bossesunleashed:nox/enter_the_church",
+	"criteria": {
+		"obtain_mask": {
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"bossesunleashed:mask_of_blasphemy"
+						]
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.obtain_mask.description"
+		},
+		"frame": "task",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:mask_of_blasphemy"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.obtain_mask.title"
+		}
+	},
+	"requirements": [
+		[
+			"obtain_mask"
+		]
+	],
+	"sends_telemetry_event": true
+}

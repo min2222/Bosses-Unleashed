@@ -7,9 +7,9 @@ import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.NoxEntity;
-import com.min01.unleashed.entity.living.NoxEntity.SwingType;
 import com.min01.unleashed.sound.UnleashedSounds;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.AABB;
@@ -99,4 +99,72 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	{
 		return this.type.getInterval();
 	}
+
+    public static enum SwingType
+    {
+    	SINGLE(30, 15, 30, 1, new int[][] {{14, 2}}),
+    	COMBO2(80, 15, 30, 2, new int[][] {{16, 2}, {60, 2}}),
+    	COMBO3(80, 15, 20, 3, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
+    	COMBO4(100, 15, 20, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
+    	
+    	private final int duration;
+    	private final int interval;
+    	private final int weight;
+    	private final int animationState;
+    	private final int[][] tick;
+    	
+    	private SwingType(int duration, int interval, int weight, int animationState, int[][] tick)
+    	{
+    		this.duration = duration;
+    		this.interval = interval;
+    		this.weight = weight;
+    		this.animationState = animationState;
+    		this.tick = tick;
+		}
+    	
+    	public int getDuration() 
+    	{
+			return this.duration;
+		}
+    	
+    	public int getInterval()
+    	{
+    		return this.interval;
+    	}
+    	
+    	public int getAnimationState()
+    	{
+    		return this.animationState;
+    	}
+    	
+    	public int[][] getTick()
+    	{
+    		return this.tick;
+    	}
+    	
+    	//https://stackoverflow.com/questions/11250154/choosing-an-element-from-at-random-from-an-array-with-specific-probabilities-per
+    	public static SwingType getRandom(NoxEntity nox)
+    	{
+    		RandomSource random = nox.getRandom();
+    	    int totalWeight = 0;
+    	    for(SwingType type : SwingType.values())
+    	    {
+    	    	totalWeight += type.weight;
+    	    }
+    	    int index = random.nextInt(totalWeight);
+    	    for(SwingType type : SwingType.values())
+    	    {
+    	    	if(type == COMBO4 && nox.getPhase() < 1)
+    	    	{
+    	    		continue;
+    	    	}
+    	    	if(index < type.weight)
+    	    	{
+    	    		return type;
+    	    	}
+    	    	index -= type.weight;
+    	    }
+    		return SINGLE;
+    	}
+    }
 }

@@ -1,0 +1,36 @@
+{
+	"parent": "bossesunleashed:celestial_jellyfish/kill_jellyfish",
+	"criteria": {
+		"eat_jelly": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": [
+						"bossesunleashed:celestial_jelly"
+					]
+				}
+			}
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.eat_jelly.description"
+		},
+		"frame": "task",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:celestial_jelly"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.eat_jelly.title"
+		}
+	},
+	"requirements": [
+		[
+			"eat_jelly"
+		]
+	],
+	"sends_telemetry_event": true
+}

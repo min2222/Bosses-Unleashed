@@ -1,0 +1,51 @@
+{
+	"parent": "bossesunleashed:nox/obtain_mask",
+	"criteria": {
+		"offer_mask": {
+			"conditions": {
+				"location": [
+					{
+						"condition": "minecraft:location_check",
+						"predicate": {
+							"block": {
+								"blocks": [
+									"bossesunleashed:ember_altar"
+								]
+							}
+						}
+					},
+					{
+						"condition": "minecraft:match_tool",
+						"predicate": {
+							"items": [
+								"bossesunleashed:mask_of_blasphemy"
+							]
+						}
+					}
+				]
+			},
+			"trigger": "minecraft:item_used_on_block"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.offer_mask.description"
+		},
+		"frame": "task",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:ember_altar"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.offer_mask.title"
+		}
+	},
+	"requirements": [
+		[
+			"offer_mask"
+		]
+	],
+	"sends_telemetry_event": true
+}

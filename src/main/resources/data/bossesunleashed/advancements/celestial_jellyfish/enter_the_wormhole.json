@@ -1,0 +1,32 @@
+{
+	"parent": "bossesunleashed:root",
+	"criteria": {
+		"entered_wormhole": {
+			"trigger": "minecraft:changed_dimension",
+			"conditions": {
+				"to": "bossesunleashed:celestial_field"
+			}
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.enter_the_wormhole.description"
+		},
+		"frame": "task",
+		"hidden": false,
+		"icon": {
+			"item": "minecraft:end_stone"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.enter_the_wormhole.title"
+		}
+	},
+	"requirements": [
+		[
+			"entered_wormhole"
+		]
+	],
+	"sends_telemetry_event": true
+}

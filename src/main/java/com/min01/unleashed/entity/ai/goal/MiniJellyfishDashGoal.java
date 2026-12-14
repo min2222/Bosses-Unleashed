@@ -29,11 +29,10 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 			Vec3 start = this.mob.position();
 			Vec3 end = target.position().add(0.0F, target.getBbHeight() / 2.0F, 0.0F);
 			
-			//basically behind of target;
+			//behind of target;
 			Vec2 rotation = CommonUtil.lookAt(start, end);
 			Vec3 view = CommonUtil.getViewVector(end, rotation.x, rotation.y, UnleashedConfig.miniJellyfishDashDist.get());
 			
-			//FIXME;
 			double speed = CommonUtil.getSpeedToward(this.mob, start, view);
 			Vec3 motion = CommonUtil.getVectorToward(start, view, Math.min(speed, UnleashedConfig.miniJellyfishDashDist.get()));
 			

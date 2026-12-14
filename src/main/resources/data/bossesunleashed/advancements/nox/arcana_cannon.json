@@ -1,0 +1,32 @@
+{
+	"parent": "bossesunleashed:nox/kill_nox",
+	"criteria": {
+		"arcana_cannon": {
+			"conditions": {
+				"recipe_id": "bossesunleashed:arcana_cannon"
+			},
+			"trigger": "minecraft:recipe_crafted"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.arcana_cannon.description"
+		},
+		"frame": "challenge",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:arcana_cannon"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.arcana_cannon.title"
+		}
+	},
+	"requirements": [
+		[
+			"arcana_cannon"
+		]
+	],
+	"sends_telemetry_event": true
+}

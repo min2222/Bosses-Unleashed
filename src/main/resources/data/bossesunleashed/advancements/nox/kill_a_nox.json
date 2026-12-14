@@ -1,0 +1,40 @@
+{
+	"parent": "bossesunleashed:nox/offer_mask",
+	"criteria": {
+		"kill_a_nox": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": [
+					{
+						"condition": "minecraft:entity_properties",
+						"entity": "this",
+						"predicate": {
+							"type": "bossesunleashed:nox"
+						}
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.kill_a_nox.description"
+		},
+		"frame": "challenge",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:dark_matter"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.kill_a_nox.title"
+		}
+	},
+	"requirements": [
+		[
+			"kill_a_nox"
+		]
+	],
+	"sends_telemetry_event": true
+}

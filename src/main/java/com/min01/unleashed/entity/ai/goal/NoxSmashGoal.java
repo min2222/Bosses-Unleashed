@@ -4,6 +4,7 @@ import java.util.EnumSet;
 import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.NoxEntity;
@@ -68,8 +69,6 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public void run()
 	{
-		this.mob.playSound(UnleashedSounds.NOX_SMASH.get(), 5.0F, 1.0F);
-
 		Vec3 pos = this.mob.getModelPartPos().getPos("eye");
 		AABB aabb = AABB.ofSize(pos, 4.0F, 2.5F, 4.0F);
 		//debug;
@@ -84,6 +83,8 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 			}
 		});
 		
+		CameraShakeEntity.cameraShake(this.mob.level, pos, 10.0F, 0.07F, 0, 10);
+		this.mob.playSound(UnleashedSounds.NOX_SMASH.get(), 5.0F, 1.0F);
 		this.mob.level.broadcastEntityEvent(this.mob, (byte) 98);
 	}
 

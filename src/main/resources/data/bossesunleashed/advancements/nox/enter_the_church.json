@@ -1,0 +1,42 @@
+{
+	"parent": "bossesunleashed:root",
+	"criteria": {
+		"entered_church": {
+			"conditions": {
+				"player": [
+					{
+						"condition": "minecraft:entity_properties",
+						"entity": "this",
+						"predicate": {
+							"location": {
+								"structure": "bossesunleashed:church"
+							}
+						}
+					}
+				]
+			},
+			"trigger": "minecraft:location"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.enter_the_church.description"
+		},
+		"frame": "task",
+		"hidden": false,
+		"icon": {
+			"item": "minecraft:calcite"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.enter_the_church.title"
+		}
+	},
+	"requirements": [
+		[
+			"entered_church"
+		]
+	],
+	"sends_telemetry_event": true
+}

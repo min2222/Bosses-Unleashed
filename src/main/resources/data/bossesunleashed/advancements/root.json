@@ -1,0 +1,29 @@
+{
+	"criteria": {
+		"bosses_unleashed": {
+			"trigger": "minecraft:tick"
+		}
+	},
+	"display": {
+		"announce_to_chat": false,
+		"background": "minecraft:textures/block/obsidian.png",
+		"description": {
+			"translate": "advancements.bossesunleashed.root.description"
+		},
+		"frame": "task",
+		"hidden": false,
+		"icon": {
+			"item": "minecraft:netherite_sword"
+		},
+		"show_toast": false,
+		"title": {
+			"translate": "advancements.bossesunleashed.root.title"
+		}
+	},
+	"requirements": [
+		[
+			"bosses_unleashed"
+		]
+	],
+	"sends_telemetry_event": true
+}

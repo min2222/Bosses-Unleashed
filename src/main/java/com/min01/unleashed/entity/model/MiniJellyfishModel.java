@@ -16,6 +16,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.util.Mth;
 
 public class MiniJellyfishModel extends HierarchicalModel<MiniJellyfishEntity>
 {
@@ -48,7 +49,13 @@ public class MiniJellyfishModel extends HierarchicalModel<MiniJellyfishEntity>
 	public void setupAnim(MiniJellyfishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		ClientUtil.animateHead(this.jellyfish, netHeadYaw, headPitch + 90.0F);
+
+		float xRot = Mth.lerp(entity.getAnimationTick() / 10.0F, 0.0F, 90.0F);
+		if(entity.getAnimationTick() > 10)
+		{
+			xRot = Mth.lerp((20 - entity.getAnimationTick()) / 10.0F, 0.0F, 90.0F);
+		}
+		ClientUtil.animateHead(this.jellyfish, netHeadYaw, headPitch + xRot);
 		this.animate(entity.swimAnimationState, JellyfishAnimation.SWIM, ageInTicks);
 	}
 	

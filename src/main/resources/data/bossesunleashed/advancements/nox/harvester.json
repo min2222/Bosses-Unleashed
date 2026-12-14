@@ -1,0 +1,32 @@
+{
+	"parent": "bossesunleashed:nox/kill_nox",
+	"criteria": {
+		"harvester": {
+			"conditions": {
+				"recipe_id": "bossesunleashed:harvester"
+			},
+			"trigger": "minecraft:recipe_crafted"
+		}
+	},
+	"display": {
+		"announce_to_chat": true,
+		"description": {
+			"translate": "advancements.bossesunleashed.harvester.description"
+		},
+		"frame": "challenge",
+		"hidden": false,
+		"icon": {
+			"item": "bossesunleashed:harvester"
+		},
+		"show_toast": true,
+		"title": {
+			"translate": "advancements.bossesunleashed.harvester.title"
+		}
+	},
+	"requirements": [
+		[
+			"harvester"
+		]
+	],
+	"sends_telemetry_event": true
+}
