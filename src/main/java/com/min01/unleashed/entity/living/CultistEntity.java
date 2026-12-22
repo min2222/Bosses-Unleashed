@@ -4,6 +4,7 @@ import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.tags.UnleashedBlockTags;
@@ -79,7 +80,7 @@ public class CultistEntity extends AbstractAnimatableMonster
     protected void tickDeath() 
     {
     	++this.deathTime;
-    	if(this.deathTime >= this.convertToTick(3.0F) && !this.level.isClientSide && !this.isRemoved())
+    	if(this.deathTime >= CommonUtil.convertToTick(3.0F) && !this.level.isClientSide && !this.isRemoved())
     	{
     		this.level.broadcastEntityEvent(this, (byte) 60);
     		this.remove(Entity.RemovalReason.KILLED);

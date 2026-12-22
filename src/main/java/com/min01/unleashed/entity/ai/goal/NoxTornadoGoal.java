@@ -1,6 +1,7 @@
 package com.min01.unleashed.entity.ai.goal;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.NoxEntity;
 
 public class NoxTornadoGoal extends AbstractAnimationGoal<NoxEntity>
@@ -26,7 +27,7 @@ public class NoxTornadoGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public int getDuration() 
 	{
-		return this.convertToTick(0.8F);
+		return CommonUtil.convertToTick(0.8F);
 	}
 
 	@Override

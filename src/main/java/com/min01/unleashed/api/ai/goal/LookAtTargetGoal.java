@@ -2,12 +2,12 @@ package com.min01.unleashed.api.ai.goal;
 
 import java.util.EnumSet;
 
-import com.min01.unleashed.api.entity.animatable.IAnimatable;
+import com.min01.unleashed.api.entity.animatable.IAnimatableEntity;
 
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-public class LookAtTargetGoal<T extends Mob & IAnimatable> extends Goal
+public class LookAtTargetGoal<T extends Mob & IAnimatableEntity> extends Goal
 {
 	protected final T mob;
 	

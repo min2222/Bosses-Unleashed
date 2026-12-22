@@ -41,14 +41,14 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	{
 		super.tick();
 		CommonUtil.syncBodyToHead(this.mob);
-		if(this.getPassedTick() < this.convertToTick(0.5F))
+		if(this.getPassedTick() < CommonUtil.convertToTick(0.5F))
 		{
 			if(this.mob.getTarget() != null)
 			{
 				this.mob.lookAtTarget();
 			}
 		}
-		if(this.getPassedTick() == this.convertToTick(0.2F))
+		if(this.getPassedTick() == CommonUtil.convertToTick(0.2F))
 		{
 			double speed = 0.5F;
 			if(this.mob.getTarget() != null)
@@ -69,7 +69,7 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public void run()
 	{
-		Vec3 pos = this.mob.getModelPartPos().getPos("eye");
+		Vec3 pos = this.mob.getWeaponPos();
 		AABB aabb = AABB.ofSize(pos, 4.0F, 2.5F, 4.0F);
 		//debug;
 		//CommonUtil.spawnDebugParticle(this.mob.level, aabb);
@@ -91,13 +91,13 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public int getDuration()
 	{
-		return this.convertToTick(1.875F);
+		return CommonUtil.convertToTick(1.875F);
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return this.convertToTick(0.7F);
+		return CommonUtil.convertToTick(0.7F);
 	}
 
 	@Override

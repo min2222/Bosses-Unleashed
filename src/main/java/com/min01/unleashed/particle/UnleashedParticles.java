@@ -33,4 +33,5 @@ public class UnleashedParticles
         }
     });
 	public static final RegistryObject<SimpleParticleType> SHOCKWAVE = PARTICLES.register("shockwave", () -> new SimpleParticleType(false));
+	public static final RegistryObject<SimpleParticleType> CRACK = PARTICLES.register("crack", () -> new SimpleParticleType(false));
 }

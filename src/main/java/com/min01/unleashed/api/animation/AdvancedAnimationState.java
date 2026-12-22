@@ -1,7 +1,6 @@
 package com.min01.unleashed.api.animation;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.entity.animatable.IAnimatable;
 
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.world.entity.AnimationState;
@@ -39,7 +38,6 @@ public class AdvancedAnimationState extends AnimationState
 		this.animatable = animatable;
 	}
 	
-	//for non-entities;
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
 	{
 		this.stateHolder = stateHolder;

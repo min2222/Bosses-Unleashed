@@ -4,6 +4,7 @@ import java.util.EnumSet;
 import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.NoxEntity;
@@ -17,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 {
-	public SwingType type = SwingType.SINGLE;
+	protected SwingType type = SwingType.SINGLE;
 	
 	public NoxSwingGoal(NoxEntity mob)
 	{
@@ -29,7 +30,8 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	public void start() 
 	{
 		//before getDuration is called;
-		this.type = SwingType.getRandom(this.mob);
+		//this.type = SwingType.getRandom(this.mob);
+		this.type = SwingType.COMBO4;
 		super.start();
 		this.mob.setAnimationState(this.type.getAnimationState());
 	}
@@ -44,6 +46,9 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	public void tick()
 	{
 		int passedTick = this.getPassedTick();
+		Vec3 pos = this.mob.getWeaponPos();
+		AABB aabb = AABB.ofSize(pos, 3.0F, 2.0F, 3.0F);
+		
 		for(int[] hit : this.type.getTick())
 		{
 			int startTick = hit[0];
@@ -67,17 +72,21 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 			}
 			if(passedTick >= startTick && passedTick <= startTick + duration)
 			{
-				Vec3 pos = this.mob.getModelPartPos().getPos("eye");
-				AABB aabb = AABB.ofSize(pos, 3.0F, 3.0F, 3.0F);
 				//debug;
 				//CommonUtil.spawnDebugParticle(this.mob.level, aabb);
-				
 				List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this.mob && !t.isAlliedTo(this.mob));
 				list.forEach(t -> 
 				{
 					this.mob.doHurtTarget(t);
 				});
 			}
+		}
+		//last hit of combo 4;
+		if(this.type == SwingType.COMBO4 && passedTick == 84)
+		{
+			CameraShakeEntity.cameraShake(this.mob.level, pos, 10.0F, 0.07F, 0, 10);
+			this.mob.playSound(UnleashedSounds.NOX_SMASH.get(), 5.0F, 1.0F);
+			this.mob.level.broadcastEntityEvent(this.mob, (byte) 98);
 		}
 	}
 	
@@ -103,14 +112,15 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
     public static enum SwingType
     {
     	SINGLE(30, 15, 30, 1, new int[][] {{14, 2}}),
-    	COMBO2(80, 15, 30, 2, new int[][] {{16, 2}, {60, 2}}),
-    	COMBO3(80, 15, 20, 3, new int[][] {{14, 2}, {30, 2}, {52, 2}}),
-    	COMBO4(100, 15, 20, 4, new int[][] {{14, 2}, {30, 2}, {52, 2}, {80, 2}});
+    	COMBO2(80, 15, 30, 2, new int[][] {{17, 2}, {60, 2}}),
+    	COMBO3(80, 15, 20, 3, new int[][] {{17, 2}, {32, 2}, {54, 2}}),
+    	COMBO4(100, 15, 20, 4, new int[][] {{17, 2}, {32, 2}, {54, 2}, {82, 2}});
     	
     	private final int duration;
     	private final int interval;
     	private final int weight;
     	private final int animationState;
+    	//0 = startTick, 1 = duration;
     	private final int[][] tick;
     	
     	private SwingType(int duration, int interval, int weight, int animationState, int[][] tick)

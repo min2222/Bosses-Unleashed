@@ -1,12 +1,12 @@
 package com.min01.unleashed.api.ai.goal;
 
-import com.min01.unleashed.api.entity.animatable.IAnimatable;
+import com.min01.unleashed.api.entity.animatable.IAnimatableEntity;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends Goal
+public abstract class AbstractAnimationGoal<T extends Mob & IAnimatableEntity> extends Goal
 {
 	protected int duration;
 	protected int delay;
@@ -105,10 +105,5 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     public int getPassedTick()
     {
     	return this.getDuration() - this.mob.getAnimationTick();
-    }
-    
-    public int convertToTick(float seconds)
-    {
-    	return this.mob.convertToTick(seconds);
     }
 }

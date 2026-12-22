@@ -3,6 +3,7 @@ package com.min01.unleashed.entity.ai.goal;
 import java.util.EnumSet;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.CultistEntity;
 
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -43,7 +44,7 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 	{
 		if(this.mob.getAnimationState() == 1)
 		{
-			return this.convertToTick(1.8F);
+			return CommonUtil.convertToTick(1.8F);
 		}
 		return super.getDuration();
 	}
@@ -51,7 +52,7 @@ public class CultistMeleeAttackGoal extends AbstractAnimationGoal<CultistEntity>
 	@Override
 	public int getDelay() 
 	{
-		return this.convertToTick(0.6F);
+		return CommonUtil.convertToTick(0.6F);
 	}
 
 	@Override

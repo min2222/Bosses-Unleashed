@@ -40,7 +40,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 	public void tick()
 	{
 		super.tick();
-		if(this.getPassedTick() <= this.convertToTick(0.75F))
+		if(this.getPassedTick() <= CommonUtil.convertToTick(0.75F))
 		{
        		Vec3 pos = this.mob.getModelPartPos().getPos("groin");
        		RandomSource random = this.mob.getRandom();
@@ -77,13 +77,13 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public int getDuration() 
 	{
-		return this.convertToTick(1.75F);
+		return CommonUtil.convertToTick(1.75F);
 	}
 	
 	@Override
 	public int getDelay()
 	{
-		return this.convertToTick(1.0F);
+		return CommonUtil.convertToTick(1.0F);
 	}
 
 	@Override

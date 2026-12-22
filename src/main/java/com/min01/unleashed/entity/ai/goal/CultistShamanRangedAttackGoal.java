@@ -3,6 +3,7 @@ package com.min01.unleashed.entity.ai.goal;
 import java.util.EnumSet;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
 import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
@@ -45,6 +46,6 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 	@Override
 	public int getDelay() 
 	{
-		return this.convertToTick(0.6F);
+		return CommonUtil.convertToTick(0.6F);
 	}
 }

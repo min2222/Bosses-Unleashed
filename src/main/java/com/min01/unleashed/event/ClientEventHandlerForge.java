@@ -1,14 +1,15 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
+import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.client.gui.BossBar;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
+import com.min01.unleashed.api.event.PlayerAnimationEvent;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.util.UnleashedUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -23,8 +24,6 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandlerForge
 {
-	public static final ResourceLocation TRAIL_TEXTURE = BossesUnleashed.location("textures/particle/trail.png");
-	
     @SubscribeEvent
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) 
     {
@@ -50,6 +49,13 @@ public class ClientEventHandlerForge
     		stack.mulPose(Axis.XP.rotationDegrees(-90.0F - player.getXRot()));
     		stack.mulPose(Axis.YP.rotationDegrees((player.tickCount + partialTick) * -75.0F));
     	}
+    }
+    
+    @SubscribeEvent
+    public static void onPlayerAnimation(PlayerAnimationEvent event)
+    {
+    	Animation animation = event.getAnimation();
+    	animation.animate(event);
     }
     
     @SubscribeEvent(priority = EventPriority.HIGHEST)

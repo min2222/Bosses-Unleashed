@@ -116,6 +116,12 @@ public class CommonUtil
 		}
 	}
 	
+	//helper method for convert animation length;
+	public static int convertToTick(float seconds)
+	{
+    	return (int) Math.ceil(seconds * 20);
+	}
+	
 	public static void syncBodyToHead(LivingEntity entity)
 	{
 		entity.yBodyRot = entity.yHeadRot;

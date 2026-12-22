@@ -59,7 +59,7 @@ public class NoxFireBreathGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public int getDuration() 
 	{
-		return this.convertToTick(1.5F);
+		return CommonUtil.convertToTick(1.5F);
 	}
 	
 	@Override

@@ -27,6 +27,7 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 	public static final ResourceLocation LAYER_TEXTURE = BossesUnleashed.location("textures/entity/nox_layer.png");
 	
 	public static final String[] EYE = new String[] { "nox", "torso", "arm1", "hand1", "middle", "weapon", "eye" };
+	public static final String[] WEAPON2 = new String[] { "nox", "torso", "arm1", "hand1", "weapon2" };
 	public static final String[] GROIN = new String[] { "nox", "groin" };
 	
 	public NoxRenderer(Context pContext) 
@@ -77,6 +78,7 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 		
 		ModelPartPos modelPartPos = pEntity.getModelPartPos();
 		modelPartPos.setPos(pEntity, this, this.model.root, "eye", EYE, pPartialTicks);
+		modelPartPos.setPos(pEntity, this, this.model.root, "weapon2", WEAPON2, pPartialTicks, 0.0F, 0.0F, -2.25F);
 		modelPartPos.setPos(pEntity, this, this.model.root, "groin", GROIN, pPartialTicks);
 	}
 	

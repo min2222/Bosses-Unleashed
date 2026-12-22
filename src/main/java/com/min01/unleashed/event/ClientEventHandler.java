@@ -33,6 +33,7 @@ import com.min01.unleashed.item.model.HarvesterModel;
 import com.min01.unleashed.misc.UnleashedArmPoses;
 import com.min01.unleashed.particle.ArcanaFlameParticle;
 import com.min01.unleashed.particle.CelestialExplosionParticle;
+import com.min01.unleashed.particle.CrackParticle;
 import com.min01.unleashed.particle.DustPillarParticle;
 import com.min01.unleashed.particle.ShockwaveParticle;
 import com.min01.unleashed.particle.UnleashedParticles;
@@ -92,6 +93,7 @@ public class ClientEventHandler
 		event.registerSpriteSet(UnleashedParticles.ARCANA_FLAME.get(), ArcanaFlameParticle.Provider::new);
 		event.registerSpecial(UnleashedParticles.DUST_PILLAR.get(), new DustPillarParticle.Provider());
 		event.registerSpriteSet(UnleashedParticles.SHOCKWAVE.get(), ShockwaveParticle.Provider::new);
+		event.registerSpriteSet(UnleashedParticles.CRACK.get(), CrackParticle.Provider::new);
 	}
 	
     @SubscribeEvent
