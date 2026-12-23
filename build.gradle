@@ -154,6 +154,8 @@ dependencies {
 	runtimeOnly fg.deobf("curse.maven:jade-324717:8479276")
 	runtimeOnly fg.deobf("curse.maven:spark-361579:4738952")
 	runtimeOnly fg.deobf("curse.maven:worldedit-225608:4586218")
+	runtimeOnly fg.deobf("curse.maven:ibe-editor-256822:4994072")
+	runtimeOnly fg.deobf("curse.maven:configured-457570:5180900")
 	runtimeOnly fg.deobf("curse.maven:jei-238222:9882487")
 	runtimeOnly fg.deobf("curse.maven:mezzconfig-1689768:9527933")
     runtimeOnly fg.deobf("curse.maven:huge-structure-blocks-474114:8465155")

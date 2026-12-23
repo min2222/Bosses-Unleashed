@@ -2,8 +2,6 @@ package com.min01.unleashed.entity.living;
 
 import java.util.List;
 
-import org.joml.Quaternionf;
-
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
 import com.min01.unleashed.api.ai.navigation.NoSpinGroundPathNavigation;
@@ -20,15 +18,13 @@ import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
-import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
+import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
 import com.min01.unleashed.misc.UnleashedBossBars;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.sound.UnleashedSounds;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
@@ -52,7 +48,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IModelPartPos
@@ -117,10 +112,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     {
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
-    	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
-    	this.goalSelector.addGoal(0, new NoxSmashGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxSwingGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxSmashGoal(this));
     	//this.goalSelector.addGoal(0, new NoxFireballGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
+    	this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
     	//this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
@@ -139,22 +134,62 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 		{
 			if(this.getPhase() < 1 && this.getHealth() <= this.getMaxHealth() / 2.0F)
 			{
+				//clamp health;
 				this.setHealth(this.getMaxHealth() / 2.0F);
 				this.setAnimationState(10);
 				this.setAnimationTick(CommonUtil.convertToTick(7.0F));
 			}
 		}
-		else if(this.getAnimationTick() == 55)
+		else
 		{
-			this.setPhase(1);
-			this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0D);
+			//passed tick;
+			int tick = CommonUtil.convertToTick(7.0F) - this.getAnimationTick();
+			if(tick == CommonUtil.convertToTick(4.3F))
+			{
+				if(this.level.isClientSide)
+				{
+		       		Vec3 pos = this.modelPartPos.getPos("groin");
+					for(int i = 0; i < 30; i++)
+					{
+						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+						
+						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+						double motionY = this.random.nextDouble() * 0.3F;
+						double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+						
+						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offsetX, pos.y, pos.z + offsetZ, motionX, motionY, motionZ);
+					}
+				}
+				this.setPhase(1);
+				this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0D);
+			}
+		}
+		//breath start;
+		if(this.isAnimationPlaying(7))
+		{
+			if(this.level.isClientSide)
+			{
+	       		Vec3 pos = this.modelPartPos.getPos("breath");
+				for(int i = 0; i < 5; i++)
+				{
+					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
+					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
+					double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
+
+					Vec3 start = pos.add(offsetX, offsetY, offsetZ);
+					Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
+					
+					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
+				}
+			}
 		}
 		//breath attack;
 		if(this.isAnimationPlaying(8))
 		{
     		CommonUtil.syncBodyToHead(this);
        		Vec3 start = this.modelPartPos.getPos("groin");
-       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 1.5F, t -> t != this && !t.isAlliedTo(this), this);
+       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.5F, t -> t != this && !t.isAlliedTo(this), this);
        		rayHit.entities.forEach(t ->
        		{
        			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), 2.5F))
@@ -162,37 +197,52 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
        				t.setSecondsOnFire(2);
        			}
        		});
-       		//TODO improvement;
 			if(this.level.isClientSide)
 			{
+				float yRot = (float) Math.toRadians(-this.yBodyRot + 180.0F);
+
+				//start;
+				for(int i = 0; i < 10; i++)
+				{
+					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+					double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+
+					double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+					double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+					double motionZ = this.random.nextDouble() * 0.2F;
+					
+					Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ - 0.5F).yRot(yRot);
+					Vec3 motion = new Vec3(motionX, motionY, motionZ).yRot(yRot);
+
+					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), start.x + offset.x, start.y + offset.y, start.z + offset.z, motion.x, motion.y, motion.z);
+				}
+
 				Vec3 collidePos = rayHit.collidePos;
-				BlockHitResult blockHit = rayHit.blockHit;
-				Direction direction = blockHit.getDirection();
-				Quaternionf rotation = direction.getRotation();
-				float xRot = (float) Math.toRadians(rotation.x);
-				float yRot = (float) Math.toRadians(rotation.y);
-				float zRot = (float) Math.toRadians(rotation.z);
+				Vec3 direction = CommonUtil.getVectorToward(start, collidePos, 1.0F);
 				
-				for(int i = 0; i < 30; i++)
-				{
-					this.spawnParticleRay(start, collidePos.subtract(start).normalize(), start.distanceTo(collidePos), 0.1F, 0.25F, 0.15F);
-				}
+				float spacing = 0.5F;
 				
-				if(this.tickCount % 5 == 0)
-				{
-					for(int i = 0; i < 30; i++)
+				//ray;
+		        for(float dist = spacing; dist <= start.distanceTo(collidePos); dist += spacing)
+		        {
+		        	Vec3 pos = start.add(direction.scale(dist));
+					for(int i = 0; i < 10; i++)
 					{
-						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+						double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
 						
-						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-						double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-						
-						Vec3 motion = new Vec3(motionX, 0.0F, motionZ).zRot(zRot).yRot(yRot).xRot(xRot);
-						Vec3 offset = new Vec3(offsetX, 0, offsetZ);
-						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), collidePos.x + offset.x, collidePos.y + 0.25F + offset.y, collidePos.z + offset.z, motion.x, motion.y, motion.z);
+						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
+						double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
+						double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
+
+						Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ + 0.25F).yRot(yRot);
+						Vec3 motion = new Vec3(motionX, motionY, motionZ - 0.7F).yRot(yRot);
+			        	
+			        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);	
 					}
-				}
+		        }
 			}
 		}
     	//tornado attack;
@@ -216,19 +266,6 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				this.doHurtTarget(t);
 			});
     	}
-    }
-    
-    //https://github.com/Binaris00/ElectroblobsWizardryRedux/blob/master/common/src/main/java/com/binaris/wizardry/content/spell/abstr/RaySpell.java#L270
-    protected void spawnParticleRay(Vec3 origin, Vec3 direction, double distance, float particleSpacing, float particleJitter, float particleVelocity) 
-    {
-        Vec3 velocity = direction.scale(particleVelocity);
-        for(double d = particleSpacing; d <= distance; d += particleSpacing)
-        {
-        	double x = origin.x + d * direction.x + particleJitter * (this.level.random.nextDouble() * 2 - 1);
-        	double y = origin.y + d * direction.y + particleJitter * (this.level.random.nextDouble() * 2 - 1);
-        	double z = origin.z + d * direction.z + particleJitter * (this.level.random.nextDouble() * 2 - 1);
-        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), x, y, z, velocity.x, velocity.y, velocity.z);
-        }
     }
     
     @Override
@@ -351,6 +388,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     @Override
     public void lookAtTarget()
     {
+    	//slow rotation for breath;
 		if(this.isAnimationPlaying(8))
 		{
 			float maxRot = 1.0F;

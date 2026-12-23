@@ -42,8 +42,8 @@ public class UnleashedItems
 	public static final RegistryObject<Item> SILVER_DAGGER = ITEMS.register("silver_dagger", () -> new SwordItem(Tiers.STONE, 3, -2.0F, new Item.Properties()));
 	
 	public static final RegistryObject<Item> ARCANA_CANNON = ITEMS.register("arcana_cannon", () -> new ArcanaCannonItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
-	public static final RegistryObject<Item> HARVESTER = ITEMS.register("harvester", () -> new HarvesterItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
 	public static final RegistryObject<Item> DESTROYER = ITEMS.register("destroyer", () -> new DestroyerItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
+	public static final RegistryObject<Item> HARVESTER = ITEMS.register("harvester", () -> new HarvesterItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
 	
 	public static final RegistryObject<Item> NOX_SPAWN_EGG = registerSpawnEgg("nox_spawn_egg", () -> UnleashedEntities.NOX.get(), 0xd2bdce, 0x191718);
 	public static final RegistryObject<Item> CULTIST_SPAWN_EGG = registerSpawnEgg("cultist_spawn_egg", () -> UnleashedEntities.CULTIST.get(), 0x1d0f25, 0xff00d4);

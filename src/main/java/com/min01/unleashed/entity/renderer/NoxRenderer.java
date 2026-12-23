@@ -39,6 +39,7 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 	@Override
 	public void render(NoxEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight)
 	{
+		//spawning;
 		if(pEntity.isAnimationPlaying(-1))
 		{
 			float yBodyRot = Mth.rotLerp(pPartialTicks, pEntity.yBodyRotO, pEntity.yBodyRot);
@@ -80,6 +81,7 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 		modelPartPos.setPos(pEntity, this, this.model.root, "eye", EYE, pPartialTicks);
 		modelPartPos.setPos(pEntity, this, this.model.root, "weapon2", WEAPON2, pPartialTicks, 0.0F, 0.0F, -2.25F);
 		modelPartPos.setPos(pEntity, this, this.model.root, "groin", GROIN, pPartialTicks);
+		modelPartPos.setPos(pEntity, this, this.model.root, "breath", GROIN, pPartialTicks, 0.0F, 0.25F, -1.0F);
 	}
 	
 	@Override

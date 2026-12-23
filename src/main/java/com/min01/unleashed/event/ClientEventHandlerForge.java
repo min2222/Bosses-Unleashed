@@ -55,7 +55,7 @@ public class ClientEventHandlerForge
     public static void onPlayerAnimation(PlayerAnimationEvent event)
     {
     	Animation animation = event.getAnimation();
-    	animation.animate(event);
+    	animation.animate(event.getModel(), event.getAgeInTicks());
     }
     
     @SubscribeEvent(priority = EventPriority.HIGHEST)

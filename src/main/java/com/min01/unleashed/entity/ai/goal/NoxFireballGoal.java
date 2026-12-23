@@ -89,6 +89,6 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public int getInterval() 
 	{
-		return 400;
+		return 300;
 	}
 }

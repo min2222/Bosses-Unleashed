@@ -30,8 +30,7 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 	public void start() 
 	{
 		//before getDuration is called;
-		//this.type = SwingType.getRandom(this.mob);
-		this.type = SwingType.COMBO4;
+		this.type = SwingType.getRandom(this.mob);
 		super.start();
 		this.mob.setAnimationState(this.type.getAnimationState());
 	}

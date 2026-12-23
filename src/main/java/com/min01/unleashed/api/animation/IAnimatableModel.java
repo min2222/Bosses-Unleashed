@@ -20,6 +20,7 @@ public interface IAnimatableModel<T>
 	
 	ModelPart root();
 	
+	//ageInTicks in here is partialTick;
 	default void setupAnim(T object, float pAgeInTicks)
 	{
 		this.setupAnim(object, 0, 0, pAgeInTicks, 0, 0);

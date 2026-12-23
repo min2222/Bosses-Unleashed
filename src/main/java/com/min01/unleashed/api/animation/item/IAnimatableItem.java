@@ -1,7 +1,5 @@
 package com.min01.unleashed.api.animation.item;
 
-import com.min01.unleashed.api.animation.Animation;
-
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -22,6 +20,4 @@ public interface IAnimatableItem
 	{
 		return false;
 	}
-	
-	Animation getAnimation();
 }

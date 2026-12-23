@@ -1,20 +1,22 @@
 package com.min01.unleashed.item;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.min01.unleashed.animation.DestroyerItemAnimation;
-import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
+import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.item.animation.DestroyerPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -24,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 
@@ -46,10 +49,30 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
 		if(!PlayerAnimator.isAnimationPlaying(pPlayer))
 		{
-			PlayerAnimator.play(pPlayer, 1, CommonUtil.convertToTick(1.5F));
+			ItemAnimator.play(pPlayer, stack, 1, CommonUtil.convertToTick(1.5F));
 			pPlayer.getCooldowns().addCooldown(this, 10);
 		}
 		return InteractionResultHolder.consume(stack);
+	}
+	
+	@Override
+	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
+	{
+		ItemAnimator.setAnimations(pEntity, pStack, new DestroyerPlayerAnimation());
+	}
+	
+	@Override
+	public void initializeClient(Consumer<IClientItemExtensions> consumer)
+	{
+		/*consumer.accept(new IClientItemExtensions()
+		{
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer()
+			{
+				Minecraft minecraft = Minecraft.getInstance();
+				return new DestroyerRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
+			}
+		});*/
 	}
 	
 	@Override
@@ -73,12 +96,6 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 			return false;
 		}
 		return super.canPerformAction(stack, toolAction);
-	}
-	
-	@Override
-	public Animation getAnimation()
-	{
-		return new DestroyerItemAnimation();
 	}
 	
 	@Override

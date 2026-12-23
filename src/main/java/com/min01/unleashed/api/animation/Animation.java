@@ -1,8 +1,8 @@
 package com.min01.unleashed.api.animation;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.event.PlayerAnimationEvent;
 
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -13,12 +13,31 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class Animation implements IAnimatable
 {
 	protected final AnimationStateHolder stateHolder = new AnimationStateHolder();
+	protected final Item item;
 	
 	private int animationState;
 	private int animationTick;
 	
+	public Animation()
+	{
+		this(null);
+	}
+	
+	public Animation(Item item)
+	{
+		this.item = item;
+	}
+	
+	//for item;
 	@OnlyIn(Dist.CLIENT)
-	public void animate(PlayerAnimationEvent event)
+	public void animate(IAnimatableModel<ItemStack> model, float partialTicks)
+	{
+		
+	}
+	
+	//for player;
+	@OnlyIn(Dist.CLIENT)
+	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		
 	}
@@ -57,17 +76,20 @@ public class Animation implements IAnimatable
 			this.animate(entity, stack);
 		}
 	}
-	
-	//for player;
-	public void animateWhen(AdvancedAnimationState state, boolean condition, Item item, LivingEntity entity, int tickCount)
+
+    //usually player animation is played through specific item;
+	public void animateWhen(AdvancedAnimationState state, boolean condition, LivingEntity entity, int tickCount)
 	{
-		state.animateWhen(condition && entity.isHolding(item), tickCount);
+		state.animateWhen(condition && this.isHolding(entity), tickCount);
 	}
 	
-	//for item;
-	public void animateWhen(AdvancedAnimationState state, boolean condition, Item item, ItemStack stack, int tickCount)
+	public boolean isHolding(LivingEntity entity)
 	{
-		state.animateWhen(condition && stack.is(item), tickCount);
+		if(this.item == null)
+		{
+			return false;
+		}
+		return entity.isHolding(this.item);
 	}
 	
 	public CompoundTag write()
@@ -82,6 +104,11 @@ public class Animation implements IAnimatable
 	{
 		this.animationState = tag.getInt("AnimationState");
 		this.animationTick = tag.getInt("AnimationTick");
+	}
+	
+	public Item getItem()
+	{
+		return this.item;
 	}
 
 	@Override

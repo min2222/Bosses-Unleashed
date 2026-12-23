@@ -74,6 +74,15 @@ public class PlayerAnimator
     	return player.getCapability(PlayerAnimationCapabilityImpl.PLAYER_ANIMATION).orElse(new PlayerAnimationCapabilityImpl());
     }
     
+    public static void setAnimation(Entity player, Animation animation)
+    {
+    	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
+    	if(cap.getAnimation().getItem() != animation.getItem())
+    	{
+        	cap.setAnimation(animation);
+    	}
+    }
+    
     public static Animation getAnimation(Entity player)
     {
     	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
@@ -218,6 +227,11 @@ public class PlayerAnimator
 	@OnlyIn(Dist.CLIENT)
 	public static ModelPart[] getPlayerModelPart(PlayerModel<?> model, String name)
 	{
+		//root;
+		if(name.equals("Player"))
+		{
+			return new ModelPart[] { model.head, model.hat, model.body, model.jacket, model.leftArm, model.leftSleeve, model.rightArm, model.rightSleeve, model.leftLeg, model.leftPants, model.rightLeg, model.rightPants };
+		}
 		if(name.equals("Head"))
 		{
 			return new ModelPart[] { model.head, model.hat };
@@ -241,11 +255,6 @@ public class PlayerAnimator
 		if(name.equals("RightLeg"))
 		{
 			return new ModelPart[] { model.rightLeg, model.rightPants };
-		}
-		//root;
-		if(name.equals("Player"))
-		{
-			return new ModelPart[] { model.head, model.hat, model.body, model.jacket, model.leftArm, model.leftSleeve, model.rightArm, model.rightSleeve, model.leftLeg, model.leftPants, model.rightLeg, model.rightPants };
 		}
 		return new ModelPart[] {};
 	}

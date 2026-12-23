@@ -5,6 +5,7 @@ import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.IAnimatableModel;
+import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.capabilities.IItemAnimationCapability;
 import com.min01.unleashed.capabilities.ItemAnimationCapabilityImpl;
 import com.min01.unleashed.network.UnleashedNetwork;
@@ -32,6 +33,8 @@ public class ItemAnimator
         cap.setAnimationState(state);
         cap.setAnimationTick(tick);
         send(entity, stack, cap);
+        //play player animation;
+        PlayerAnimator.play(entity, state, tick);
     }
     
     public static void stop(Entity entity, ItemStack stack)
@@ -42,6 +45,23 @@ public class ItemAnimator
     public static IItemAnimationCapability getItemAnimationCapability(ItemStack stack)
     {
     	return stack.getCapability(ItemAnimationCapabilityImpl.ITEM_ANIMATION).orElse(new ItemAnimationCapabilityImpl());
+    }
+
+    //usually player animation is played through specific item;
+    public static void setAnimations(Entity entity, ItemStack stack, Animation animation)
+    {
+    	setAnimation(stack, animation);
+    	PlayerAnimator.setAnimation(entity, animation);
+    }
+    
+    //use with Item#inventoryTick;
+    public static void setAnimation(ItemStack stack, Animation animation)
+    {
+        IItemAnimationCapability cap = getItemAnimationCapability(stack);
+    	if(cap.getAnimation().getItem() != animation.getItem())
+    	{
+        	cap.setAnimation(animation);
+    	}
     }
     
     public static Animation getAnimation(ItemStack stack)
