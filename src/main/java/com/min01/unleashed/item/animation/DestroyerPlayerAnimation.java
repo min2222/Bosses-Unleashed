@@ -25,6 +25,12 @@ public class DestroyerPlayerAnimation extends Animation
 	{
 		super(UnleashedItems.DESTROYER.get());
 	}
+	
+	@Override
+	protected void tick(LivingEntity entity, ItemStack stack)
+	{
+		
+	}
 
 	@Override
 	protected void animate(LivingEntity entity, ItemStack stack)
@@ -49,8 +55,8 @@ public class DestroyerPlayerAnimation extends Animation
 	@Override
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
-		//prevent walk anim;
-    	if(this.isAnimationPlaying() || this.idleAnimationState.isStarted())
+		//prevent swing anim;
+    	if(this.preventSwing())
     	{
     		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
     		{
@@ -64,5 +70,11 @@ public class DestroyerPlayerAnimation extends Animation
     	PlayerAnimator.animate(model, this.swingAnimationState, DestroyerAnimation.SWING, ageInTicks);
     	PlayerAnimator.animate(model, this.smashAnimationState, DestroyerAnimation.SMASH, ageInTicks);
     	PlayerAnimator.animate(model, this.comboAnimationState, DestroyerAnimation.COMBO, ageInTicks);
+	}
+	
+	@Override
+	public boolean preventSwing()
+	{
+		return this.isAnimationPlaying() || this.idleAnimationState.isStarted();
 	}
 }

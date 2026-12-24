@@ -20,7 +20,11 @@ import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
+import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
+import com.min01.unleashed.entity.ai.goal.NoxFireballGoal;
+import com.min01.unleashed.entity.ai.goal.NoxSmashGoal;
 import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
+import com.min01.unleashed.entity.ai.goal.NoxTornadoGoal;
 import com.min01.unleashed.misc.UnleashedBossBars;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
 import com.min01.unleashed.particle.UnleashedParticles;
@@ -119,10 +123,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
     	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxSmashGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxFireballGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
-    	//this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
+    	this.goalSelector.addGoal(0, new NoxSmashGoal(this));
+    	this.goalSelector.addGoal(0, new NoxFireballGoal(this));
+    	this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
+    	this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
@@ -140,11 +144,17 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 		{
 			if(this.level.isClientSide)
 			{
+				int count = 5;
+				float radius = 0.3F;
+				
 				Vec3 pos = this.modelPartPos.getPos("eye");
 				Vec3 pos2 = this.modelPartPos.getPos("eye2");
 				
 				if(this.getPhase() > 0)
 				{
+					count = 10;
+					radius = 0.5F;
+					
 					pos = this.modelPartPos.getPos("weapon3");
 					pos2 = this.modelPartPos.getPos("weapon4");
 				}
@@ -154,10 +164,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				
 				float yRot = (float) Math.toRadians(rot.y);
 				
-				for(int i = 0; i < 5; i++)
+				for(int i = 0; i < count; i++)
 				{
-					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * radius;
+					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * radius;
 					
 					Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, 0.0F).yRot(yRot);
 					
@@ -199,6 +209,30 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				}
 				this.setPhase(1);
 				this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0D);
+			}
+		}
+		//fireball;
+		if(this.isAnimationPlaying(6))
+		{
+			//passed tick;
+			int tick = CommonUtil.convertToTick(1.75F) - this.getAnimationTick();
+			if(tick <= CommonUtil.convertToTick(0.75F))
+			{
+				if(this.level.isClientSide)
+				{
+		       		Vec3 pos = this.modelPartPos.getPos("breath");
+					for(int i = 0; i < 5; i++)
+					{
+						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+						double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+
+						Vec3 start = pos.add(offsetX, offsetY, offsetZ);
+						Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
+						
+						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
+					}
+				}
 			}
 		}
 		//breath start;
@@ -388,8 +422,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     				MobEffectInstance instance = living.getEffect(UnleashedMobEffects.CURSE_OF_EMBER.get());
     				amplifier = instance.getAmplifier() + 1;
     			}
-    			//max 10 stack;
-    			living.addEffect(new MobEffectInstance(UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(10.0F), Math.min(amplifier, 10)));
+    			living.addEffect(new MobEffectInstance(UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(UnleashedConfig.noxEmberDuration.get().floatValue()), Math.min(amplifier, UnleashedConfig.noxMaxEmberStack.get())));
     		}
     	}
     	return flag;

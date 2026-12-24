@@ -7,7 +7,6 @@ import com.min01.unleashed.api.client.gui.BossBar;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.event.PlayerAnimationEvent;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
-import com.min01.unleashed.item.animation.DestroyerPlayerAnimation;
 import com.min01.unleashed.util.UnleashedUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -60,13 +59,11 @@ public class ClientEventHandlerForge
     {
     	Minecraft minecraft = Minecraft.getInstance();
     	Animation animation = PlayerAnimator.getAnimation(minecraft.player);
-    	if(animation instanceof DestroyerPlayerAnimation destroyer)
+
+		//prevent swing anim;
+    	if(animation.preventSwing())
     	{
-    		//prevent swing anim;
-        	if(destroyer.isAnimationPlaying() || destroyer.idleAnimationState.isStarted())
-        	{
-            	event.setSwingHand(false);
-        	}
+        	event.setSwingHand(false);
     	}
     }
     

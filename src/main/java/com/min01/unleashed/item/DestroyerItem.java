@@ -33,7 +33,7 @@ import net.minecraftforge.common.ToolActions;
 
 public class DestroyerItem extends SwordItem implements IAnimatableItem
 {
-	public final Multimap<Attribute, AttributeModifier> attributeModifiers;
+	private final Multimap<Attribute, AttributeModifier> attributeModifiers;
 	
 	public DestroyerItem(Item.Properties pProperties) 
 	{
@@ -60,6 +60,10 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
 	{
 		ItemAnimator.setAnimations(pEntity, pStack, new DestroyerPlayerAnimation());
+		if(!pIsSelected)
+		{
+			ItemAnimator.stop(pEntity, pStack);
+		}
 	}
 	
 	@Override

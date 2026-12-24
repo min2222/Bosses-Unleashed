@@ -54,6 +54,12 @@ public class Animation implements IAnimatable
 		
 	}
 	
+	//used in InputEvent.InteractionKeyMappingTriggered#setSwingHand
+	public boolean preventSwing()
+	{
+		return false;
+	}
+	
 	public void onAnimationTick(LivingEntity entity, ItemStack stack)
 	{
 	    if(this.animationTick > 0)

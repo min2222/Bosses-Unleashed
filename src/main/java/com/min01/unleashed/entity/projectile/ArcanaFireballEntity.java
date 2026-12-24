@@ -5,7 +5,6 @@ import java.util.List;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
-import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
@@ -27,7 +26,6 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
 public class ArcanaFireballEntity extends AbstractThrowableProjectile
 {
@@ -78,15 +76,17 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		super.tick();
 		if(this.level.isClientSide)
 		{
-			for(int i = 0; i < 5; i++)
+			for(int i = 0; i < 15; i++)
 			{
-				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
-				double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
-				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+				double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
 				
-				Vec3 pos = CommonUtil.getRandomPositionAABB(this.getBoundingBox(), this.random, 1.0F);
+				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.2F;
+				double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.2F;
+				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.2F;
 
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x, pos.y, pos.z, motionX, motionY, motionZ);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + offsetY, this.getZ() + offsetZ, motionX, motionY, motionZ);
 			}
 		}
 	}
