@@ -60,7 +60,7 @@ public class CelestialJellyfishCloneGoal extends AbstractAnimationGoal<Celestial
 			return;
 		}
 		super.stop();
-		//no damage phase;
+		//no stun;
 		this.mob.setTeleportPos(this.mob.findTeleportPos());
 	}
 	

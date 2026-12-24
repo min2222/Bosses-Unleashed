@@ -30,7 +30,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -43,9 +42,9 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 {
 	private final Multimap<Attribute, AttributeModifier> attributeModifiers;
 	
-	public CelestialJellyfishUmbrellaItem()
+	public CelestialJellyfishUmbrellaItem(Item.Properties pProperties)
 	{
-		super(UnleashedTiers.CELESTIAL_JELLYFISH_UMBRELLA, 0, 0, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+		super(UnleashedTiers.CELESTIAL_JELLYFISH_UMBRELLA, 0, 0, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Umbrella Attack Damage", 7.0F, AttributeModifier.Operation.ADDITION));
 		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Umbrella Attack Speed", -3.0F, AttributeModifier.Operation.ADDITION));
@@ -78,10 +77,10 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 		else if(pPlayer.onGround())
 		{
 			Vec3 start = pPlayer.position();
-			Vec3 end = CommonUtil.getViewVector(start, 0.0F, pPlayer.getYHeadRot(), UnleashedConfig.umbrellaDistance.get());
+			Vec3 end = CommonUtil.getViewVector(start, 0.0F, pPlayer.getYHeadRot(), UnleashedConfig.umbrellaDashPower.get());
 			double dist = CommonUtil.getSpeedToward(pPlayer, start, end);
 			
-			CombatUtil.dashToward(pPlayer, dist, UnleashedConfig.umbrellaYDistance.get());
+			CombatUtil.dashToward(pPlayer, dist, 0.5F);
 			UnleashedUtil.setDashTick(pPlayer, UnleashedConfig.umbrellaDashTick.get());
 			
 			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);

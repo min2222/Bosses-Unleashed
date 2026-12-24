@@ -18,7 +18,9 @@ import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.entity.ai.goal.NoxFireBreathGoal;
+import com.min01.unleashed.config.UnleashedConfig;
+import com.min01.unleashed.effect.UnleashedMobEffects;
+import com.min01.unleashed.entity.ai.goal.NoxSwingGoal;
 import com.min01.unleashed.misc.UnleashedBossBars;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
 import com.min01.unleashed.particle.UnleashedParticles;
@@ -35,6 +37,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -48,11 +51,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IModelPartPos
 {
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> IS_EMBER = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.BOOLEAN);
 
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState(this);
@@ -105,6 +110,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     {
     	super.defineSynchedData();
     	this.entityData.define(PHASE, 0);
+    	this.entityData.define(IS_EMBER, false);
     }
     
     @Override
@@ -112,10 +118,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     {
     	this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
-    	//this.goalSelector.addGoal(0, new NoxSwingGoal(this));
+    	this.goalSelector.addGoal(0, new NoxSwingGoal(this));
     	//this.goalSelector.addGoal(0, new NoxSmashGoal(this));
     	//this.goalSelector.addGoal(0, new NoxFireballGoal(this));
-    	this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
+    	//this.goalSelector.addGoal(0, new NoxFireBreathGoal(this));
     	//this.goalSelector.addGoal(0, new NoxTornadoGoal(this));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     	this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
@@ -128,6 +134,36 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 		if(this.getTarget() instanceof Player)
 		{
             this.level.broadcastEntityEvent(this, (byte) 99);
+		}
+		//ember state;
+		if(this.isEmber())
+		{
+			if(this.level.isClientSide)
+			{
+				Vec3 pos = this.modelPartPos.getPos("eye");
+				Vec3 pos2 = this.modelPartPos.getPos("eye2");
+				
+				if(this.getPhase() > 0)
+				{
+					pos = this.modelPartPos.getPos("weapon3");
+					pos2 = this.modelPartPos.getPos("weapon4");
+				}
+				
+				Vec2 rot = CommonUtil.lookAt(pos, pos2);
+				Vec3 motion = CommonUtil.getVectorToward(pos, pos2, 0.4F);
+				
+				float yRot = (float) Math.toRadians(rot.y);
+				
+				for(int i = 0; i < 5; i++)
+				{
+					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+					
+					Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, 0.0F).yRot(yRot);
+					
+					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 6), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);
+				}
+			}
 		}
 		//phase2 transition;
 		if(!this.isAnimationPlaying(10))
@@ -192,15 +228,14 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
        		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.5F, t -> t != this && !t.isAlliedTo(this), this);
        		rayHit.entities.forEach(t ->
        		{
-       			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), 2.5F))
+       			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), UnleashedConfig.noxBreathDamage.get().floatValue()))
        			{
-       				t.setSecondsOnFire(2);
+       				t.setSecondsOnFire(UnleashedConfig.noxBreathFireDuration.get());
        			}
        		});
 			if(this.level.isClientSide)
 			{
 				float yRot = (float) Math.toRadians(-this.yBodyRot + 180.0F);
-
 				//start;
 				for(int i = 0; i < 10; i++)
 				{
@@ -293,6 +328,8 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     @Override
     public boolean onAnimationEnd(int animationState) 
     {
+    	//reset ember flag;
+    	this.setEmber(false);
     	//spawning;
     	if(animationState == -1)
     	{
@@ -335,6 +372,27 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     		}
     	}
     	return super.hurt(pSource, pAmount);
+    }
+    
+    @Override
+    public boolean doHurtTarget(Entity pEntity)
+    {
+    	boolean flag = super.doHurtTarget(pEntity);
+    	if(this.isEmber() && flag)
+    	{
+    		if(pEntity instanceof LivingEntity living)
+    		{
+    			int amplifier = 0;
+    			if(living.hasEffect(UnleashedMobEffects.CURSE_OF_EMBER.get()))
+    			{
+    				MobEffectInstance instance = living.getEffect(UnleashedMobEffects.CURSE_OF_EMBER.get());
+    				amplifier = instance.getAmplifier() + 1;
+    			}
+    			//max 10 stack;
+    			living.addEffect(new MobEffectInstance(UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(10.0F), Math.min(amplifier, 10)));
+    		}
+    	}
+    	return flag;
     }
     
     @Override
@@ -490,6 +548,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     {
     	super.addAdditionalSaveData(pCompound);
     	pCompound.putInt("Phase", this.getPhase());
+    	pCompound.putBoolean("isEmber", this.isEmber());
     }
     
     @Override
@@ -497,6 +556,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     {
     	super.readAdditionalSaveData(pCompound);
     	this.setPhase(pCompound.getInt("Phase"));
+    	this.setEmber(pCompound.getBoolean("isEmber"));
         if(this.hasCustomName()) 
         {
         	this.bossEvent.setName(this.getDisplayName());
@@ -528,5 +588,15 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     public int getPhase()
     {
     	return this.entityData.get(PHASE);
+    }
+    
+    public void setEmber(boolean value)
+    {
+    	this.entityData.set(IS_EMBER, value);
+    }
+    
+    public boolean isEmber()
+    {
+    	return this.entityData.get(IS_EMBER);
     }
 }

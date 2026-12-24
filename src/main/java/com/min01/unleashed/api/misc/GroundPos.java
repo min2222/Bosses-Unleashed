@@ -17,6 +17,16 @@ public class GroundPos
 		return getPos(level, Direction.DOWN, FULL_BLOCK, pos.x, pos.y, pos.z, Integer.MAX_VALUE).above();
     }
 	
+	public static BlockPos getSurfacePos(BlockGetter level, Vec3 pos)
+    {
+		return getPos(level, Direction.DOWN, FLUID, pos.x, pos.y, pos.z, Integer.MAX_VALUE).above();
+    }
+	
+	public static BlockPos getCeilingPos(BlockGetter level, Vec3 pos)
+    {
+		return getPos(level, Direction.UP, FULL_BLOCK, pos.x, pos.y, pos.z, Integer.MAX_VALUE).below();
+    }
+	
 	//only full collision block;
 	public static BlockPos getGroundPos(BlockGetter level, double x, double y, double z)
     {

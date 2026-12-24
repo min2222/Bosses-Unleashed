@@ -22,6 +22,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
@@ -34,7 +35,7 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 {
 	public final Multimap<Attribute, AttributeModifier> attributeModifiers;
 	
-	public DestroyerItem(Properties pProperties) 
+	public DestroyerItem(Item.Properties pProperties) 
 	{
 		super(UnleashedTiers.ARCANA, 0, 0.0F, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();

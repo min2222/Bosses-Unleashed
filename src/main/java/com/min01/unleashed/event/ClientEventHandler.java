@@ -15,7 +15,6 @@ import com.min01.unleashed.entity.model.JellyfishModel;
 import com.min01.unleashed.entity.model.MaskModel;
 import com.min01.unleashed.entity.model.MiniJellyfishModel;
 import com.min01.unleashed.entity.model.NoxModel;
-import com.min01.unleashed.entity.renderer.ArcanaFireballRenderer;
 import com.min01.unleashed.entity.renderer.CelestialExplosionRenderer;
 import com.min01.unleashed.entity.renderer.CelestialJellyfishCloneRenderer;
 import com.min01.unleashed.entity.renderer.CelestialJellyfishRenderer;
@@ -134,7 +133,7 @@ public class ClientEventHandler
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_EXPLOSION.get(), CelestialExplosionRenderer::new);
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.ARCANA_FIREBALL.get(), ArcanaFireballRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.ARCANA_FIREBALL.get(), NoneRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), NoneRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST.get(), CultistRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanRenderer::new);

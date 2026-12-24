@@ -6,21 +6,9 @@
 				"items": [
 					{
 						"items": [
-							"bossesunleashed:celestial_jellyfish_mask"
-						]
-					},
-					{
-						"items": [
-							"bossesunleashed:celestial_jellyfish_chestplate"
-						]
-					},
-					{
-						"items": [
-							"bossesunleashed:celestial_jellyfish_leggings"
-						]
-					},
-					{
-						"items": [
+							"bossesunleashed:celestial_jellyfish_mask",
+							"bossesunleashed:celestial_jellyfish_chestplate",
+							"bossesunleashed:celestial_jellyfish_leggings",
 							"bossesunleashed:celestial_jellyfish_boots"
 						]
 					}

@@ -49,12 +49,14 @@ public class DestroyerPlayerAnimation extends Animation
 	@Override
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
-		//prevent limbSwing anim;
+		//prevent walk anim;
     	if(this.isAnimationPlaying() || this.idleAnimationState.isStarted())
     	{
-    		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm", "Body"))
+    		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
     		{
-    			part.resetPose();
+    			part.xRot = 0.0F;
+    			part.yRot = 0.0F;
+    			part.zRot = 0.0F;
     		}
     	}
     	

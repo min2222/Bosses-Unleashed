@@ -27,7 +27,7 @@ public class UnleashedItems
 	
 	public static final RegistryObject<Item> CELESTIAL_CORE = ITEMS.register("celestial_core", () -> new TooltipItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant(), ChatFormatting.AQUA));
 	public static final RegistryObject<Item> CELESTIAL_JELLY = ITEMS.register("celestial_jelly", () -> new TooltipItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant().food(new FoodProperties.Builder().nutrition(20).saturationMod(0.1F).alwaysEat().fast().build()), ChatFormatting.AQUA));
-	public static final RegistryObject<Item> CELESTIAL_JELLYFISH_UMBRELLA = ITEMS.register("celestial_jellyfish_umbrella", () -> new CelestialJellyfishUmbrellaItem());
+	public static final RegistryObject<Item> CELESTIAL_JELLYFISH_UMBRELLA = ITEMS.register("celestial_jellyfish_umbrella", () -> new CelestialJellyfishUmbrellaItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
 	
 	public static final RegistryObject<Item> CELESTIAL_JELLYFISH_MASK = ITEMS.register("celestial_jellyfish_mask", () -> new CelestialJellyfishArmorItem(Type.HELMET));
 	public static final RegistryObject<Item> CELESTIAL_JELLYFISH_CHESTPLATE = ITEMS.register("celestial_jellyfish_chestplate", () -> new CelestialJellyfishArmorItem(Type.CHESTPLATE));

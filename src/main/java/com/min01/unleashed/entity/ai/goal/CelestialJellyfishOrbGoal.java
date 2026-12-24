@@ -138,9 +138,9 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
 	public void stop()
 	{
 		super.stop();
-		//close distance due to short damage phase;
+		//close distance due to short stun duration;
 		this.mob.setTeleportPos(this.mob.findTeleportPos(5, 10));
-		this.mob.setDamagePhase(true);
+		this.mob.setStun(true);
 	}
 
 	@Override

@@ -99,14 +99,12 @@ public class EmberAltarBlockEntity extends BlockEntity
     {
         return ClientboundBlockEntityDataPacket.create(this);
     }
-	
-	@Override
-	protected void saveAdditional(CompoundTag pTag)
-	{
-		super.saveAdditional(pTag);
-		pTag.put("ItemStack", this.stack.save(new CompoundTag()));
-		pTag.putInt("AnimationTick", this.animationTick);
-	}
+    
+    @Override
+    public CompoundTag getUpdateTag()
+    {
+    	return this.saveWithoutMetadata();
+    }
 	
 	@Override
 	public void load(CompoundTag pTag)
@@ -114,6 +112,14 @@ public class EmberAltarBlockEntity extends BlockEntity
 		super.load(pTag);
 		this.stack = ItemStack.of(pTag.getCompound("ItemStack"));
 		this.animationTick = pTag.getInt("AnimationTick");
+	}
+	
+	@Override
+	protected void saveAdditional(CompoundTag pTag)
+	{
+		super.saveAdditional(pTag);
+		pTag.put("ItemStack", this.stack.save(new CompoundTag()));
+		pTag.putInt("AnimationTick", this.animationTick);
 	}
 	
 	public void reset()

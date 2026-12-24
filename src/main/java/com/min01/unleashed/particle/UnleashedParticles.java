@@ -16,6 +16,10 @@ public class UnleashedParticles
 	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, BossesUnleashed.MOD_ID);
 
 	public static final RegistryObject<SimpleParticleType> CELESTIAL_EXPLOSION = PARTICLES.register("celestial_explosion", () -> new SimpleParticleType(false));
+	
+	public static final RegistryObject<SimpleParticleType> SHOCKWAVE = PARTICLES.register("shockwave", () -> new SimpleParticleType(false));
+	public static final RegistryObject<SimpleParticleType> CRACK = PARTICLES.register("crack", () -> new SimpleParticleType(false));
+	
 	public static final RegistryObject<ParticleType<OverrideParticleOption>> ARCANA_FLAME = PARTICLES.register("arcana_flame", () -> new ParticleType<OverrideParticleOption>(false, OverrideParticleOption.DESERIALIZER) 
 	{
         @Override
@@ -32,6 +36,4 @@ public class UnleashedParticles
             return BlockParticleOption.codec(DUST_PILLAR.get());
         }
     });
-	public static final RegistryObject<SimpleParticleType> SHOCKWAVE = PARTICLES.register("shockwave", () -> new SimpleParticleType(false));
-	public static final RegistryObject<SimpleParticleType> CRACK = PARTICLES.register("crack", () -> new SimpleParticleType(false));
 }

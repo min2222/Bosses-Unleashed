@@ -71,7 +71,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 {
 	private static final EntityDataAccessor<Boolean> IS_VISIBLE = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> IS_VERTICAL = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
-	private static final EntityDataAccessor<Boolean> IS_DEAL_TIME = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> IS_STUN = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> DASH_COUNT = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> CLONE_COUNT = SynchedEntityData.defineId(CelestialJellyfishEntity.class, EntityDataSerializers.INT);
@@ -124,7 +124,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	super.defineSynchedData();
     	this.entityData.define(IS_VISIBLE, true);
     	this.entityData.define(IS_VERTICAL, false);
-    	this.entityData.define(IS_DEAL_TIME, false);
+    	this.entityData.define(IS_STUN, false);
     	this.entityData.define(PHASE, 0);
     	this.entityData.define(DASH_COUNT, 0);
     	this.entityData.define(CLONE_COUNT, 0);
@@ -180,10 +180,10 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
 		this.noPhysics = false;
 
 		//FIXME
-		//lost target while goal is running causing them stuck in damage phase since goal isn't persistent through reload;
-		if(!this.hasValidTarget() && this.isDamagePhase())
+		//lost target while goal is running causing them stuck, since goal isn't persistent through reload;
+		if(!this.hasValidTarget() && this.isStun())
 		{
-			this.setDamagePhase(false);
+			this.setStun(false);
 		}
 
     	this.refreshDimensions();
@@ -243,7 +243,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	{
 			this.tickTeleport();
     		
-    		if(this.isDamagePhase())
+    		if(this.isStun())
     		{
     			this.resetRot();
     		}
@@ -387,7 +387,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			}
         		return false;
     		}
-    		//damage phase;
+    		//stun;
     		if(!this.isAnimationPlaying(-1))
     		{
     			return false;
@@ -534,10 +534,10 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
             			this.setCloneCount(0);
             		}
             		
-            		if(this.isDamagePhase())
+            		if(this.isStun())
             		{
-            			this.setDamagePhase();
-            			this.setDamagePhase(false);
+            			this.setStun();
+            			this.setStun(false);
             		}
     			}
     			if(effectTick < 0)
@@ -559,9 +559,9 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	}
     }
     
-    public void setDamagePhase()
+    public void setStun()
     {
-		int DamagePhase = this.getPhase() == 2 ? UnleashedConfig.phase2DamagePhase.get() : UnleashedConfig.phase1DamagePhase.get();
+		int DamagePhase = this.getPhase() == 2 ? UnleashedConfig.phase2StunDuration.get() : UnleashedConfig.phase1StunDuration.get();
 		this.setAnimationState(-1);
 		this.setAnimationTick(DamagePhase);
 		this.setVertical(true);
@@ -682,7 +682,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     @Override
     public boolean canUse()
     {
-		if(this.getPhase() <= 0 || this.getPhase() >= 3 || !this.isAlive() || !this.getTeleportPos().equals(Vec3.ZERO) || this.isDamagePhase() || this.getEffectTick() > 0)
+		if(this.getPhase() <= 0 || this.getPhase() >= 3 || !this.isAlive() || !this.getTeleportPos().equals(Vec3.ZERO) || this.isStun() || this.getEffectTick() > 0)
 		{
 			return false;
 		}
@@ -721,7 +721,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	super.readAdditionalSaveData(pCompound);
     	this.setVisible(pCompound.getBoolean("isVisible"));
     	this.setVertical(pCompound.getBoolean("isVertical"));
-    	this.setDamagePhase(pCompound.getBoolean("isDamagePhase"));
+    	this.setStun(pCompound.getBoolean("isStun"));
     	this.setPhase(pCompound.getInt("Phase"));
     	this.setDashCount(pCompound.getInt("DashCount"));
     	this.setCloneCount(pCompound.getInt("CloneCount"));
@@ -740,7 +740,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	super.addAdditionalSaveData(pCompound);
     	pCompound.putBoolean("isVisible", this.isVisible());
     	pCompound.putBoolean("isVertical", this.isVertical());
-    	pCompound.putBoolean("isDamagePhase", this.isDamagePhase());
+    	pCompound.putBoolean("isStun", this.isStun());
     	pCompound.putInt("Phase", this.getPhase());
     	pCompound.putInt("DashCount", this.getDashCount());
     	pCompound.putInt("CloneCount", this.getCloneCount());
@@ -831,18 +831,18 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     
     public boolean isVertical()
     {
-    	//vertical when: phase 3 death, damage phase, orb shoot, clone summon;
+    	//vertical when: phase 3 death, stun, orb shoot, clone summon;
     	return this.entityData.get(IS_VERTICAL);
     }
     
-    public void setDamagePhase(boolean value)
+    public void setStun(boolean value)
     {
-    	this.entityData.set(IS_DEAL_TIME, value);
+    	this.entityData.set(IS_STUN, value);
     }
     
-    public boolean isDamagePhase()
+    public boolean isStun()
     {
-    	return this.entityData.get(IS_DEAL_TIME);
+    	return this.entityData.get(IS_STUN);
     }
     
     public void setPhase(int phase)

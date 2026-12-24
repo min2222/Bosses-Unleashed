@@ -5,6 +5,7 @@ import java.util.EnumSet;
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
@@ -66,9 +67,8 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 	{
 		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), this.mob.level);
 		fireball.setOwner(this.mob);
-		fireball.setDamage(10.0F);
+		fireball.setDamage(UnleashedConfig.noxFireballDamage.get().floatValue());
 		fireball.setScale(3.0F);
-		fireball.setMaxLifeTick(200);
 		fireball.setPos(this.mob.getModelPartPos().getPos("groin"));
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.5F, 0.0F);
 		this.mob.level.addFreshEntity(fireball);

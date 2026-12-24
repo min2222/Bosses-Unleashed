@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
@@ -21,7 +22,7 @@ public class HarvesterItem extends SwordItem
 {
 	public final Multimap<Attribute, AttributeModifier> attributeModifiers;
 	
-	public HarvesterItem(Properties pProperties) 
+	public HarvesterItem(Item.Properties pProperties) 
 	{
 		super(UnleashedTiers.ARCANA, 0, 0.0F, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();

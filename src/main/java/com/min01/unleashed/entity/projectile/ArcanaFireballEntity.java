@@ -5,7 +5,10 @@ import java.util.List;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
+import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
+import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.misc.UnleashedDamageTypes;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.tags.UnleashedEntityTypeTags;
@@ -19,15 +22,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class ArcanaFireballEntity extends AbstractThrowableProjectile
 {
-	private static final EntityDataAccessor<Integer> MAX_LIFE_TICK = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Integer> FIRE_SECOND = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> SPAWN_PILLAR = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.BOOLEAN);
 	
 	public ArcanaFireballEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
@@ -39,8 +42,6 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 	protected void defineSynchedData()
 	{
 		super.defineSynchedData();
-		this.entityData.define(MAX_LIFE_TICK, 100);
-		this.entityData.define(FIRE_SECOND, 3);
 		this.entityData.define(SPAWN_PILLAR, true);
 	}
 	
@@ -62,17 +63,32 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 	{
 		super.addAdditionalSaveData(pCompound);
 		pCompound.putBoolean("SpawnPillar", this.spawnPillar());
-		pCompound.putInt("MaxLifeTick", this.getMaxLifeTick());
-		pCompound.putInt("FireSecond", this.getFireSecond());
 	}
 	
 	@Override
 	public void readAdditionalSaveData(CompoundTag pCompound)
 	{
 		super.readAdditionalSaveData(pCompound);
-		this.setMaxLifeTick(pCompound.getInt("MaxLifeTick"));
-		this.setFireSecond(pCompound.getInt("FireSecond"));
 		this.setSpawnPillar(pCompound.getBoolean("SpawnPillar"));
+	}
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
+		if(this.level.isClientSide)
+		{
+			for(int i = 0; i < 5; i++)
+			{
+				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+				double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+				
+				Vec3 pos = CommonUtil.getRandomPositionAABB(this.getBoundingBox(), this.random, 1.0F);
+
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x, pos.y, pos.z, motionX, motionY, motionZ);
+			}
+		}
 	}
 	
 	public void explode(HitResult pResult)
@@ -86,12 +102,21 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		
 		if(this.spawnPillar())
 		{
+			Entity owner = this.getOwner();
 			ArcanaFlamePillarEntity pillar = new ArcanaFlamePillarEntity(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), this.level);
 			pillar.setPos(pResult.getLocation());
-			pillar.setMaxLifeTick(this.getMaxLifeTick());
-			pillar.setFireSecond(this.getFireSecond());
-			if(this.getOwner() != null)
+			if(owner instanceof NoxEntity)
 			{
+				pillar.setDamage(UnleashedConfig.noxPillarDamage.get().floatValue());
+				pillar.setMaxLifeTick(UnleashedConfig.noxPillarLifeTime.get());
+				pillar.setFireSecond(UnleashedConfig.noxPillarFireDuration.get());
+				pillar.setOwner(this.getOwner());
+			}
+			else if(owner instanceof Player)
+			{
+				pillar.setDamage(UnleashedConfig.cannonPillarDamage.get().floatValue());
+				pillar.setMaxLifeTick(UnleashedConfig.cannonPillarLifeTime.get());
+				pillar.setFireSecond(UnleashedConfig.cannonPillarFireDuration.get());
 				pillar.setOwner(this.getOwner());
 			}
 			this.level.addFreshEntity(pillar);
@@ -135,26 +160,6 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 			}
 		}
 		return super.canHit(entity);
-	}
-	
-	public void setMaxLifeTick(int tick)
-	{
-		this.entityData.set(MAX_LIFE_TICK, tick);
-	}
-	
-	public int getMaxLifeTick()
-	{
-		return this.entityData.get(MAX_LIFE_TICK);
-	}
-	
-	public void setFireSecond(int second)
-	{
-		this.entityData.set(FIRE_SECOND, second);
-	}
-	
-	public int getFireSecond()
-	{
-		return this.entityData.get(FIRE_SECOND);
 	}
 	
 	public boolean spawnPillar()

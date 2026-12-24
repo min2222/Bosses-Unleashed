@@ -79,7 +79,10 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 		
 		ModelPartPos modelPartPos = pEntity.getModelPartPos();
 		modelPartPos.setPos(pEntity, this, this.model.root, "eye", EYE, pPartialTicks);
+		modelPartPos.setPos(pEntity, this, this.model.root, "eye2", EYE, pPartialTicks, 0.5F, -1.0F, 0.0F);
 		modelPartPos.setPos(pEntity, this, this.model.root, "weapon2", WEAPON2, pPartialTicks, 0.0F, 0.0F, -2.25F);
+		modelPartPos.setPos(pEntity, this, this.model.root, "weapon3", WEAPON2, pPartialTicks, 0.0F, 0.75F, -2.25F);
+		modelPartPos.setPos(pEntity, this, this.model.root, "weapon4", WEAPON2, pPartialTicks, 0.0F, -0.75F, -2.25F);
 		modelPartPos.setPos(pEntity, this, this.model.root, "groin", GROIN, pPartialTicks);
 		modelPartPos.setPos(pEntity, this, this.model.root, "breath", GROIN, pPartialTicks, 0.0F, 0.25F, -1.0F);
 	}

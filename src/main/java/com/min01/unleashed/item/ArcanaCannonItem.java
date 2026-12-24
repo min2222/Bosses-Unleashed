@@ -9,13 +9,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 public class ArcanaCannonItem extends TooltipItem
 {
-	public ArcanaCannonItem(Properties pProperties)
+	public ArcanaCannonItem(Item.Properties pProperties)
 	{
 		super(pProperties, ChatFormatting.DARK_PURPLE);
 	}
@@ -33,17 +34,14 @@ public class ArcanaCannonItem extends TooltipItem
 	{
 		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), pLevel);
 		fireball.setOwner(pLivingEntity);
-		fireball.setDamage(UnleashedConfig.arcanaCannonDamage.get().floatValue());
-		fireball.setMaxLifeTick(UnleashedConfig.arcanaCannonLifeTime.get());
-		fireball.setFireSecond(UnleashedConfig.arcanaCannonFireDuration.get());
-		//TODO pillar damage;
+		fireball.setDamage(UnleashedConfig.cannonDamage.get().floatValue());
 		fireball.setScale(2.0F);
 		fireball.setPos(pLivingEntity.getEyePosition());
 		fireball.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 0.5F, 0.0F);
 		pLevel.addFreshEntity(fireball);
 		if(pLivingEntity instanceof Player player)
 		{
-			player.getCooldowns().addCooldown(this, UnleashedConfig.arcanaCannonCooldown.get());
+			player.getCooldowns().addCooldown(this, UnleashedConfig.cannonCooldown.get());
 		}
 	}
 
