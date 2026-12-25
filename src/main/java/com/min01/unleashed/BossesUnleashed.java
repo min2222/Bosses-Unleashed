@@ -12,6 +12,7 @@ import com.min01.unleashed.misc.UnleashedEntityDataSerializers;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.sound.UnleashedSounds;
+import com.min01.unleashed.world.UnleashedPlacementModifierType;
 import com.min01.unleashed.world.UnleashedStructures;
 
 import net.minecraft.resources.ResourceLocation;
@@ -42,6 +43,7 @@ public class BossesUnleashed
 		UnleashedStructures.STRUCTURE_PIECE_TYPES.register(bus);
 		UnleashedBlocks.BLOCKS.register(bus);
 		UnleashedBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
+		UnleashedPlacementModifierType.PLACEMENT_MODIFIER_TYPES.register(bus);
 		
 		UnleashedNetwork.registerMessages();
 		ctx.registerConfig(Type.COMMON, UnleashedConfig.CONFIG_SPEC, "bosses-unleashed.toml");

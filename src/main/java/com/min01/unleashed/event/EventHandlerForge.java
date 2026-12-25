@@ -1,7 +1,5 @@
 package com.min01.unleashed.event;
 
-import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.misc.ForceChunkManager;
 import com.min01.unleashed.api.misc.GroundPos;
 import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
@@ -26,7 +24,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -34,9 +31,7 @@ import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandlerForge 
 {
 	@SubscribeEvent
@@ -44,12 +39,6 @@ public class EventHandlerForge
 	{
 		event.getAffectedEntities().removeIf(t -> t instanceof ItemEntity itemEntity && itemEntity.getItem().is(UnleashedItemTags.EXPLOSION_IMMUNE));
 	}
-    
-    @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event)
-    {
-    	ForceChunkManager.tick(event);
-    }
     
     @SubscribeEvent
     public static void onShieldBlock(ShieldBlockEvent event)

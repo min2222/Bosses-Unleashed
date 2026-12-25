@@ -2,6 +2,7 @@ package com.min01.unleashed.api.client.gui;
 
 import java.util.UUID;
 
+import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.mojang.blaze3d.platform.Window;
@@ -16,9 +17,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 //https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/client/gui/CustomBossBar.java
+@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class BossBar
 {
 	private final ResourceLocation texture;
@@ -86,23 +92,6 @@ public class BossBar
 		return this.textColor;
 	}
 
-	public static void draw(CustomizeGuiOverlayEvent.BossEventProgress event)
-	{
-		Minecraft minecraft = Minecraft.getInstance();
-		LerpingBossEvent bossEvent = event.getBossEvent();
-		UUID uuid = bossEvent.getId();
-		Entity entity = CommonUtil.getEntityByUUID(minecraft.level, uuid);
-		if(entity instanceof IBoss boss)
-		{
-			BossBar bossBar = boss.getBossBar();
-			if(bossBar != null)
-			{
-				event.setCanceled(true);
-				bossBar.drawBar(event);
-			}
-		}
-	}
-
 	public void drawBar(CustomizeGuiOverlayEvent.BossEventProgress event)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
@@ -159,6 +148,24 @@ public class BossBar
 		{
 			//filled bar;
 			guiGraphics.blit(this.getTexture(), barX, barY, 0, 0, progressScaled, this.getHeight(), this.getWidth(), height);
+		}
+	}
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onBossEventProgress(CustomizeGuiOverlayEvent.BossEventProgress event)
+	{
+		Minecraft minecraft = Minecraft.getInstance();
+		LerpingBossEvent bossEvent = event.getBossEvent();
+		UUID uuid = bossEvent.getId();
+		Entity entity = CommonUtil.getEntityByUUID(minecraft.level, uuid);
+		if(entity instanceof IBoss boss)
+		{
+			BossBar bossBar = boss.getBossBar();
+			if(bossBar != null)
+			{
+				event.setCanceled(true);
+				bossBar.drawBar(event);
+			}
 		}
 	}
 }

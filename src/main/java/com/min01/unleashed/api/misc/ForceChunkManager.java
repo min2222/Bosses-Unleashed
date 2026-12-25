@@ -9,7 +9,10 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraftforge.common.world.ForgeChunkManager;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
+@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForceChunkManager
 {
 	public static final Object2ObjectOpenHashMap<ChunkPos, ForceChunk> CHUNKS = new Object2ObjectOpenHashMap<>();
@@ -25,8 +28,9 @@ public class ForceChunkManager
 	        return this.chunkPos.equals(this.entity.chunkPosition());
 	    }
 	}
-	
-	public static void tick(TickEvent.ServerTickEvent event)
+
+    @SubscribeEvent
+	public static void onServerTick(TickEvent.ServerTickEvent event)
 	{
     	Phase phase = event.phase;
     	if(phase == Phase.END)

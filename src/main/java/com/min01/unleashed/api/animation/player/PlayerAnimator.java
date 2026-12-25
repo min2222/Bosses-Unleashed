@@ -104,7 +104,7 @@ public class PlayerAnimator
     }
     
     @SubscribeEvent
-    public static void tick(PlayerTickEvent event)
+    public static void onPlayerTick(PlayerTickEvent event)
     {
     	if(event.phase == Phase.END)
     	{

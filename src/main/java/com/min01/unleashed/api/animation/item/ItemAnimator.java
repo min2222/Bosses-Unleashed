@@ -107,7 +107,7 @@ public class ItemAnimator
     }
     
     @SubscribeEvent
-    public static void tick(LivingTickEvent event)
+    public static void onLivingTick(LivingTickEvent event)
     {
 		LivingEntity entity = event.getEntity();
 	    for(ItemStack stack : getInventoryItems(entity))

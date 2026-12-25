@@ -1,12 +1,18 @@
 package com.min01.unleashed.api.sound;
 
+import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.config.UnleashedConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.world.entity.Mob;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
+@Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class BossMusicPlayer
 {
 	public static BossMusicSoundInstance<?> INSTANCE;
@@ -29,9 +35,10 @@ public class BossMusicPlayer
     	}
     }
     
-    //reset data on ClientPlayerNetworkEvent.LoggingOut;
-    public static void clear()
+    @SubscribeEvent
+    public static void onClientPlayerLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) 
     {
+    	//clear data;
     	INSTANCE = null;
     }
 }
