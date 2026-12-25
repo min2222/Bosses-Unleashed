@@ -26,7 +26,7 @@ public class NoxFireBreathGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) >= 20.0F;
+		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) >= 15.0F;
 	}
 
 	@Override

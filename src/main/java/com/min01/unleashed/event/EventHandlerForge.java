@@ -9,6 +9,7 @@ import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
+import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
 import com.min01.unleashed.tags.UnleashedItemTags;
 import com.min01.unleashed.util.UnleashedUtil;
@@ -29,6 +30,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -47,6 +49,20 @@ public class EventHandlerForge
     public static void onServerTick(TickEvent.ServerTickEvent event)
     {
     	ForceChunkManager.tick(event);
+    }
+    
+    @SubscribeEvent
+    public static void onShieldBlock(ShieldBlockEvent event)
+    {
+    	LivingEntity living = event.getEntity();
+    	DamageSource source = event.getDamageSource();
+    	if(source.getEntity() instanceof NoxEntity nox)
+    	{
+    		if(nox.isEmber())
+    		{
+    			CombatUtil.disableShield(living, source, UnleashedConfig.noxShieldDisableDuration.get());
+    		}
+    	}
     }
 	
     @SubscribeEvent

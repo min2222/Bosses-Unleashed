@@ -8,6 +8,7 @@ import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.item.animation.HarvesterPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
 
@@ -47,7 +48,7 @@ public class HarvesterItem extends SwordItem implements IAnimatableItem
 		if(!PlayerAnimator.isAnimationPlaying(pPlayer))
 		{
 			ItemAnimator.play(pPlayer, stack, 1, CommonUtil.convertToTick(2.125F));
-			pPlayer.getCooldowns().addCooldown(this, 10);
+			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.harvesterCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
 	}

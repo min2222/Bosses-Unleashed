@@ -259,7 +259,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 		{
     		CommonUtil.syncBodyToHead(this);
        		Vec3 start = this.modelPartPos.getPos("groin");
-       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.5F, t -> t != this && !t.isAlliedTo(this), this);
+       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.25F, t -> t != this && !t.isAlliedTo(this), this);
        		rayHit.entities.forEach(t ->
        		{
        			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), UnleashedConfig.noxBreathDamage.get().floatValue()))
@@ -482,7 +482,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     	//slow rotation for breath;
 		if(this.isAnimationPlaying(8))
 		{
-			float maxRot = 1.0F;
+			float maxRot = 0.7F;
 			this.lookAt(this.getTarget(), maxRot, maxRot);
 			this.getLookControl().setLookAt(this.getTarget(), maxRot, maxRot);
 			return;
