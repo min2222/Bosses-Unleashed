@@ -175,57 +175,79 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				}
 			}
 		}
-		//phase2 transition;
-		if(!this.isAnimationPlaying(10))
+		if(this.isAlive())
 		{
-			if(this.getPhase() < 1 && this.getHealth() <= this.getMaxHealth() / 2.0F)
+			//phase2 transition;
+			if(!this.isAnimationPlaying(10))
 			{
-				//clamp health;
-				this.setHealth(this.getMaxHealth() / 2.0F);
-				this.setAnimationState(10);
-				this.setAnimationTick(CommonUtil.convertToTick(7.0F));
-			}
-		}
-		else
-		{
-			//passed tick;
-			int tick = CommonUtil.convertToTick(7.0F) - this.getAnimationTick();
-			if(tick == CommonUtil.convertToTick(4.3F))
-			{
-				if(this.level.isClientSide)
+				if(this.getPhase() < 1 && this.getHealth() <= this.getMaxHealth() / 2.0F)
 				{
-		       		Vec3 pos = this.modelPartPos.getPos("groin");
-					for(int i = 0; i < 30; i++)
+					//clamp health;
+					this.setHealth(this.getMaxHealth() / 2.0F);
+					this.setAnimationState(10);
+					this.setAnimationTick(CommonUtil.convertToTick(7.0F));
+				}
+			}
+			else
+			{
+				//passed tick;
+				int tick = CommonUtil.convertToTick(7.0F) - this.getAnimationTick();
+				if(tick == CommonUtil.convertToTick(4.3F))
+				{
+					if(this.level.isClientSide)
 					{
-						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-						
-						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
-						double motionY = this.random.nextDouble() * 0.3F;
-						double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
-						
-						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offsetX, pos.y, pos.z + offsetZ, motionX, motionY, motionZ);
+			       		Vec3 pos = this.modelPartPos.getPos("groin");
+						for(int i = 0; i < 30; i++)
+						{
+							double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+							double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+							
+							double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+							double motionY = this.random.nextDouble() * 0.3F;
+							double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+							
+							this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offsetX, pos.y, pos.z + offsetZ, motionX, motionY, motionZ);
+						}
+					}
+					this.setPhase(1);
+					this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0D);
+				}
+			}
+			//fireball;
+			if(this.isAnimationPlaying(6))
+			{
+				//passed tick;
+				int tick = CommonUtil.convertToTick(1.75F) - this.getAnimationTick();
+				if(tick <= CommonUtil.convertToTick(0.75F))
+				{
+					if(this.level.isClientSide)
+					{
+			       		Vec3 pos = this.modelPartPos.getPos("breath");
+						for(int i = 0; i < 5; i++)
+						{
+							double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+							double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+							double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+
+							Vec3 start = pos.add(offsetX, offsetY, offsetZ);
+							Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
+							
+							this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
+						}
 					}
 				}
-				this.setPhase(1);
-				this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0D);
 			}
-		}
-		//fireball;
-		if(this.isAnimationPlaying(6))
-		{
-			//passed tick;
-			int tick = CommonUtil.convertToTick(1.75F) - this.getAnimationTick();
-			if(tick <= CommonUtil.convertToTick(0.75F))
+			//breath start;
+			if(this.isAnimationPlaying(7))
 			{
 				if(this.level.isClientSide)
 				{
 		       		Vec3 pos = this.modelPartPos.getPos("breath");
 					for(int i = 0; i < 5; i++)
 					{
-						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
-						double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
-						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
+						double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
+						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
 
 						Vec3 start = pos.add(offsetX, offsetY, offsetZ);
 						Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
@@ -234,107 +256,88 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 					}
 				}
 			}
-		}
-		//breath start;
-		if(this.isAnimationPlaying(7))
-		{
-			if(this.level.isClientSide)
+			//breath attack;
+			if(this.isAnimationPlaying(8))
 			{
-	       		Vec3 pos = this.modelPartPos.getPos("breath");
-				for(int i = 0; i < 5; i++)
+	    		CommonUtil.syncBodyToHead(this);
+	       		Vec3 start = this.modelPartPos.getPos("groin");
+	       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.1F, t -> t != this && !t.isAlliedTo(this), this);
+	       		rayHit.entities.forEach(t ->
+	       		{
+	       			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), UnleashedConfig.noxBreathDamage.get().floatValue()))
+	       			{
+	       				t.setSecondsOnFire(UnleashedConfig.noxBreathFireDuration.get());
+	       			}
+	       		});
+				if(this.level.isClientSide)
 				{
-					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
-					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
-					double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
-
-					Vec3 start = pos.add(offsetX, offsetY, offsetZ);
-					Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
-					
-					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
-				}
-			}
-		}
-		//breath attack;
-		if(this.isAnimationPlaying(8))
-		{
-    		CommonUtil.syncBodyToHead(this);
-       		Vec3 start = this.modelPartPos.getPos("groin");
-       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.1F, t -> t != this && !t.isAlliedTo(this), this);
-       		rayHit.entities.forEach(t ->
-       		{
-       			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), UnleashedConfig.noxBreathDamage.get().floatValue()))
-       			{
-       				t.setSecondsOnFire(UnleashedConfig.noxBreathFireDuration.get());
-       			}
-       		});
-			if(this.level.isClientSide)
-			{
-				float yRot = (float) Math.toRadians(-this.yBodyRot + 180.0F);
-				//start;
-				for(int i = 0; i < 10; i++)
-				{
-					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-					double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-
-					double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-					double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-					double motionZ = this.random.nextDouble() * 0.2F;
-					
-					Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ - 0.5F).yRot(yRot);
-					Vec3 motion = new Vec3(motionX, motionY, motionZ).yRot(yRot);
-
-					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), start.x + offset.x, start.y + offset.y, start.z + offset.z, motion.x, motion.y, motion.z);
-				}
-
-				Vec3 collidePos = rayHit.collidePos;
-				Vec3 direction = CommonUtil.getVectorToward(start, collidePos, 1.0F);
-				
-				float spacing = 0.5F;
-				
-				//ray;
-		        for(float dist = spacing; dist <= start.distanceTo(collidePos); dist += spacing)
-		        {
-		        	Vec3 pos = start.add(direction.scale(dist));
+					float yRot = (float) Math.toRadians(-this.yBodyRot + 180.0F);
+					//start;
 					for(int i = 0; i < 10; i++)
 					{
 						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
 						double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
 						double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-						
-						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
-						double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
-						double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
 
-						Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ + 0.25F).yRot(yRot);
-						Vec3 motion = new Vec3(motionX, motionY, motionZ - 0.7F).yRot(yRot);
-			        	
-			        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);	
+						double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+						double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+						double motionZ = this.random.nextDouble() * 0.2F;
+						
+						Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ - 0.5F).yRot(yRot);
+						Vec3 motion = new Vec3(motionX, motionY, motionZ).yRot(yRot);
+
+						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), start.x + offset.x, start.y + offset.y, start.z + offset.z, motion.x, motion.y, motion.z);
 					}
-		        }
+
+					Vec3 collidePos = rayHit.collidePos;
+					Vec3 direction = CommonUtil.getVectorToward(start, collidePos, 1.0F);
+					
+					float spacing = 0.5F;
+					
+					//ray;
+			        for(float dist = spacing; dist <= start.distanceTo(collidePos); dist += spacing)
+			        {
+			        	Vec3 pos = start.add(direction.scale(dist));
+						for(int i = 0; i < 10; i++)
+						{
+							double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+							double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+							double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+							
+							double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
+							double motionY = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
+							double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.25F;
+
+							Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ + 0.25F).yRot(yRot);
+							Vec3 motion = new Vec3(motionX, motionY, motionZ - 0.7F).yRot(yRot);
+				        	
+				        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);	
+						}
+			        }
+				}
 			}
+	    	//tornado attack;
+	    	if(this.isAnimationPlaying(12))
+	    	{
+	    		if(this.tickCount % 5 == 0)
+	    		{
+	    			double speed = 0.1F;
+	    			if(this.getTarget() != null)
+	    			{
+	    				speed = CommonUtil.getSpeedToward(this, this.position(), this.getTarget().position());
+	    			}
+	        		CombatUtil.dashToward(this, Math.min(speed, 0.75F), 0);
+	    		}
+	    		AABB aabb = AABB.ofSize(this.getEyePosition().subtract(0.0F, 1.0F, 0.0F), 3.5F, 3.5F, 3.5F);
+	    		//debug
+	    		//CommonUtil.spawnDebugParticle(this.level, aabb);
+				List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this && !t.isAlliedTo(this));
+				list.forEach(t -> 
+				{
+					this.doHurtTarget(t);
+				});
+	    	}
 		}
-    	//tornado attack;
-    	if(this.isAnimationPlaying(12))
-    	{
-    		if(this.tickCount % 5 == 0)
-    		{
-    			double speed = 0.1F;
-    			if(this.getTarget() != null)
-    			{
-    				speed = CommonUtil.getSpeedToward(this, this.position(), this.getTarget().position());
-    			}
-        		CombatUtil.dashToward(this, Math.min(speed, 0.75F), 0);
-    		}
-    		AABB aabb = AABB.ofSize(this.getEyePosition().subtract(0.0F, 1.0F, 0.0F), 3.5F, 3.5F, 3.5F);
-    		//debug
-    		//CommonUtil.spawnDebugParticle(this.level, aabb);
-			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != this && !t.isAlliedTo(this));
-			list.forEach(t -> 
-			{
-				this.doHurtTarget(t);
-			});
-    	}
     }
     
     @Override
@@ -444,6 +447,20 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     protected void tickDeath()
     {
     	++this.deathTime;
+    	if(this.deathTime >= CommonUtil.convertToTick(1.5F))
+    	{
+			for(int i = 0; i < 60; i++)
+			{
+				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.8F;
+				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.8F;
+				
+				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
+				double motionY = this.random.nextDouble() * 0.5F;
+				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
+				
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 1.5F, this.getZ() + offsetZ, motionX, motionY, motionZ);
+			}
+    	}
     	if(this.deathTime >= CommonUtil.convertToTick(2.25F) && !this.level.isClientSide && !this.isRemoved()) 
     	{
     		this.level.broadcastEntityEvent(this, (byte) 60);
