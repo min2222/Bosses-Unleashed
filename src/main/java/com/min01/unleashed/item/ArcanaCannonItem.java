@@ -35,6 +35,7 @@ public class ArcanaCannonItem extends TooltipItem
 		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), pLevel);
 		fireball.setOwner(pLivingEntity);
 		fireball.setDamage(UnleashedConfig.cannonDamage.get().floatValue());
+		fireball.setFireSecond(UnleashedConfig.cannonFireDuration.get());
 		fireball.setScale(2.0F);
 		fireball.setPos(pLivingEntity.getEyePosition());
 		fireball.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 0.5F, 0.0F);

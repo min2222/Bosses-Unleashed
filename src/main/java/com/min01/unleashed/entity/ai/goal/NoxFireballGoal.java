@@ -29,7 +29,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.distanceTo(this.mob.getTarget()) >= 8.0F;
+		return super.canUse() && (this.mob.distanceTo(this.mob.getTarget()) >= 8.0F || this.mob.distanceTo(this.mob.getTarget()) <= 4.0F);
 	}
 	
 	@Override
@@ -38,6 +38,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), this.mob.level);
 		fireball.setOwner(this.mob);
 		fireball.setDamage(UnleashedConfig.noxFireballDamage.get().floatValue());
+		fireball.setFireSecond(UnleashedConfig.noxFireballFireDuration.get());
 		fireball.setScale(3.0F);
 		fireball.setPos(this.mob.getModelPartPos().getPos("groin"));
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.5F, 0.0F);

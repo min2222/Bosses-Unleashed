@@ -30,6 +30,7 @@ import net.minecraft.world.phys.HitResult;
 public class ArcanaFireballEntity extends AbstractThrowableProjectile
 {
 	private static final EntityDataAccessor<Boolean> SPAWN_PILLAR = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> FIRE_SECOND = SynchedEntityData.defineId(ArcanaFireballEntity.class, EntityDataSerializers.INT);
 	
 	public ArcanaFireballEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel) 
 	{
@@ -41,6 +42,7 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 	{
 		super.defineSynchedData();
 		this.entityData.define(SPAWN_PILLAR, true);
+		this.entityData.define(FIRE_SECOND, 3);
 	}
 	
 	@Override
@@ -54,20 +56,6 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 	protected float getGravity()
 	{
 		return 0.01F;
-	}
-	
-	@Override
-	public void addAdditionalSaveData(CompoundTag pCompound)
-	{
-		super.addAdditionalSaveData(pCompound);
-		pCompound.putBoolean("SpawnPillar", this.spawnPillar());
-	}
-	
-	@Override
-	public void readAdditionalSaveData(CompoundTag pCompound)
-	{
-		super.readAdditionalSaveData(pCompound);
-		this.setSpawnPillar(pCompound.getBoolean("SpawnPillar"));
 	}
 	
 	@Override
@@ -139,7 +127,10 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getScale() / 2.0F), this::canHit);
 		list.forEach(t ->
 		{
-			t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), this.getDamage());
+			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), this.getDamage()))
+			{
+				t.setSecondsOnFire(this.getFireSecond());
+			}
 		});
 		
 		this.playSound(SoundEvents.GENERIC_EXPLODE);
@@ -162,6 +153,22 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		return super.canHit(entity);
 	}
 	
+	@Override
+	public void addAdditionalSaveData(CompoundTag pCompound)
+	{
+		super.addAdditionalSaveData(pCompound);
+		pCompound.putBoolean("SpawnPillar", this.spawnPillar());
+		pCompound.putInt("FireSecond", this.getFireSecond());
+	}
+	
+	@Override
+	public void readAdditionalSaveData(CompoundTag pCompound)
+	{
+		super.readAdditionalSaveData(pCompound);
+		this.setSpawnPillar(pCompound.getBoolean("SpawnPillar"));
+		this.setFireSecond(pCompound.getInt("FireSecond"));
+	}
+	
 	public boolean spawnPillar()
 	{
 		return this.entityData.get(SPAWN_PILLAR);
@@ -170,5 +177,15 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 	public void setSpawnPillar(boolean value)
 	{
 		this.entityData.set(SPAWN_PILLAR, value);
+	}
+	
+	public void setFireSecond(int second)
+	{
+		this.entityData.set(FIRE_SECOND, second);
+	}
+	
+	public int getFireSecond()
+	{
+		return this.entityData.get(FIRE_SECOND);
 	}
 }
