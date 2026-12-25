@@ -1,17 +1,15 @@
 package com.min01.unleashed.api.animation.player;
 
-import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 import org.apache.commons.lang3.ArrayUtils;
-import org.joml.Vector3f;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
-import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
+import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.event.PlayerAnimationEvent;
 import com.min01.unleashed.capabilities.IPlayerAnimationCapability;
 import com.min01.unleashed.capabilities.PlayerAnimationCapabilityImpl;
@@ -21,7 +19,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -34,9 +31,9 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -54,19 +51,35 @@ import net.minecraftforge.network.PacketDistributor;
 @Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerAnimator 
 {
-	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
-	
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent event)
+    {
+    	if(event.phase == Phase.END)
+    	{
+    		Player player = event.player;
+    		tick(player);
+			ItemAnimator.tick(player);
+    	}
+    }
+    
+    public static void tick(LivingEntity entity)
+    {
+    	IPlayerAnimationCapability cap = getPlayerAnimationCapability(entity);
+		Animation animation = cap.getAnimation();
+		
+		//only when animation is set;
+		if(animation.getItem() != null)
+		{
+	       	send(entity, cap);
+		}
+    }
+    
     public static void play(Entity player, int state, int tick)
     {
     	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
         cap.setAnimationState(state);
         cap.setAnimationTick(tick);
         send(player, cap);
-    }
-    
-    public static void stop(Entity player)
-    {
-    	play(player, 0, 0);
     }
     
     public static IPlayerAnimationCapability getPlayerAnimationCapability(Entity player)
@@ -77,10 +90,7 @@ public class PlayerAnimator
     public static void setAnimation(Entity player, Animation animation)
     {
     	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
-    	if(cap.getAnimation().getItem() != animation.getItem())
-    	{
-        	cap.setAnimation(animation);
-    	}
+    	cap.setAnimation(animation);
     }
     
     public static Animation getAnimation(Entity player)
@@ -102,116 +112,6 @@ public class PlayerAnimator
             UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new UpdatePlayerAnimationPacket(player.getUUID(), cap.getAnimationState(), cap.getAnimationTick()));
         }
     }
-    
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent event)
-    {
-    	if(event.phase == Phase.END)
-    	{
-    		Player player = event.player;
-        	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
-            int prevTick = cap.getAnimationTick();
-            int prevState = cap.getAnimationState();
-            cap.tick(player, ItemStack.EMPTY);
-            if(cap.getAnimationTick() != prevTick || cap.getAnimationState() != prevState)
-            {
-               	send(player, cap);
-            }
-    	}
-    }
-
-	//copied from AdvancedKeyframeAnimations
-	@OnlyIn(Dist.CLIENT)
-	public static void animate(PlayerModel<?> model, AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
-	{
-		state.updateTime(ageInTicks, 1.0F);
-		state.setDefinition(definition);
-
-		AnimationStateHolder stateHolder = state.stateHolder();
-		AdvancedAnimationState prevState = stateHolder.prevState();
-		
-		if(prevState == null)
-		{
-			//normal animating;
-			state.ifStarted(t ->
-			{
-				animate(model, definition, state.normalizeAngle, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
-			});
-		}
-		else if(state.isStarted())
-		{
-			animate(model, state, prevState, definition, state.getAccumulatedTime(), 1.0F);
-		}
-	}
-	
-	//copied from AdvancedKeyframeAnimations
-	@OnlyIn(Dist.CLIENT)
-	public static void animate(PlayerModel<?> model, AnimationDefinition pAnimationDefinition, boolean normalizeAngle, long pAccumulatedTime, float pScale, Vector3f pAnimationVecCache)
-	{
-		float elapsed = AdvancedKeyframeAnimations.getElapsedSeconds(pAnimationDefinition, pAccumulatedTime);
-		for(Map.Entry<String, List<AnimationChannel>> entry : pAnimationDefinition.boneAnimations().entrySet())
-		{
-			for(ModelPart part : getPlayerModelPart(model, entry.getKey()))
-			{
-				AdvancedKeyframeAnimations.animate(part, entry.getValue(), normalizeAngle, elapsed, pScale, pAnimationVecCache);
-			}
-		}
-	}
-
-	//copied from AdvancedKeyframeAnimations
-	@OnlyIn(Dist.CLIENT)
-	public static void animate(PlayerModel<?> model, AdvancedAnimationState state, AdvancedAnimationState prevState, AnimationDefinition definition, long accumulatedTime, float scale)
-	{
-		AnimationDefinition prevDefinition = prevState.definition();
-		Map<String, List<AnimationChannel>> boneAnimations = definition.boneAnimations();
-		Map<String, List<AnimationChannel>> prevBoneAnimations = prevDefinition.boneAnimations();
-
-		float time = Mth.clamp((state.getAccumulatedTime() / 1000.0F) / state.lerpSpeed, 0.0F, 1.0F);
-
-		if(time >= 1.0F)
-		{
-			//lerp finished, normal animating;
-			animate(model, definition, state.normalizeAngle, accumulatedTime, scale, ANIMATION_VECTOR_CACHE);
-			return;
-		}
-		
-	    float elapsed = AdvancedKeyframeAnimations.getElapsedSeconds(definition, accumulatedTime);
-	    float prevElapsed;
-	    float prevScale;
-	    
-		//limbSwing and limbSwingAmount is greater than zero (default is -1);
-	    if(prevState.isWalkAnim())
-	    {
-	        prevElapsed = AdvancedKeyframeAnimations.getElapsedSeconds(prevDefinition, prevState.limbSwing());
-	        prevScale = prevState.limbSwingAmount();
-	    }
-	    else
-	    {
-	        prevElapsed = AdvancedKeyframeAnimations.getElapsedSeconds(prevDefinition, prevState.getAccumulatedTime());
-	        prevScale = 1.0F;
-	    }
-
-		for(String name : boneAnimations.keySet()) 
-		{
-			for(ModelPart part : getPlayerModelPart(model, name))
-			{
-				AdvancedKeyframeAnimations.animate(part, name, boneAnimations, prevBoneAnimations, state.lerpAngle, state.normalizeAngle, elapsed, prevElapsed, scale, prevScale, time);
-			}
-		}
-
-		for(String name : prevBoneAnimations.keySet())
-		{
-			//already done in first loop;
-		    if(boneAnimations.containsKey(name)) 
-		    {
-		    	continue;
-		    }
-			for(ModelPart part : getPlayerModelPart(model, name))
-			{
-				AdvancedKeyframeAnimations.animate(part, name, boneAnimations, prevBoneAnimations, state.lerpAngle, state.normalizeAngle, elapsed, prevElapsed, scale, prevScale, time);
-			}
-		}
-	}
 
 	@OnlyIn(Dist.CLIENT)
 	public static ModelPart[] getPlayerModelPart(PlayerModel<?> model, String... name)
@@ -230,7 +130,8 @@ public class PlayerAnimator
 		//root;
 		if(name.equals("Player"))
 		{
-			return new ModelPart[] { model.head, model.hat, model.body, model.jacket, model.leftArm, model.leftSleeve, model.rightArm, model.rightSleeve, model.leftLeg, model.leftPants, model.rightLeg, model.rightPants };
+	    	IPlayerModel playerModel = (IPlayerModel) model;
+			return new ModelPart[] { playerModel.bossesunleashed$root() };
 		}
 		if(name.equals("Head"))
 		{
@@ -262,11 +163,26 @@ public class PlayerAnimator
 	@OnlyIn(Dist.CLIENT)
 	public static void resetPose(PlayerModel<?> model)
 	{
-		for(ModelPart part : getPlayerModelPart(model, "Player"))
-		{
-			part.resetPose();
-		}
+    	IPlayerModel playerModel = (IPlayerModel) model;
+    	ModelPart root = playerModel.bossesunleashed$root();
+    	root.getAllParts().forEach(ModelPart::resetPose);
 	}
+
+	@OnlyIn(Dist.CLIENT)
+	public static void animate(PlayerModel<?> model, AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
+    {
+        AdvancedKeyframeAnimations.animate(t -> 
+        {
+        	ModelPart[] part = getPlayerModelPart(model, t);
+        	return part.length > 0 ? Optional.of(part[0]): Optional.empty();
+        }, state, definition, ageInTicks);
+        //overlay;
+        AdvancedKeyframeAnimations.animate(t -> 
+        {
+        	ModelPart[] part = getPlayerModelPart(model, t);
+        	return part.length > 1 ? Optional.of(part[1]): Optional.empty();
+        }, state, definition, ageInTicks);
+    }
 
 	@OnlyIn(Dist.CLIENT)
 	public static void animateFirstPerson(RenderHandEvent event)

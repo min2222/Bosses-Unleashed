@@ -32,8 +32,9 @@ public class ClientEventHandlerForge
     public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) 
     {
     	Player player = event.getEntity();
+		PoseStack stack = event.getPoseStack();	
     	float partialTick = event.getPartialTick();
-		PoseStack stack = event.getPoseStack();
+    	
     	if(UnleashedUtil.isDash(player))
     	{
     		float yRot = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);

@@ -17,6 +17,7 @@ import com.min01.unleashed.world.UnleashedStructures;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -47,6 +48,7 @@ public class BossesUnleashed
 		
 		UnleashedNetwork.registerMessages();
 		ctx.registerConfig(Type.COMMON, UnleashedConfig.CONFIG_SPEC, "bosses-unleashed.toml");
+		MinecraftForge.EVENT_BUS.addGenericListener(ItemStack.class, UnleashedCapabilities::onAttachItemStackCapabilities);
 		MinecraftForge.EVENT_BUS.addGenericListener(Entity.class, UnleashedCapabilities::onAttachEntityCapabilities);
 	}
 	

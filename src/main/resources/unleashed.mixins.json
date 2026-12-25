@@ -12,6 +12,7 @@
 	"client": [
 		"MixinHumanoidArmorLayer",
 		"MixinPlayerModel",
+		"MixinAgeableListModel",
 		"LivingEntityRendererInvoker"
 	],
 	"server": [

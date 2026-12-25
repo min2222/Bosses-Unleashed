@@ -3,7 +3,6 @@ package com.min01.unleashed.item.animation;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.IAnimatableModel;
-import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.item.UnleashedItems;
 
@@ -45,10 +44,10 @@ public class DestroyerPlayerAnimation extends Animation
 	@Override
 	public void animate(IAnimatableModel<ItemStack> model, float partialTicks)
 	{
-		ItemAnimator.animate(model, this.idleAnimationState, DestroyerAnimation.IDLE, partialTicks);
-		ItemAnimator.animate(model, this.swingAnimationState, DestroyerAnimation.SWING, partialTicks);
-		ItemAnimator.animate(model, this.smashAnimationState, DestroyerAnimation.SMASH, partialTicks);
-		ItemAnimator.animate(model, this.comboAnimationState, DestroyerAnimation.COMBO, partialTicks);
+		model.animate(this.idleAnimationState, DestroyerAnimation.IDLE, partialTicks);
+		model.animate(this.swingAnimationState, DestroyerAnimation.SWING, partialTicks);
+		model.animate(this.smashAnimationState, DestroyerAnimation.SMASH, partialTicks);
+		model.animate(this.comboAnimationState, DestroyerAnimation.COMBO, partialTicks);
 	}
 
 	@OnlyIn(Dist.CLIENT)
@@ -56,15 +55,12 @@ public class DestroyerPlayerAnimation extends Animation
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		//prevent swing anim;
-    	if(this.preventSwing())
-    	{
-    		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
-    		{
-    			part.xRot = 0.0F;
-    			part.yRot = 0.0F;
-    			part.zRot = 0.0F;
-    		}
-    	}
+		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
+		{
+			part.xRot = 0.0F;
+			part.yRot = 0.0F;
+			part.zRot = 0.0F;
+		}
     	
     	PlayerAnimator.animate(model, this.idleAnimationState, DestroyerAnimation.IDLE, ageInTicks);
     	PlayerAnimator.animate(model, this.swingAnimationState, DestroyerAnimation.SWING, ageInTicks);
@@ -75,6 +71,6 @@ public class DestroyerPlayerAnimation extends Animation
 	@Override
 	public boolean preventSwing()
 	{
-		return this.isAnimationPlaying() || this.idleAnimationState.isStarted();
+		return true;
 	}
 }

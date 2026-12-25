@@ -28,6 +28,52 @@ public class Animation implements IAnimatable
 		this.item = item;
 	}
 	
+	//both side;
+	protected void tick(LivingEntity entity, ItemStack stack)
+	{
+		
+	}
+	
+	//client side only;
+	protected void animate(LivingEntity entity, ItemStack stack)
+	{
+
+	}
+	
+	public void onAnimationTick(LivingEntity entity, ItemStack stack)
+	{
+		//animation state should always updating;
+		if(entity.level.isClientSide)
+		{
+			this.animate(entity, stack);
+		}
+
+	    //reset animation if not holding item;
+	    if(!entity.isHolding(this.item))
+	    {
+	    	this.animationState = 0;
+	    	this.animationTick = 0;
+	    }
+	    else
+	    {
+		    if(this.animationTick > 0)
+		    {
+	            this.animationTick--;
+		    }
+		    
+		    if(this.animationState != 0 && this.animationTick <= 0)
+		    {
+	    		//return false to prevent state reset;
+		    	if(this.onAnimationEnd(this.animationState))
+		    	{
+		    		this.animationState = 0;
+		    	}
+		    }
+		    
+			this.tick(entity, stack);
+	    }
+	}
+	
 	//for item;
 	@OnlyIn(Dist.CLIENT)
 	public void animate(IAnimatableModel<ItemStack> model, float partialTicks)
@@ -41,49 +87,7 @@ public class Animation implements IAnimatable
 	{
 		
 	}
-	
-	//client side only;
-	protected void animate(LivingEntity entity, ItemStack stack)
-	{
 
-	}
-	
-	//both side;
-	protected void tick(LivingEntity entity, ItemStack stack)
-	{
-		
-	}
-	
-	//used in InputEvent.InteractionKeyMappingTriggered#setSwingHand
-	public boolean preventSwing()
-	{
-		return false;
-	}
-	
-	public void onAnimationTick(LivingEntity entity, ItemStack stack)
-	{
-	    if(this.animationTick > 0)
-	    {
-            this.animationTick--;
-	    }
-	    
-	    if(this.animationState != 0 && this.animationTick <= 0)
-	    {
-    		//return false to prevent state reset;
-	    	if(this.onAnimationEnd(this.animationState))
-	    	{
-	    		this.animationState = 0;
-	    	}
-	    }
-	    
-		this.tick(entity, stack);
-		if(entity.level.isClientSide)
-		{
-			this.animate(entity, stack);
-		}
-	}
-
-    //usually player animation is played through specific item;
 	public void animateWhen(AdvancedAnimationState state, boolean condition, LivingEntity entity, int tickCount)
 	{
 		state.animateWhen(condition && this.isHolding(entity), tickCount);
@@ -96,6 +100,12 @@ public class Animation implements IAnimatable
 			return false;
 		}
 		return entity.isHolding(this.item);
+	}
+	
+	//used in InputEvent.InteractionKeyMappingTriggered#setSwingHand
+	public boolean preventSwing()
+	{
+		return false;
 	}
 	
 	public CompoundTag write()

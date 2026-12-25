@@ -9,8 +9,6 @@ import com.min01.unleashed.api.animation.IAnimatable;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
@@ -32,12 +30,6 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 	public void deserializeNBT(CompoundTag nbt)
 	{
 		this.animation.read(nbt);
-	}
-
-	@Override
-	public void tick(LivingEntity entity, ItemStack stack)
-	{
-	    this.animation.onAnimationTick(entity, stack);
 	}
 
 	@Override

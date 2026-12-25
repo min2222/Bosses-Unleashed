@@ -3,7 +3,6 @@ package com.min01.unleashed.item.animation;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.IAnimatableModel;
-import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.item.UnleashedItems;
 
@@ -43,9 +42,9 @@ public class HarvesterPlayerAnimation extends Animation
 	@Override
 	public void animate(IAnimatableModel<ItemStack> model, float partialTicks)
 	{
-		ItemAnimator.animate(model, this.idleAnimationState, HarvesterAnimation.IDLE, partialTicks);
-		ItemAnimator.animate(model, this.comboAnimationState, HarvesterAnimation.COMBO, partialTicks);
-		ItemAnimator.animate(model, this.tornadoAnimationState, HarvesterAnimation.TORNADO, partialTicks);
+		model.animate(this.idleAnimationState, HarvesterAnimation.IDLE, partialTicks);
+		model.animate(this.comboAnimationState, HarvesterAnimation.COMBO, partialTicks);
+		model.animate(this.tornadoAnimationState, HarvesterAnimation.TORNADO, partialTicks);
 	}
 
 	@OnlyIn(Dist.CLIENT)
@@ -53,15 +52,12 @@ public class HarvesterPlayerAnimation extends Animation
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		//prevent swing anim;
-    	if(this.preventSwing())
-    	{
-    		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
-    		{
-    			part.xRot = 0.0F;
-    			part.yRot = 0.0F;
-    			part.zRot = 0.0F;
-    		}
-    	}
+		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
+		{
+			part.xRot = 0.0F;
+			part.yRot = 0.0F;
+			part.zRot = 0.0F;
+		}
     	
     	PlayerAnimator.animate(model, this.idleAnimationState, HarvesterAnimation.IDLE, ageInTicks);
     	PlayerAnimator.animate(model, this.comboAnimationState, HarvesterAnimation.COMBO, ageInTicks);
@@ -71,6 +67,6 @@ public class HarvesterPlayerAnimation extends Animation
 	@Override
 	public boolean preventSwing()
 	{
-		return this.isAnimationPlaying() || this.idleAnimationState.isStarted();
+		return true;
 	}
 }

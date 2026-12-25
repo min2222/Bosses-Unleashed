@@ -1,9 +1,6 @@
 package com.min01.unleashed.item.model;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.animation.Animation;
-import com.min01.unleashed.api.animation.IAnimatableModel;
-import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -17,9 +14,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.world.item.ItemStack;
 
-public class DestroyerModel extends Model implements IAnimatableModel<ItemStack>
+public class DestroyerModel extends Model
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BossesUnleashed.location("destroyer"), "main");
 
@@ -50,21 +46,8 @@ public class DestroyerModel extends Model implements IAnimatableModel<ItemStack>
 	}
 	
 	@Override
-	public void setupAnim(ItemStack stack, float pAgeInTicks)
-	{
-		Animation animation = ItemAnimator.getAnimation(stack);
-		animation.animate(this, pAgeInTicks);
-	}
-	
-	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
 		weapon.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-	}
-
-	@Override
-	public ModelPart root()
-	{
-		return this.weapon;
 	}
 }

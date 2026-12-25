@@ -3,6 +3,7 @@ package com.min01.unleashed.api.animation;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 import org.joml.Vector3f;
 
@@ -26,6 +27,13 @@ public class AdvancedKeyframeAnimations
 
 	public static void animate(HierarchicalModel<?> model, AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
 	{
+		//i believe you Embeddium;
+		//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
+		animate(t -> model.getAnyDescendantWithName(t), state, definition, ageInTicks);
+	}
+	
+	public static void animate(Function<String, Optional<ModelPart>> function, AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
+	{
 		state.updateTime(ageInTicks, 1.0F);
 		state.setDefinition(definition);
 
@@ -40,7 +48,7 @@ public class AdvancedKeyframeAnimations
 		}
 		else if(currentState == state)
 		{
-			animate(model, null, state, prevState, definition, state.getAccumulatedTime(), 1.0F);
+			animate(function, state, prevState, definition, state.getAccumulatedTime(), 1.0F);
 		}
 	}
 
@@ -65,11 +73,13 @@ public class AdvancedKeyframeAnimations
 		{
 			//keep update until stop;
 			state.setLimbSwing(swing, swingAmount);
-			animate(model, null, state, prevState, definition, swing, swingAmount);
+			//i believe you Embeddium;
+			//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
+			animate(t -> model.getAnyDescendantWithName(t), state, prevState, definition, swing, swingAmount);
 		}
 	}
 	
-	public static void animate(HierarchicalModel<?> model, ModelPart root, AdvancedAnimationState state, AdvancedAnimationState prevState, AnimationDefinition definition, long accumulatedTime, float scale)
+	public static void animate(Function<String, Optional<ModelPart>> function, AdvancedAnimationState state, AdvancedAnimationState prevState, AnimationDefinition definition, long accumulatedTime, float scale)
 	{
 		AnimationDefinition prevDefinition = prevState.definition();
 		//rare case;
@@ -85,7 +95,7 @@ public class AdvancedKeyframeAnimations
 		if(time >= 1.0F)
 		{
 			//lerp finished, normal animating;
-			animate(model, definition, state.normalizeAngle, accumulatedTime, scale, ANIMATION_VECTOR_CACHE);
+			animate(function, definition, state.normalizeAngle, accumulatedTime, scale, ANIMATION_VECTOR_CACHE);
 			return;
 		}
 		
@@ -107,9 +117,7 @@ public class AdvancedKeyframeAnimations
 
 		for(String name : boneAnimations.keySet()) 
 		{
-			//i believe you Embeddium;
-			//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
-			Optional<ModelPart> optional = model != null ? model.getAnyDescendantWithName(name) : getAnyDescendantWithName(root, name);
+			Optional<ModelPart> optional = function.apply(name);
 			if(optional.isEmpty())
 			{
 				continue;
@@ -124,9 +132,7 @@ public class AdvancedKeyframeAnimations
 		    {
 		    	continue;
 		    }
-			//i believe you Embeddium;
-			//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
-			Optional<ModelPart> optional = model != null ? model.getAnyDescendantWithName(name) : getAnyDescendantWithName(root, name);
+			Optional<ModelPart> optional = function.apply(name);
 			if(optional.isEmpty())
 			{
 				continue;
@@ -259,44 +265,22 @@ public class AdvancedKeyframeAnimations
 	}
 	
     //split version of KeyframeAnimations#animate;
-	public static void animate(HierarchicalModel<?> model, AnimationDefinition pAnimationDefinition, boolean normalizeAngle, long pAccumulatedTime, float pScale, Vector3f pAnimationVecCache)
+	public static void animate(Function<String, Optional<ModelPart>> function, AnimationDefinition animationDefinition, boolean normalizeAngle, long accumulatedTime, float scale, Vector3f animationVecCache)
 	{
-		float elapsed = getElapsedSeconds(pAnimationDefinition, pAccumulatedTime);
-		for(Map.Entry<String, List<AnimationChannel>> entry : pAnimationDefinition.boneAnimations().entrySet())
+		float elapsed = getElapsedSeconds(animationDefinition, accumulatedTime);
+		for(Map.Entry<String, List<AnimationChannel>> entry : animationDefinition.boneAnimations().entrySet())
 		{
-			Optional<ModelPart> optional = model.getAnyDescendantWithName(entry.getKey());
+			Optional<ModelPart> optional = function.apply(entry.getKey());
 			List<AnimationChannel> list = entry.getValue();
 			optional.ifPresent(part ->
 			{
-				animate(part, list, normalizeAngle, elapsed, pScale, pAnimationVecCache);
+				list.forEach(channel ->
+				{
+					sample(channel, normalizeAngle, elapsed, scale, animationVecCache);
+					channel.target().apply(part, animationVecCache);
+				});
 			});
 		}
-	}
-	
-    //split version of KeyframeAnimations#animate;
-	public static void animate(ModelPart part, List<AnimationChannel> list, boolean normalizeAngle, float elapsed, float pScale, Vector3f pAnimationVecCache)
-	{
-		list.forEach(channel ->
-		{
-			sample(channel, normalizeAngle, elapsed, pScale, pAnimationVecCache);
-			channel.target().apply(part, pAnimationVecCache);
-		});
-	}
-
-	//vanilla copy, doesn't receive patch from Embeddium but it's probably be fine;
-	public static Optional<ModelPart> getAnyDescendantWithName(ModelPart root, String pName) 
-	{
-		if(root != null)
-		{
-			return root.getAllParts().filter(t -> 
-			{
-				return t.hasChild(pName);
-			}).findFirst().map(t ->
-			{
-				return t.getChild(pName);
-			});
-		}
-		return Optional.empty();
 	}
 	
 	public static class AnimationStateHolder

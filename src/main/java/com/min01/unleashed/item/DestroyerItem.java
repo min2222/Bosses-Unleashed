@@ -1,10 +1,10 @@
 package com.min01.unleashed.item;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
@@ -16,7 +16,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -27,7 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 
@@ -57,30 +55,6 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	}
 	
 	@Override
-	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
-	{
-		ItemAnimator.setAnimations(pEntity, pStack, new DestroyerPlayerAnimation());
-		if(!pIsSelected)
-		{
-			ItemAnimator.stop(pEntity, pStack);
-		}
-	}
-	
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer)
-	{
-		/*consumer.accept(new IClientItemExtensions()
-		{
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer()
-			{
-				Minecraft minecraft = Minecraft.getInstance();
-				return new DestroyerRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
-			}
-		});*/
-	}
-	
-	@Override
 	public void appendHoverText(ItemStack pStack, Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) 
 	{
 		pTooltipComponents.add(Component.translatable(this.getDescriptionId() + ".tooltip").withStyle(ChatFormatting.DARK_PURPLE));
@@ -107,5 +81,11 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) 
 	{
 		return newStack.getItem() != this;
+	}
+	
+	@Override
+	public Animation getAnimation()
+	{
+		return new DestroyerPlayerAnimation();
 	}
 }
