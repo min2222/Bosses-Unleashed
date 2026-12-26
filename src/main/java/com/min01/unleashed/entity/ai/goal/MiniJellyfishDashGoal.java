@@ -1,7 +1,6 @@
 package com.min01.unleashed.entity.ai.goal;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
@@ -45,7 +44,7 @@ public class MiniJellyfishDashGoal extends AbstractAnimationGoal<MiniJellyfishEn
 	public void tick() 
 	{
 		super.tick();
-		CombatUtil.lookAtDirection(this.mob, Anchor.EYES);
+		CommonUtil.lookAtDirection(this.mob, Anchor.EYES);
 	}
 	
 	@Override

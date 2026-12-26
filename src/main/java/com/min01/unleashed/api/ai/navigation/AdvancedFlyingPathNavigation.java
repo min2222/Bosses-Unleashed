@@ -8,16 +8,16 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
 
-public class NoSpinFlyingPathNavigation extends FlyingPathNavigation
+public class AdvancedFlyingPathNavigation extends FlyingPathNavigation
 {
     public float distanceModifier = 0.5F;
     
-    public NoSpinFlyingPathNavigation(Mob entity, Level world) 
+    public AdvancedFlyingPathNavigation(Mob entity, Level world) 
     {
         super(entity, world);
     }
     
-    public NoSpinFlyingPathNavigation(Mob entity, Level world, float distanceModifier) 
+    public AdvancedFlyingPathNavigation(Mob entity, Level world, float distanceModifier) 
     {
         super(entity, world);
         this.distanceModifier = distanceModifier;

@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -62,7 +61,7 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 				{
 					speed = CommonUtil.getSpeedToward(this.mob, this.mob.position(), this.mob.getTarget().position());
 				}
-				CombatUtil.dashToward(this.mob, Math.min(speed, 3.0F), 0.0F);
+				CommonUtil.dashToward(this.mob, Math.min(speed, 3.0F), 0.0F);
 				this.mob.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
 			}
 			if(passedTick <= startTick)

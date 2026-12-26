@@ -124,7 +124,7 @@ public abstract class AbstractThrowableProjectile extends ThrowableProjectile
 		{
 			this.setDamage(pCompound.getFloat("Damage"));
 		}
-    	//getFloat return 0 if no tag;
+    	//getFloat return 0 if not contains;
 		if(pCompound.contains("Scale"))
 		{
 			this.setScale(pCompound.getFloat("Scale"));

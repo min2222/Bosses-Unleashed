@@ -28,59 +28,68 @@ public class CameraShakeEntity extends Entity
     private static final EntityDataAccessor<Float> MAGNITUDE = SynchedEntityData.defineId(CameraShakeEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> DURATION = SynchedEntityData.defineId(CameraShakeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FADE_DURATION = SynchedEntityData.defineId(CameraShakeEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TICK_COUNT = SynchedEntityData.defineId(CameraShakeEntity.class, EntityDataSerializers.INT);
 
     public CameraShakeEntity(EntityType<?> type, Level world) 
     {
         super(type, world);
     }
 
-    public CameraShakeEntity(Level world, Vec3 position, float radius, float magnitude, int duration, int fadeDuration) 
+    public CameraShakeEntity(Level level, Vec3 pos, float radius, float magnitude, int duration, int fadeDuration) 
     {
-        super(UnleashedEntities.CAMERA_SHAKE.get(), world);
+        super(UnleashedEntities.CAMERA_SHAKE.get(), level);
+        this.setPos(pos);
         this.setRadius(radius);
         this.setMagnitude(magnitude);
         this.setDuration(duration);
         this.setFadeDuration(fadeDuration);
-        this.setPos(position);
     }
 
     @Override
     protected void defineSynchedData()
     {
-        this.entityData.define(RADIUS, 10.0F);
-        this.entityData.define(MAGNITUDE, 1.0F);
+        this.entityData.define(RADIUS, 0.0F);
+        this.entityData.define(MAGNITUDE, 0.0F);
         this.entityData.define(DURATION, 0);
-        this.entityData.define(FADE_DURATION, 5);
+        this.entityData.define(FADE_DURATION, 0);
+        this.entityData.define(TICK_COUNT, 0);
     }
 
     @Override
     public void tick() 
     {
         super.tick();
-        if(this.tickCount > this.getDuration() + this.getFadeDuration()) 
+        this.setTickCount(this.getTickCount() + 1);
+        if(this.getTickCount() > this.getDuration() + this.getFadeDuration()) 
         {
         	this.discard();
         }
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) 
+    protected void readAdditionalSaveData(CompoundTag pCompound) 
     {
-        this.setRadius(compound.getFloat("Radius"));
-        this.setMagnitude(compound.getFloat("Magnitude"));
-        this.setDuration(compound.getInt("Duration"));
-        this.setFadeDuration(compound.getInt("FadeDuration"));
-        this.tickCount = compound.getInt("TickCount");
+        this.setRadius(pCompound.getFloat("Radius"));
+        this.setMagnitude(pCompound.getFloat("Magnitude"));
+        this.setDuration(pCompound.getInt("Duration"));
+        this.setFadeDuration(pCompound.getInt("FadeDuration"));
+        this.setTickCount(pCompound.getInt("TickCount"));
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound)
+    protected void addAdditionalSaveData(CompoundTag pCompound)
     {
-        compound.putFloat("Radius", this.getRadius());
-        compound.putFloat("Magnitude", this.getMagnitude());
-        compound.putInt("Duration", this.getDuration());
-        compound.putInt("FadeDuration", this.getFadeDuration());
-        compound.putInt("TickCount", this.tickCount);
+    	pCompound.putFloat("Radius", this.getRadius());
+        pCompound.putFloat("Magnitude", this.getMagnitude());
+        pCompound.putInt("Duration", this.getDuration());
+        pCompound.putInt("FadeDuration", this.getFadeDuration());
+        pCompound.putInt("TickCount", this.getTickCount());
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getAddEntityPacket() 
+    {
+        return NetworkHooks.getEntitySpawningPacket(this);
     }
 
     public void setRadius(float radius)
@@ -123,31 +132,35 @@ public class CameraShakeEntity extends Entity
         return this.entityData.get(FADE_DURATION);
     }
 
+    public void setTickCount(int tickCount) 
+    {
+        this.entityData.set(TICK_COUNT, tickCount);
+    }
+
+    public int getTickCount()
+    {
+        return this.entityData.get(TICK_COUNT);
+    }
+
     public float getShakeAmount(Player player, float partialTick) 
     {
-        float tick = this.tickCount + partialTick;
+        float tick = this.getTickCount() + partialTick;
         float timeFraction = 1.0F - (tick - this.getDuration()) / (this.getFadeDuration() + 1.0F);
         float amount = tick < this.getDuration() ? this.getMagnitude() : timeFraction * timeFraction * this.getMagnitude();
         float distFraction = (float) (1.0F - Mth.clamp(this.position().distanceTo(player.getEyePosition(partialTick)) / this.getRadius(), 0, 1));
         return amount * distFraction * distFraction;
     }
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() 
-    {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
-
-    public static void cameraShake(Level world, Vec3 position, float radius, float magnitude, int duration, int fadeDuration)
+    public static void cameraShake(Level level, Vec3 pos, float radius, float magnitude, int duration, int fadeDuration)
     {
     	if(!UnleashedConfig.cameraShakes.get())
     	{
     		return;
     	}
-        if(!world.isClientSide) 
+        if(!level.isClientSide) 
         {
-            CameraShakeEntity cameraShake = new CameraShakeEntity(world, position, radius, magnitude, duration, fadeDuration);
-            world.addFreshEntity(cameraShake);
+            CameraShakeEntity cameraShake = new CameraShakeEntity(level, pos, radius, magnitude, duration, fadeDuration);
+            level.addFreshEntity(cameraShake);
         }
     }
 
@@ -165,17 +178,19 @@ public class CameraShakeEntity extends Entity
         if(player != null)
         {
             float amplitude = 0.0F;
-            for(CameraShakeEntity cameraShake : player.level.getEntitiesOfClass(CameraShakeEntity.class, player.getBoundingBox().inflate(100.0F))) 
+            for(CameraShakeEntity cameraShake : player.level.getEntitiesOfClass(CameraShakeEntity.class, player.getBoundingBox().inflate(100.0F), t -> t.distanceTo(player) < t.getRadius())) 
             {
-                if(cameraShake.distanceTo(player) < cameraShake.getRadius())
-                {
-                	amplitude += cameraShake.getShakeAmount(player, partialTick);
-                }
+            	amplitude += cameraShake.getShakeAmount(player, partialTick);
             }
             amplitude = Math.min(amplitude, 1.0F);
-            event.setPitch((float)(event.getPitch() + amplitude * Math.cos(tick * 3.0F + 2.0F) * 25.0));
-            event.setYaw((float)(event.getYaw() + amplitude * Math.cos(tick * 5.0F + 1.0F) * 25.0));
-            event.setRoll((float)(event.getRoll() + amplitude * Math.cos(tick * 4.0F) * 25.0));
+            
+            float pitch = event.getPitch();
+            float yaw = event.getYaw();
+            float roll = event.getRoll();
+            
+            event.setPitch((float) (pitch + amplitude * Math.cos(tick * 3.0F + 2.0F) * 25.0F));
+            event.setYaw((float) (yaw + amplitude * Math.cos(tick * 5.0F + 1.0F) * 25.0F));
+            event.setRoll((float) (roll + amplitude * Math.cos(tick * 4.0F) * 25.0F));
         }
 	}
 }

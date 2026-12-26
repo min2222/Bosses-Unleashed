@@ -6,11 +6,9 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
-import com.min01.unleashed.api.ai.navigation.NoSpinFlyingPathNavigation;
+import com.min01.unleashed.api.ai.navigation.AdvancedFlyingPathNavigation;
 import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.unleashed.api.misc.GroundPos;
-import com.min01.unleashed.api.util.AnimalUtil;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -113,13 +111,13 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
     @Override
     public void travel(Vec3 pTravelVector)
     {
-    	AnimalUtil.travel(this, pTravelVector, 0.1F);
+    	CommonUtil.travel(this, pTravelVector, 0.1F);
     }
     
     @Override
     protected PathNavigation createNavigation(Level pLevel)
     {
-    	return new NoSpinFlyingPathNavigation(this, pLevel);
+    	return new AdvancedFlyingPathNavigation(this, pLevel);
     }
     
 	@Override
@@ -176,7 +174,7 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
     	{
     		if(this.getAnimationTick() <= 10)
     		{
-    			CombatUtil.lookAtDirection(this, Anchor.EYES);
+    			CommonUtil.lookAtDirection(this, Anchor.EYES);
     			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.75F), t -> !(t instanceof CelestialJellyfishCloneEntity) && !t.isAlliedTo(this));
     			list.forEach(t -> 
     			{

@@ -6,7 +6,6 @@ import java.util.UUID;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
@@ -63,7 +62,7 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 				this.send(player);
 			}
 		}
-		else if(CombatUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		else if(CommonUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			float yRot = player.getRandom().nextFloat() * 360.0F;
 			Vec3 lookPos = CommonUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 2.5F);

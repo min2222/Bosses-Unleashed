@@ -4,7 +4,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 import com.min01.unleashed.api.entity.ownable.AbstractOwnableCreature;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -103,7 +102,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 			this.swimAnimationState.startIfStopped(this.tickCount);
 		}
 		Player player = this.getOwner();
-		if(player == null || !player.isAlive() || !CombatUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		if(player == null || !player.isAlive() || !CommonUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			this.discard();
 		}

@@ -2,16 +2,17 @@ package com.min01.unleashed.network;
 
 import com.min01.unleashed.BossesUnleashed;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 public class UnleashedNetwork 
 {
-	public static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(BossesUnleashed.location(BossesUnleashed.MOD_ID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
+	private static final String PROTOCOL_VERSION = "1";
+	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(BossesUnleashed.location("main"), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 	
 	public static void registerMessages()
 	{
@@ -28,11 +29,14 @@ public class UnleashedNetwork
     	CHANNEL.sendToServer(message);
     }
     
-    public static <MSG> void sendToAll(MSG message)
+    public static <MSG> void sendToAll(Level level, MSG message)
     {
-    	for(ServerPlayer player : ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayers()) 
+    	if(level instanceof ServerLevel serverLevel)
     	{
-    		sendToPlayer(message, player);
+        	for(ServerPlayer player : serverLevel.players()) 
+        	{
+        		sendToPlayer(message, player);
+        	}
     	}
     }
     

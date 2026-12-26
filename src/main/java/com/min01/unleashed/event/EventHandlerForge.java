@@ -1,7 +1,6 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.api.misc.GroundPos;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
@@ -49,7 +48,7 @@ public class EventHandlerForge
     	{
     		if(nox.isEmber())
     		{
-    			CombatUtil.disableShield(living, source, UnleashedConfig.noxShieldDisableDuration.get());
+    			CommonUtil.disableShield(living, source, UnleashedConfig.noxShieldDisableDuration.get());
     		}
     	}
     }
@@ -133,7 +132,7 @@ public class EventHandlerForge
 				double dist = CommonUtil.getSpeedToward(player, start, end);
 				double distY = Math.sqrt(dir.y * dir.y) / 2.2F;
 				
-				CombatUtil.dashToward(player, Math.min(dist, 1.0F), Math.min(distY, 0.1F));
+				CommonUtil.dashToward(player, Math.min(dist, 1.0F), Math.min(distY, 0.1F));
 				UnleashedUtil.setDashTick(player, tick + 1);
 			}
 		}

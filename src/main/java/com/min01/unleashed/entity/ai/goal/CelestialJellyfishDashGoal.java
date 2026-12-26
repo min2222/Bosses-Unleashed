@@ -3,7 +3,7 @@ package com.min01.unleashed.entity.ai.goal;
 import java.util.EnumSet;
 
 import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
-import com.min01.unleashed.api.util.CombatUtil;
+import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.sound.UnleashedSounds;
 
@@ -40,7 +40,7 @@ public class CelestialJellyfishDashGoal extends AbstractAnimationGoal<CelestialJ
 	@Override
 	public void run() 
 	{
-		CombatUtil.dashToward(this.mob, 10.0F, 0.0F);
+		CommonUtil.dashToward(this.mob, 10.0F, 0.0F);
 		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
 		this.mob.setDashCount(this.mob.getDashCount() + 1);
 	}

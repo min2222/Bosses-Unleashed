@@ -5,7 +5,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.min01.unleashed.api.client.IGlowingArmor;
-import com.min01.unleashed.misc.UnleashedRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -31,7 +30,7 @@ public class MixinHumanoidArmorLayer
 			VertexConsumer consumer = pBuffer.getBuffer(RenderType.entityTranslucent(armorResource));
 			pModel.renderToBuffer(pPoseStack, consumer, pPackedLight, OverlayTexture.NO_OVERLAY, pRed, pGreen, pBlue, 1.0F);
 			
-			VertexConsumer eyeConsumer = pBuffer.getBuffer(UnleashedRenderType.eyesFix(armor.getGlowingArmorTexture()));
+			VertexConsumer eyeConsumer = pBuffer.getBuffer(RenderType.entityTranslucentEmissive(armor.getGlowingArmorTexture()));
 			pModel.renderToBuffer(pPoseStack, eyeConsumer, LightTexture.FULL_BLOCK, OverlayTexture.NO_OVERLAY, color, color, color, 1.0F);
 			return;
 		}

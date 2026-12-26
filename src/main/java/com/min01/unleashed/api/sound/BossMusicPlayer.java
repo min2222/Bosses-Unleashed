@@ -23,6 +23,7 @@ public class BossMusicPlayer
     	{
     		return;
     	}
+    	
     	Minecraft minecraft = Minecraft.getInstance();
     	SoundManager manager = minecraft.getSoundManager();
 		BossMusicSoundInstance<T> instance = new BossMusicSoundInstance<>(entity);

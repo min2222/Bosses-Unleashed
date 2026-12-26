@@ -4,8 +4,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.IAnimatable;
+import com.min01.unleashed.api.animation.player.Animation;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

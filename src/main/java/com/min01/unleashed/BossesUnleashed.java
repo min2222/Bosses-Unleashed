@@ -33,17 +33,17 @@ public class BossesUnleashed
 	{
 		IEventBus bus = ctx.getModEventBus();
 
-		UnleashedCreativeModeTabs.CREATIVE_MODE_TABS.register(bus);
 		UnleashedItems.ITEMS.register(bus);
-		UnleashedEntities.ENTITY_TYPES.register(bus);
-		UnleashedMobEffects.MOB_EFFECTS.register(bus);
-		UnleashedEntityDataSerializers.ENTITY_DATA_SERIALIZERS.register(bus);
-		UnleashedParticles.PARTICLES.register(bus);
-		UnleashedSounds.SOUNDS.register(bus);
-		UnleashedStructures.STRUCTURE_TYPES.register(bus);
-		UnleashedStructures.STRUCTURE_PIECE_TYPES.register(bus);
 		UnleashedBlocks.BLOCKS.register(bus);
 		UnleashedBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
+		UnleashedEntities.ENTITY_TYPES.register(bus);
+		UnleashedCreativeModeTabs.CREATIVE_MODE_TABS.register(bus);
+		UnleashedSounds.SOUNDS.register(bus);
+		UnleashedMobEffects.MOB_EFFECTS.register(bus);
+		UnleashedParticles.PARTICLES.register(bus);
+		UnleashedEntityDataSerializers.ENTITY_DATA_SERIALIZERS.register(bus);
+		UnleashedStructures.STRUCTURE_TYPES.register(bus);
+		UnleashedStructures.STRUCTURE_PIECE_TYPES.register(bus);
 		UnleashedPlacementModifierType.PLACEMENT_MODIFIER_TYPES.register(bus);
 		
 		UnleashedNetwork.registerMessages();

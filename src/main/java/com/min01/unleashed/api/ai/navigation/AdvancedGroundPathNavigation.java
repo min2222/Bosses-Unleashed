@@ -8,16 +8,16 @@ import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
 
-public class NoSpinGroundPathNavigation extends GroundPathNavigation
+public class AdvancedGroundPathNavigation extends GroundPathNavigation
 {
     public float distanceModifier = 0.5F;
     
-    public NoSpinGroundPathNavigation(Mob entity, Level world) 
+    public AdvancedGroundPathNavigation(Mob entity, Level world) 
     {
         super(entity, world);
     }
     
-    public NoSpinGroundPathNavigation(Mob entity, Level world, float distanceModifier) 
+    public AdvancedGroundPathNavigation(Mob entity, Level world, float distanceModifier) 
     {
         super(entity, world);
         this.distanceModifier = distanceModifier;

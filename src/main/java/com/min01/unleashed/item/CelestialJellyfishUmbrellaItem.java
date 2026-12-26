@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.misc.UnleashedArmPoses;
@@ -80,7 +79,7 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 			Vec3 end = CommonUtil.getViewVector(start, 0.0F, pPlayer.getYHeadRot(), UnleashedConfig.umbrellaDashPower.get());
 			double dist = CommonUtil.getSpeedToward(pPlayer, start, end);
 			
-			CombatUtil.dashToward(pPlayer, dist, 0.5F);
+			CommonUtil.dashToward(pPlayer, dist, 0.5F);
 			UnleashedUtil.setDashTick(pPlayer, UnleashedConfig.umbrellaDashTick.get());
 			
 			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);

@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.min01.unleashed.api.ai.goal.LookAtTargetGoal;
 import com.min01.unleashed.api.ai.goal.MoveToTargetGoal;
-import com.min01.unleashed.api.ai.navigation.NoSpinGroundPathNavigation;
+import com.min01.unleashed.api.ai.navigation.AdvancedGroundPathNavigation;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.api.client.IModelPartPos;
@@ -16,7 +16,6 @@ import com.min01.unleashed.api.misc.Raytrace;
 import com.min01.unleashed.api.misc.Raytrace.RayHitResult;
 import com.min01.unleashed.api.particle.OverrideParticleOption;
 import com.min01.unleashed.api.sound.BossMusicPlayer;
-import com.min01.unleashed.api.util.CombatUtil;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
@@ -319,7 +318,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	    			{
 	    				speed = CommonUtil.getSpeedToward(this, this.position(), this.getTarget().position());
 	    			}
-	        		CombatUtil.dashToward(this, Math.min(speed, 0.6F), 0);
+	        		CommonUtil.dashToward(this, Math.min(speed, 0.6F), 0);
 	    		}
 	    		AABB aabb = AABB.ofSize(this.getEyePosition().subtract(0.0F, 1.0F, 0.0F), 3.5F, 3.5F, 3.5F);
 	    		//debug
@@ -558,7 +557,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	@Override
 	protected PathNavigation createNavigation(Level pLevel)
 	{
-		return new NoSpinGroundPathNavigation(this, pLevel);
+		return new AdvancedGroundPathNavigation(this, pLevel);
 	}
     
     @Override

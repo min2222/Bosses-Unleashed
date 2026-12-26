@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 
 public class ClientUtil
 {
-	public static final Matrix4f INVERSE_MAT = new Matrix4f();
+	private static final Matrix4f INVERSE_MAT = new Matrix4f();
     
 	//shader stuff;
 	public static Matrix4f getInverseTransformMatrix(Matrix4f modelView)
