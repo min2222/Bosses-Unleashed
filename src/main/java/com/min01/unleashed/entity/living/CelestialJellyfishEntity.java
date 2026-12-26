@@ -728,7 +728,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	this.setScaleDir(pCompound.getInt("ScaleDir"));
     	this.setOrbXRot(pCompound.getFloat("OrbXRot"));
     	this.setOrbYRot(pCompound.getFloat("OrbYRot"));
-    	this.setTeleportPos(this.readVec3(pCompound.getCompound("TeleportPos")));
+    	this.setTeleportPos(CommonUtil.readVec3(pCompound.getCompound("TeleportPos")));
 		this.bossEvent.setVisible(pCompound.getInt("Phase") > 0);
     }
     
@@ -747,21 +747,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     	pCompound.putInt("ScaleDir", this.getScaleDir());
     	pCompound.putFloat("OrbXRot", this.getOrbXRot());
     	pCompound.putFloat("OrbYRot", this.getOrbYRot());
-    	this.writeVec3(this.getTeleportPos(), pCompound);
-    }
-    
-    public void writeVec3(Vec3 vec3, CompoundTag tag)
-    {
-    	CompoundTag nbt = new CompoundTag();
-    	nbt.putDouble("X", vec3.x);
-    	nbt.putDouble("Y", vec3.y);
-    	nbt.putDouble("Z", vec3.z);
-    	tag.put("TeleportPos", nbt);
-    }
-    
-    public Vec3 readVec3(CompoundTag tag)
-    {
-    	return new Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z"));
+    	pCompound.put("TeleportPos", CommonUtil.writeVec3(this.getTeleportPos()));
     }
     
     //copied from Creeper;

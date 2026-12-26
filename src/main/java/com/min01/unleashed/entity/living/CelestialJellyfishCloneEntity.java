@@ -403,7 +403,7 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
     	this.setEffectTick(pCompound.getInt("EffectTick"));
     	this.setScaleDir(pCompound.getInt("ScaleDir"));
     	this.setCloneId(pCompound.getInt("CloneId"));
-    	this.setTeleportPos(this.readVec3(pCompound.getCompound("TeleportPos")));
+    	this.setTeleportPos(CommonUtil.readVec3(pCompound.getCompound("TeleportPos")));
 		if(pCompound.hasUUID("Owner"))
 		{
 			this.entityData.set(OWNER_UUID, Optional.of(pCompound.getUUID("Owner")));
@@ -420,25 +420,11 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
     	pCompound.putInt("EffectTick", this.getEffectTick());
     	pCompound.putInt("ScaleDir", this.getScaleDir());
     	pCompound.putInt("CloneId", this.getCloneId());
-    	this.writeVec3(this.getTeleportPos(), pCompound);
+    	pCompound.put("TeleportPos", CommonUtil.writeVec3(this.getTeleportPos()));
 		if(this.entityData.get(OWNER_UUID).isPresent())
 		{
 			pCompound.putUUID("Owner", this.entityData.get(OWNER_UUID).get());
 		}
-    }
-    
-    public void writeVec3(Vec3 vec3, CompoundTag tag)
-    {
-    	CompoundTag nbt = new CompoundTag();
-    	nbt.putDouble("X", vec3.x);
-    	nbt.putDouble("Y", vec3.y);
-    	nbt.putDouble("Z", vec3.z);
-    	tag.put("TeleportPos", nbt);
-    }
-    
-    public Vec3 readVec3(CompoundTag tag)
-    {
-    	return new Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z"));
     }
     
     public Vec3 findDashPos()

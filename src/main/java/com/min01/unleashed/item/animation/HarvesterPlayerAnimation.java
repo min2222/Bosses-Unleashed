@@ -15,7 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class HarvesterPlayerAnimation extends Animation
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
 	public final AdvancedAnimationState comboAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState tornadoAnimationState = new AdvancedAnimationState(this);
 	

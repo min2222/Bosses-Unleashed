@@ -15,7 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class DestroyerPlayerAnimation extends Animation
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState smashAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState comboAnimationState = new AdvancedAnimationState(this);

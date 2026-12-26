@@ -30,7 +30,7 @@ public class MixinHumanoidArmorLayer
 			VertexConsumer consumer = pBuffer.getBuffer(RenderType.entityTranslucent(armorResource));
 			pModel.renderToBuffer(pPoseStack, consumer, pPackedLight, OverlayTexture.NO_OVERLAY, pRed, pGreen, pBlue, 1.0F);
 			
-			VertexConsumer eyeConsumer = pBuffer.getBuffer(RenderType.entityTranslucentEmissive(armor.getGlowingArmorTexture()));
+			VertexConsumer eyeConsumer = pBuffer.getBuffer(RenderType.eyes(armor.getGlowingArmorTexture()));
 			pModel.renderToBuffer(pPoseStack, eyeConsumer, LightTexture.FULL_BLOCK, OverlayTexture.NO_OVERLAY, color, color, color, 1.0F);
 			return;
 		}
