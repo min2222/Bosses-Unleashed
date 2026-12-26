@@ -11,8 +11,8 @@ public class BaseMobEffect extends MobEffect
 	}
 
 	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) 
+	public boolean isDurationEffectTick(int pDuration, int pAmplifier)
 	{
-		return duration > 0;
+		return true;
 	}
 }
