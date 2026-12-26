@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.item.UnleashedItems;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -27,7 +28,7 @@ public class UnleashedBlocks
 	public static <T extends Block> RegistryObject<T> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		RegistryObject<T> object = BLOCKS.register(name, block);
-		UnleashedItems.registerBlockItem(name, object, properties);
+		UnleashedItems.ITEMS.register(name, () -> new BlockItem(object.get(), properties));
 		return object;
 	}
 }

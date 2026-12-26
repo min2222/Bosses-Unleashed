@@ -10,12 +10,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem.Type;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
-import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -48,11 +46,6 @@ public class UnleashedItems
 	public static final RegistryObject<Item> NOX_SPAWN_EGG = registerSpawnEgg("nox_spawn_egg", () -> UnleashedEntities.NOX.get(), 0xd2bdce, 0x191718);
 	public static final RegistryObject<Item> CULTIST_SPAWN_EGG = registerSpawnEgg("cultist_spawn_egg", () -> UnleashedEntities.CULTIST.get(), 0x1d0f25, 0xff00d4);
 	public static final RegistryObject<Item> CULTIST_SHAMAN_SPAWN_EGG = registerSpawnEgg("cultist_shaman_spawn_egg", () -> UnleashedEntities.CULTIST_SHAMAN.get(), 0x1d0f25, 0xff00d4);
-	
-	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
-	{
-		return ITEMS.register(name, () -> new BlockItem(block.get(), properties));
-	}
 	
 	public static <T extends Mob> RegistryObject<Item> registerSpawnEgg(String name, Supplier<EntityType<T>> entity, int color1, int color2) 
 	{
