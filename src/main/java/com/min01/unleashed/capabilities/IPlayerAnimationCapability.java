@@ -1,7 +1,7 @@
 package com.min01.unleashed.capabilities;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.animation.player.PlayerAnimation;
+import com.min01.unleashed.api.animation.player.Animation;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +25,7 @@ public interface IPlayerAnimationCapability extends ICapabilitySerializable<Comp
 	
 	int getAnimationTick();
 
-    void setAnimation(PlayerAnimation animation);
+    void setAnimation(Animation animation);
     
-	PlayerAnimation getAnimation();
+	Animation getAnimation();
 }

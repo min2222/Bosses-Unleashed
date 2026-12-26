@@ -2,8 +2,8 @@ package com.min01.unleashed.item.animation;
 
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.IAnimatableModel;
+import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
-import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.item.UnleashedItems;
 
 import net.minecraft.client.model.PlayerModel;
@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class HarvesterPlayerAnimation extends PlayerAnimation
+public class HarvesterPlayerAnimation extends Animation
 {
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState comboAnimationState = new AdvancedAnimationState(this);
@@ -52,16 +52,16 @@ public class HarvesterPlayerAnimation extends PlayerAnimation
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		//prevent swing anim;
-		for(ModelPart part : PlayerAnimator.getPlayerModelPart(model, "RightArm", "LeftArm"))
+		for(ModelPart part : PlayerAnimation.getPlayerModelPart(model, "RightArm", "LeftArm"))
 		{
 			part.xRot = 0.0F;
 			part.yRot = 0.0F;
 			part.zRot = 0.0F;
 		}
     	
-    	PlayerAnimator.animate(model, this.idleAnimationState, HarvesterAnimation.IDLE, ageInTicks);
-    	PlayerAnimator.animate(model, this.comboAnimationState, HarvesterAnimation.COMBO, ageInTicks);
-    	PlayerAnimator.animate(model, this.tornadoAnimationState, HarvesterAnimation.TORNADO, ageInTicks);
+    	PlayerAnimation.animate(model, this.idleAnimationState, HarvesterAnimation.IDLE, ageInTicks);
+    	PlayerAnimation.animate(model, this.comboAnimationState, HarvesterAnimation.COMBO, ageInTicks);
+    	PlayerAnimation.animate(model, this.tornadoAnimationState, HarvesterAnimation.TORNADO, ageInTicks);
 	}
 	
 	@Override

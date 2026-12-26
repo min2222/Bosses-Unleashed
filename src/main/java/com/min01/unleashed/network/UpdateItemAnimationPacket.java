@@ -3,7 +3,7 @@ package com.min01.unleashed.network;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-import com.min01.unleashed.api.animation.item.ItemAnimator;
+import com.min01.unleashed.api.animation.item.ItemAnimation;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.capabilities.ItemAnimationCapabilityImpl;
 
@@ -51,7 +51,7 @@ public class UpdateItemAnimationPacket
 				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
 				if(entity instanceof LivingEntity living) 
 				{
-					ItemStack stack = ItemAnimator.getItemStack(living, message.stack);
+					ItemStack stack = ItemAnimation.getItemStack(living, message.stack);
 					if(!stack.isEmpty())
 					{
 					    stack.getCapability(ItemAnimationCapabilityImpl.ITEM_ANIMATION).ifPresent(t ->

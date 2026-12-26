@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Set;
 
 import com.google.common.collect.Sets;
+import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
-import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.capabilities.IItemAnimationCapability;
 import com.min01.unleashed.capabilities.ItemAnimationCapabilityImpl;
 import com.min01.unleashed.network.UnleashedNetwork;
@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.PacketDistributor;
 
 //most of the time player animation and item animation is connected;
-public class ItemAnimator 
+public class ItemAnimation 
 {
     public static void tick(LivingEntity entity)
     {
@@ -32,13 +32,13 @@ public class ItemAnimator
 	    	}
 	    	
 	        IItemAnimationCapability cap = getItemAnimationCapability(stack);
-	    	PlayerAnimation animation = cap.getAnimation();
-	    	PlayerAnimation itemAnimation = item.getAnimation();
+	    	Animation animation = cap.getAnimation();
+	    	Animation itemAnimation = item.getAnimation();
 	    	
 	    	if(itemAnimation.isHolding(entity))
 	    	{
 	        	setAnimation(stack, itemAnimation);
-	        	PlayerAnimator.setAnimation(entity, itemAnimation);
+	        	PlayerAnimation.setAnimation(entity, itemAnimation);
 	    	}
 	    	
     		//only when animation is set;
@@ -57,7 +57,7 @@ public class ItemAnimator
         cap.setAnimationTick(tick);
         send(entity, stack, cap);
         //play player animation;
-        PlayerAnimator.play(entity, state, tick);
+        PlayerAnimation.play(entity, state, tick);
     }
     
     public static IItemAnimationCapability getItemAnimationCapability(ItemStack stack)
@@ -65,7 +65,7 @@ public class ItemAnimator
     	return stack.getCapability(ItemAnimationCapabilityImpl.ITEM_ANIMATION).orElse(new ItemAnimationCapabilityImpl());
     }
     
-    public static void setAnimation(ItemStack stack, PlayerAnimation animation)
+    public static void setAnimation(ItemStack stack, Animation animation)
     {
         IItemAnimationCapability cap = getItemAnimationCapability(stack);
     	if(cap.getAnimation().getItem() != animation.getItem())
@@ -74,7 +74,7 @@ public class ItemAnimator
     	}
     }
     
-    public static PlayerAnimation getAnimation(ItemStack stack)
+    public static Animation getAnimation(ItemStack stack)
     {
         IItemAnimationCapability cap = getItemAnimationCapability(stack);
         return cap.getAnimation();
@@ -82,7 +82,7 @@ public class ItemAnimator
     
     public static boolean isAnimationPlaying(ItemStack stack)
     {
-    	PlayerAnimation animation = getAnimation(stack);
+    	Animation animation = getAnimation(stack);
     	return animation.isAnimationPlaying();
     }
     

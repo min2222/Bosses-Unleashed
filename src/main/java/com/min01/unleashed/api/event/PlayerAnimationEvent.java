@@ -1,7 +1,7 @@
 package com.min01.unleashed.api.event;
 
+import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
-import com.min01.unleashed.api.animation.player.PlayerAnimator;
 
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.player.Player;
@@ -37,8 +37,8 @@ public class PlayerAnimationEvent extends PlayerEvent
 		return this.ageInTicks;
 	}
 	
-	public PlayerAnimation getAnimation()
+	public Animation getAnimation()
 	{
-		return PlayerAnimator.getAnimation(this.getEntity());
+		return PlayerAnimation.getAnimation(this.getEntity());
 	}
 }

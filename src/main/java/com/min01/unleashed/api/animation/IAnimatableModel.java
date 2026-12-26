@@ -2,7 +2,6 @@ package com.min01.unleashed.api.animation;
 
 import java.util.Optional;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.AnimationState;
@@ -12,7 +11,7 @@ public interface IAnimatableModel<T>
 {
 	ModelPart root();
 	
-	default void setupAnim(T object, float partialTick)
+	default void setupAnim(T object, float ageInTicks)
 	{
 		
 	}
@@ -43,10 +42,8 @@ public interface IAnimatableModel<T>
 		});
     }
     
-    //use with BlockEntityWithoutLevelRenderer;
-    default void animate(AdvancedAnimationState state, AnimationDefinition definition, float partialTick)
+    default void animate(AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
     {
-        Minecraft minecraft = Minecraft.getInstance();
-        AdvancedKeyframeAnimations.animate(this::getAnyDescendantWithName, state, definition, minecraft.player.tickCount + partialTick);
+        AdvancedKeyframeAnimations.animate(this::getAnyDescendantWithName, state, definition, ageInTicks);
     }
 }

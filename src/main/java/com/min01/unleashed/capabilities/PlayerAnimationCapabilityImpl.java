@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.animation.player.PlayerAnimation;
+import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.IAnimatable;
 
 import net.minecraft.core.Direction;
@@ -20,7 +20,7 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 {
 	public static final Capability<IPlayerAnimationCapability> PLAYER_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
 
-	private PlayerAnimation animation = new PlayerAnimation();
+	private Animation animation = new Animation();
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -71,13 +71,13 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 	}
 	
 	@Override
-	public void setAnimation(PlayerAnimation animation)
+	public void setAnimation(Animation animation)
 	{
 		this.animation = animation;
 	}
 	
 	@Override
-	public PlayerAnimation getAnimation()
+	public Animation getAnimation()
 	{
 		return this.animation;
 	}

@@ -5,9 +5,9 @@ import java.util.List;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
-import com.min01.unleashed.api.animation.item.ItemAnimator;
+import com.min01.unleashed.api.animation.item.ItemAnimation;
+import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
-import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.item.animation.DestroyerPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
@@ -46,9 +46,9 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand)
 	{
 		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-		if(!PlayerAnimator.isAnimationPlaying(pPlayer))
+		if(!PlayerAnimation.isAnimationPlaying(pPlayer))
 		{
-			ItemAnimator.play(pPlayer, stack, 1, CommonUtil.convertToTick(1.5F));
+			ItemAnimation.play(pPlayer, stack, 1, CommonUtil.convertToTick(1.5F));
 			//pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
@@ -84,7 +84,7 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	}
 	
 	@Override
-	public PlayerAnimation getAnimation()
+	public Animation getAnimation()
 	{
 		return new DestroyerPlayerAnimation();
 	}

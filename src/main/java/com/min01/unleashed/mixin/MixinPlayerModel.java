@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.min01.unleashed.api.animation.player.IPlayerModel;
-import com.min01.unleashed.api.animation.player.PlayerAnimator;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.event.PlayerAnimationEvent;
 
 import net.minecraft.client.model.PlayerModel;
@@ -34,7 +34,7 @@ public class MixinPlayerModel<T extends LivingEntity> implements IPlayerModel
 	private void bossesunleashed$setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Operation<Void> original)
 	{
 		PlayerModel<?> model = (PlayerModel<?>) (Object) this;
-		PlayerAnimator.resetPose(model);
+		PlayerAnimation.resetPose(model);
 		original.call(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 		if(entity instanceof Player player)
 		{

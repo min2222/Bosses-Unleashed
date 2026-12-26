@@ -225,6 +225,38 @@ public class AdvancedKeyframeAnimations
 	    return from + diff * time;
 	}
 
+	//find matching one;
+	public static AnimationChannel getChannel(List<AnimationChannel> list, AnimationChannel.Target target)
+	{
+		for(AnimationChannel channel : list)
+		{
+			if(channel.target() == target)
+			{
+				return channel;
+			}
+		}
+		return null;
+	}
+	
+    //copied from KeyframeAnimations;
+	public static void animate(Function<String, Optional<ModelPart>> function, AnimationDefinition animationDefinition, boolean normalizeAngle, long accumulatedTime, float scale, Vector3f animationVecCache)
+	{
+		float elapsed = getElapsedSeconds(animationDefinition, accumulatedTime);
+		for(Map.Entry<String, List<AnimationChannel>> entry : animationDefinition.boneAnimations().entrySet())
+		{
+			Optional<ModelPart> optional = function.apply(entry.getKey());
+			List<AnimationChannel> list = entry.getValue();
+			optional.ifPresent(part ->
+			{
+				list.forEach(channel ->
+				{
+					sample(channel, normalizeAngle, elapsed, scale, animationVecCache);
+					channel.target().apply(part, animationVecCache);
+				});
+			});
+		}
+	}
+
 	//copied from KeyframeAnimations;
 	public static void sample(AnimationChannel channel, boolean normalizeAngle, float elapsed, float scale, Vector3f dest)
 	{
@@ -249,44 +281,12 @@ public class AdvancedKeyframeAnimations
 		}
 		end.interpolation().apply(dest, delta, keyframes, current, next, scale);
 	}
-
-	//find matching one;
-	public static AnimationChannel getChannel(List<AnimationChannel> list, AnimationChannel.Target target)
-	{
-		for(AnimationChannel channel : list)
-		{
-			if(channel.target() == target)
-			{
-				return channel;
-			}
-		}
-		return null;
-	}
 	
 	//copied from KeyframeAnimations;
 	public static float getElapsedSeconds(AnimationDefinition definition, long accumulatedTime)
 	{
 		float seconds = accumulatedTime / 1000.0F;
 		return definition.looping() ? seconds % definition.lengthInSeconds() : seconds;
-	}
-	
-    //split version of KeyframeAnimations#animate;
-	public static void animate(Function<String, Optional<ModelPart>> function, AnimationDefinition animationDefinition, boolean normalizeAngle, long accumulatedTime, float scale, Vector3f animationVecCache)
-	{
-		float elapsed = getElapsedSeconds(animationDefinition, accumulatedTime);
-		for(Map.Entry<String, List<AnimationChannel>> entry : animationDefinition.boneAnimations().entrySet())
-		{
-			Optional<ModelPart> optional = function.apply(entry.getKey());
-			List<AnimationChannel> list = entry.getValue();
-			optional.ifPresent(part ->
-			{
-				list.forEach(channel ->
-				{
-					sample(channel, normalizeAngle, elapsed, scale, animationVecCache);
-					channel.target().apply(part, animationVecCache);
-				});
-			});
-		}
 	}
 	
 	//class for store previous and currently playing animation;
