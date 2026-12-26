@@ -55,7 +55,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IModelPartPos
@@ -144,34 +143,28 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 		{
 			if(this.level.isClientSide)
 			{
+				Vec3 pos = this.modelPartPos.getPos("weapon");
 				int count = 5;
 				float radius = 0.3F;
 				
-				Vec3 pos = this.modelPartPos.getPos("eye");
-				Vec3 pos2 = this.modelPartPos.getPos("eye2");
-				
 				if(this.getPhase() > 0)
 				{
+					pos = this.modelPartPos.getPos("weapon2");
 					count = 10;
 					radius = 0.5F;
-					
-					pos = this.modelPartPos.getPos("weapon3");
-					pos2 = this.modelPartPos.getPos("weapon4");
 				}
-				
-				Vec2 rot = CommonUtil.lookAt(pos, pos2);
-				Vec3 motion = CommonUtil.getVectorToward(pos, pos2, 0.4F);
-				
-				float yRot = (float) Math.toRadians(rot.y);
 				
 				for(int i = 0; i < count; i++)
 				{
 					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * radius;
 					double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * radius;
+					double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * radius;
 					
-					Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, 0.0F).yRot(yRot);
+					double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
+					double motionY = this.random.nextDouble() * 0.3F;
+					double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
 					
-					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 6), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);
+					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 6), pos.x + offsetX, pos.y + offsetY, pos.z + offsetZ, motionX, motionY, motionZ);
 				}
 			}
 		}
@@ -223,11 +216,11 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 					if(this.level.isClientSide)
 					{
 			       		Vec3 pos = this.modelPartPos.getPos("breath");
-						for(int i = 0; i < 5; i++)
+						for(int i = 0; i < 30; i++)
 						{
-							double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
-							double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
-							double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.75F;
+							double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
+							double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
+							double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
 
 							Vec3 start = pos.add(offsetX, offsetY, offsetZ);
 							Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
@@ -243,7 +236,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				if(this.level.isClientSide)
 				{
 		       		Vec3 pos = this.modelPartPos.getPos("breath");
-					for(int i = 0; i < 5; i++)
+					for(int i = 0; i < 15; i++)
 					{
 						double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
 						double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 1.25F;
@@ -326,7 +319,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	    			{
 	    				speed = CommonUtil.getSpeedToward(this, this.position(), this.getTarget().position());
 	    			}
-	        		CombatUtil.dashToward(this, Math.min(speed, 0.75F), 0);
+	        		CombatUtil.dashToward(this, Math.min(speed, 0.6F), 0);
 	    		}
 	    		AABB aabb = AABB.ofSize(this.getEyePosition().subtract(0.0F, 1.0F, 0.0F), 3.5F, 3.5F, 3.5F);
 	    		//debug

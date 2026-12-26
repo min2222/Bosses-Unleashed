@@ -7,7 +7,6 @@ import org.apache.commons.lang3.ArrayUtils;
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
-import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.api.animation.item.ItemAnimator;
 import com.min01.unleashed.api.event.PlayerAnimationEvent;
@@ -65,11 +64,12 @@ public class PlayerAnimator
     public static void tick(LivingEntity entity)
     {
     	IPlayerAnimationCapability cap = getPlayerAnimationCapability(entity);
-		Animation animation = cap.getAnimation();
+		PlayerAnimation animation = cap.getAnimation();
 		
 		//only when animation is set;
 		if(animation.getItem() != null)
 		{
+			cap.tick(entity, ItemStack.EMPTY);
 	       	send(entity, cap);
 		}
     }
@@ -87,13 +87,16 @@ public class PlayerAnimator
     	return player.getCapability(PlayerAnimationCapabilityImpl.PLAYER_ANIMATION).orElse(new PlayerAnimationCapabilityImpl());
     }
     
-    public static void setAnimation(Entity player, Animation animation)
+    public static void setAnimation(Entity player, PlayerAnimation animation)
     {
     	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
-    	cap.setAnimation(animation);
+    	if(cap.getAnimation().getItem() != animation.getItem())
+    	{
+        	cap.setAnimation(animation);
+    	}
     }
     
-    public static Animation getAnimation(Entity player)
+    public static PlayerAnimation getAnimation(Entity player)
     {
     	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
     	return cap.getAnimation();
@@ -101,7 +104,7 @@ public class PlayerAnimator
     
     public static boolean isAnimationPlaying(Entity player)
     {
-    	Animation animation = getAnimation(player);
+    	PlayerAnimation animation = getAnimation(player);
     	return animation.isAnimationPlaying();
     }
     

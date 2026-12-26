@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.google.common.collect.Sets;
-import com.min01.unleashed.api.animation.Animation;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.capabilities.IItemAnimationCapability;
 import com.min01.unleashed.capabilities.ItemAnimationCapabilityImpl;
@@ -32,16 +32,13 @@ public class ItemAnimator
 	    	}
 	    	
 	        IItemAnimationCapability cap = getItemAnimationCapability(stack);
-	    	Animation animation = cap.getAnimation();
-	    	Animation itemAnimation = item.getAnimation();
+	    	PlayerAnimation animation = cap.getAnimation();
+	    	PlayerAnimation itemAnimation = item.getAnimation();
 	    	
-	    	if(entity.isHolding(itemAnimation.getItem()))
+	    	if(itemAnimation.isHolding(entity))
 	    	{
-		    	if(animation.getItem() != itemAnimation.getItem())
-		    	{
-		        	setAnimation(stack, itemAnimation);
-		        	PlayerAnimator.setAnimation(entity, itemAnimation);
-		    	}
+	        	setAnimation(stack, itemAnimation);
+	        	PlayerAnimator.setAnimation(entity, itemAnimation);
 	    	}
 	    	
     		//only when animation is set;
@@ -68,13 +65,16 @@ public class ItemAnimator
     	return stack.getCapability(ItemAnimationCapabilityImpl.ITEM_ANIMATION).orElse(new ItemAnimationCapabilityImpl());
     }
     
-    public static void setAnimation(ItemStack stack, Animation animation)
+    public static void setAnimation(ItemStack stack, PlayerAnimation animation)
     {
         IItemAnimationCapability cap = getItemAnimationCapability(stack);
-    	cap.setAnimation(animation);
+    	if(cap.getAnimation().getItem() != animation.getItem())
+    	{
+        	cap.setAnimation(animation);
+    	}
     }
     
-    public static Animation getAnimation(ItemStack stack)
+    public static PlayerAnimation getAnimation(ItemStack stack)
     {
         IItemAnimationCapability cap = getItemAnimationCapability(stack);
         return cap.getAnimation();
@@ -82,7 +82,7 @@ public class ItemAnimator
     
     public static boolean isAnimationPlaying(ItemStack stack)
     {
-    	Animation animation = getAnimation(stack);
+    	PlayerAnimation animation = getAnimation(stack);
     	return animation.isAnimationPlaying();
     }
     

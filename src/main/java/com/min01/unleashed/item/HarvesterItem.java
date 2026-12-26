@@ -4,9 +4,9 @@ import java.util.List;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.api.animation.item.ItemAnimator;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.item.animation.HarvesterPlayerAnimation;
@@ -71,7 +71,7 @@ public class HarvesterItem extends SwordItem implements IAnimatableItem
 	}
 	
 	@Override
-	public Animation getAnimation()
+	public PlayerAnimation getAnimation()
 	{
 		return new HarvesterPlayerAnimation();
 	}

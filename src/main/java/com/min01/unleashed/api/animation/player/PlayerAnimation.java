@@ -1,6 +1,9 @@
-package com.min01.unleashed.api.animation;
+package com.min01.unleashed.api.animation.player;
 
+import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+import com.min01.unleashed.api.animation.IAnimatable;
+import com.min01.unleashed.api.animation.IAnimatableModel;
 
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.nbt.CompoundTag;
@@ -10,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class Animation implements IAnimatable
+public class PlayerAnimation implements IAnimatable
 {
 	protected final AnimationStateHolder stateHolder = new AnimationStateHolder();
 	protected final Item item;
@@ -18,12 +21,12 @@ public class Animation implements IAnimatable
 	private int animationState;
 	private int animationTick;
 	
-	public Animation()
+	public PlayerAnimation()
 	{
 		this(null);
 	}
 	
-	public Animation(Item item)
+	public PlayerAnimation(Item item)
 	{
 		this.item = item;
 	}
@@ -49,7 +52,7 @@ public class Animation implements IAnimatable
 		}
 
 	    //reset animation if not holding item;
-	    if(!entity.isHolding(this.item))
+	    if(!this.isHolding(entity))
 	    {
 	    	this.animationState = 0;
 	    	this.animationTick = 0;

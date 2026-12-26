@@ -1,6 +1,6 @@
 package com.min01.unleashed.api.animation.item;
 
-import com.min01.unleashed.api.animation.Animation;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -23,5 +23,5 @@ public interface IAnimatableItem
 		return false;
 	}
 	
-	Animation getAnimation();
+	PlayerAnimation getAnimation();
 }

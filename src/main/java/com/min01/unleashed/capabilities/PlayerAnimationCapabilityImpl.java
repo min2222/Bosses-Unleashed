@@ -4,11 +4,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.animation.Animation;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.IAnimatable;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
@@ -18,7 +20,7 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 {
 	public static final Capability<IPlayerAnimationCapability> PLAYER_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
 
-	private Animation animation = new Animation();
+	private PlayerAnimation animation = new PlayerAnimation();
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -30,6 +32,12 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 	public void deserializeNBT(CompoundTag nbt)
 	{
 		this.animation.read(nbt);
+	}
+	
+	@Override
+	public void tick(LivingEntity entity, ItemStack stack)
+	{
+	    this.animation.onAnimationTick(entity, stack);
 	}
 
 	@Override
@@ -63,13 +71,13 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 	}
 	
 	@Override
-	public void setAnimation(Animation animation)
+	public void setAnimation(PlayerAnimation animation)
 	{
 		this.animation = animation;
 	}
 	
 	@Override
-	public Animation getAnimation()
+	public PlayerAnimation getAnimation()
 	{
 		return this.animation;
 	}

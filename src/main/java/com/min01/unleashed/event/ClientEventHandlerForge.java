@@ -1,7 +1,7 @@
 package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
-import com.min01.unleashed.api.animation.Animation;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.event.PlayerAnimationEvent;
@@ -48,7 +48,7 @@ public class ClientEventHandlerForge
     public static void onInteractionKeyMappingTriggered(InputEvent.InteractionKeyMappingTriggered event)
     {
     	Minecraft minecraft = Minecraft.getInstance();
-    	Animation animation = PlayerAnimator.getAnimation(minecraft.player);
+    	PlayerAnimation animation = PlayerAnimator.getAnimation(minecraft.player);
 
 		//prevent swing anim;
     	if(animation.preventSwing())
@@ -60,7 +60,7 @@ public class ClientEventHandlerForge
     @SubscribeEvent
     public static void onPlayerAnimation(PlayerAnimationEvent event)
     {
-    	Animation animation = event.getAnimation();
+    	PlayerAnimation animation = event.getAnimation();
     	animation.animate(event.getModel(), event.getAgeInTicks());
     }
 }

@@ -29,7 +29,7 @@ public class AdvancedKeyframeAnimations
 	{
 		//i believe you Embeddium;
 		//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
-		animate(t -> model.getAnyDescendantWithName(t), state, definition, ageInTicks);
+		animate(model::getAnyDescendantWithName, state, definition, ageInTicks);
 	}
 	
 	public static void animate(Function<String, Optional<ModelPart>> function, AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
@@ -75,7 +75,7 @@ public class AdvancedKeyframeAnimations
 			state.setLimbSwing(swing, swingAmount);
 			//i believe you Embeddium;
 			//https://github.com/FiniteReality/embeddium/blob/20.1/forge/src/main/java/me/jellysquid/mods/sodium/mixin/features/render/entity/remove_streams/HierarchicalModelMixin.java
-			animate(t -> model.getAnyDescendantWithName(t), state, prevState, definition, swing, swingAmount);
+			animate(model::getAnyDescendantWithName, state, prevState, definition, swing, swingAmount);
 		}
 	}
 	

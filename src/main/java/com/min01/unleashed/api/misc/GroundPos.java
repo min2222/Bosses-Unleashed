@@ -14,37 +14,34 @@ public class GroundPos
 
 	public static BlockPos getGroundPos(BlockGetter level, Vec3 pos)
     {
-		return getPos(level, Direction.DOWN, FULL_BLOCK, pos.x, pos.y, pos.z, Integer.MAX_VALUE).above();
+		return getPos(level, Direction.DOWN, FULL_BLOCK, pos.x, pos.y, pos.z, Integer.MAX_VALUE);
     }
 	
 	public static BlockPos getSurfacePos(BlockGetter level, Vec3 pos)
     {
-		return getPos(level, Direction.DOWN, FLUID, pos.x, pos.y, pos.z, Integer.MAX_VALUE).above();
+		return getPos(level, Direction.DOWN, FLUID, pos.x, pos.y, pos.z, Integer.MAX_VALUE);
     }
 	
 	public static BlockPos getCeilingPos(BlockGetter level, Vec3 pos)
     {
-		return getPos(level, Direction.UP, FULL_BLOCK, pos.x, pos.y, pos.z, Integer.MAX_VALUE).below();
+		return getPos(level, Direction.UP, FULL_BLOCK, pos.x, pos.y, pos.z, Integer.MAX_VALUE);
     }
 	
 	//only full collision block;
 	public static BlockPos getGroundPos(BlockGetter level, double x, double y, double z)
     {
-		//1 block above;
 		return getPos(level, Direction.DOWN, FULL_BLOCK, x, y, z, Integer.MAX_VALUE);
     }
 	
 	//full collision block or fluid;
 	public static BlockPos getSurfacePos(BlockGetter level, double x, double y, double z)
     {
-		//1 block above;
 		return getPos(level, Direction.DOWN, FLUID, x, y, z, Integer.MAX_VALUE);
     }
 	
 	//upward direction;
 	public static BlockPos getCeilingPos(BlockGetter level, double x, double y, double z)
     {
-		//1 block above;
 		return getPos(level, Direction.UP, FULL_BLOCK, x, y, z, Integer.MAX_VALUE);
     }
 	

@@ -1,8 +1,8 @@
 package com.min01.unleashed.item.animation;
 
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
-import com.min01.unleashed.api.animation.Animation;
 import com.min01.unleashed.api.animation.IAnimatableModel;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.item.UnleashedItems;
 
@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class DestroyerPlayerAnimation extends Animation
+public class DestroyerPlayerAnimation extends PlayerAnimation
 {
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);

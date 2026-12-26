@@ -10,10 +10,15 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class UnleashedDamageTypes
 {
-	public static final ResourceKey<DamageType> ARCANA_FLAME = ResourceKey.create(Registries.DAMAGE_TYPE, BossesUnleashed.location("arcana_flame"));
+	public static final ResourceKey<DamageType> ARCANA_FLAME = create("arcana_flame");
 	
 	public static DamageSource arcanaFlame(RegistryAccess access) 
 	{
 		return new DamageSource(access.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ARCANA_FLAME));
+	}
+	
+	public static ResourceKey<DamageType> create(String name)
+	{
+		return ResourceKey.create(Registries.DAMAGE_TYPE, BossesUnleashed.location(name));
 	}
 }

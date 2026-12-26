@@ -39,7 +39,7 @@ public interface IAnimatableModel<T>
 		state.updateTime(ageInTicks, 1.0F);
 		state.ifStarted(t ->
 		{
-	        AdvancedKeyframeAnimations.animate(name -> this.getAnyDescendantWithName(name), definition, false, t.getAccumulatedTime(), 1.0F, AdvancedKeyframeAnimations.ANIMATION_VECTOR_CACHE);
+	        AdvancedKeyframeAnimations.animate(this::getAnyDescendantWithName, definition, false, t.getAccumulatedTime(), 1.0F, AdvancedKeyframeAnimations.ANIMATION_VECTOR_CACHE);
 		});
     }
     
@@ -47,6 +47,6 @@ public interface IAnimatableModel<T>
     default void animate(AdvancedAnimationState state, AnimationDefinition definition, float partialTick)
     {
         Minecraft minecraft = Minecraft.getInstance();
-        AdvancedKeyframeAnimations.animate(t -> this.getAnyDescendantWithName(t), state, definition, minecraft.player.tickCount + partialTick);
+        AdvancedKeyframeAnimations.animate(this::getAnyDescendantWithName, state, definition, minecraft.player.tickCount + partialTick);
     }
 }

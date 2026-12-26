@@ -20,17 +20,16 @@ public class ArcanaFlameParticle extends RisingParticle
 	{
 		super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
 		this.sprites = sprites;
-		// lifeTime = -1 means no override;
-		if(lifeTime > 0)
-		{
-			this.lifetime = lifeTime;
-		}
-		else
-		{
-			this.lifetime = 10;
-		}
+		this.lifetime = lifeTime;
 		this.quadSize = 0.5F;
 		this.setSpriteFromAge(sprites);
+	}
+
+	@Override
+	public void tick()
+	{
+		super.tick();
+		this.setSpriteFromAge(this.sprites);
 	}
 
 	@Override
@@ -39,11 +38,20 @@ public class ArcanaFlameParticle extends RisingParticle
 		return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
 	}
 
+	//copied from FlameParticle;
 	@Override
-	public void tick()
+	public void move(double pX, double pY, double pZ)
 	{
-		super.tick();
-		this.setSpriteFromAge(this.sprites);
+		this.setBoundingBox(this.getBoundingBox().move(pX, pY, pZ));
+		this.setLocationFromBoundingbox();
+	}
+	
+	//copied from FlameParticle;
+	@Override
+	public float getQuadSize(float pScaleFactor) 
+	{
+		float factor = (this.age + pScaleFactor) / this.lifetime;
+		return this.quadSize * (1.0F - factor * factor * 0.7F);
 	}
 
 	//copied from FlameParticle;
@@ -79,15 +87,15 @@ public class ArcanaFlameParticle extends RisingParticle
 			switch (pType.getOverrideType())
 			{
 			case NO_OVERRIDE:
-				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, -1, this.sprite);
+				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, 15, this.sprite);
 			case ONLY_LIFE_TIME:
 				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, pType.getLifeTime(), this.sprite);
 			case ONLY_POS_AND_MOTION:
-				return new ArcanaFlameParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), -1, this.sprite);
+				return new ArcanaFlameParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), 15, this.sprite);
 			case FULL_OVERRIDE:
 				return new ArcanaFlameParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), pType.getLifeTime(), this.sprite);
 			default:
-				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, -1, this.sprite);
+				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, 15, this.sprite);
 			}
 		}
 	}
