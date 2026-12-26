@@ -50,7 +50,7 @@ public class CelestialJellyfishCloneRenderer extends MobRenderer<CelestialJellyf
 	        pPoseStack.pushPose();
             BlockPos groundPos = GroundPos.getGroundPos(pEntity.level, pEntity.position());
             pPoseStack.translate(0, -(y - camPos.y), 0);
-            pPoseStack.translate(0, groundPos.getY() - camPos.y, 0);
+            pPoseStack.translate(0, groundPos.above().getY() - camPos.y, 0);
             pPoseStack.translate(0, 0.01F, 0);
             pPoseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
             pPoseStack.mulPose(Axis.ZP.rotationDegrees(Mth.rotLerp(pPartialTicks, pEntity.yHeadRotO, pEntity.getYHeadRot())));

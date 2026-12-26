@@ -449,14 +449,14 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
 		{
 			float yRot = this.random.nextFloat() * 360.0F;
 			BlockPos groundPos = GroundPos.getGroundPos(this.level, this.getTarget().position());
-			Vec3 targetPos = Vec3.atCenterOf(groundPos);
+			Vec3 targetPos = Vec3.atCenterOf(groundPos.above());
 			this.setScaleDir(1);
 			this.setEffectTick(0);
 			return CommonUtil.getViewVector(targetPos, 0.0F, this.getTarget().getYHeadRot() + yRot, this.getRandom().nextInt(10, 20));
 		}
     	//fallback to current position if lost target during teleport;
 		BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
-		return Vec3.atCenterOf(groundPos);
+		return Vec3.atCenterOf(groundPos.above());
     }
     
     public Vec3 findTeleportPos()

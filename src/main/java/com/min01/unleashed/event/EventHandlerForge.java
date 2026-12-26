@@ -127,7 +127,7 @@ public class EventHandlerForge
 				Vec3 end = CommonUtil.getViewVector(player.position(), 0.0F, player.getYHeadRot(), 1.0F);
 				
 				BlockPos groundPos = GroundPos.getGroundPos(player.level, end);
-				Vec3 ground = Vec3.atCenterOf(groundPos);
+				Vec3 ground = Vec3.atCenterOf(groundPos.above());
 				Vec3 dir = ground.subtract(start);
 				
 				double dist = CommonUtil.getSpeedToward(player, start, end);
