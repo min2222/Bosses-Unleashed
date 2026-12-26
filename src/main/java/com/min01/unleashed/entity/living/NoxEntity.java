@@ -62,7 +62,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> IS_EMBER = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.BOOLEAN);
 
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
 	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState hitCombo2AnimationState = new AdvancedAnimationState(this);

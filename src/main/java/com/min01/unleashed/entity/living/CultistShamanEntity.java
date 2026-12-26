@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 
 public class CultistShamanEntity extends AbstractAnimatableMonster
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
 	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState shootAnimationState = new AdvancedAnimationState(this);

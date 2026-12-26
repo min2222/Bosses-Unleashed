@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CultistEntity extends AbstractAnimatableMonster
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
 	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState stabAnimationState = new AdvancedAnimationState(this);

@@ -41,10 +41,13 @@ public class AdvancedKeyframeAnimations
 		AdvancedAnimationState prevState = stateHolder.prevState();
 		AdvancedAnimationState currentState = stateHolder.currentState();
 
-		//prevent initial pose in first render;
+		//use idle animation in first render;
 		if(prevState == null)
 		{
-			state.onAnimationStart();
+			if(state.idle)
+			{
+				animate(function, state, state, definition, state.getAccumulatedTime(), 1.0F);
+			}
 		}
 		else if(currentState == state)
 		{
@@ -283,6 +286,7 @@ public class AdvancedKeyframeAnimations
 		}
 	}
 	
+	//class for store previous and currently playing animation;
 	public static class AnimationStateHolder
 	{
 		protected AdvancedAnimationState currentState;

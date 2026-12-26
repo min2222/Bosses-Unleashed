@@ -10,16 +10,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 //modified version of AnimationState
 public class AdvancedAnimationState extends AnimationState
 {
-	//dark magic, prevent server crash while preserve logic;
-	@OnlyIn(Dist.CLIENT)
-	protected AnimationDefinition definition;
-	
 	//lerp speed in second;
 	public float lerpSpeed = 0.2F;
 	//toggle lerp angle;
 	public boolean lerpAngle = true;
-	//in case rotation value is too large (over 1000 degrees);
+	//fix large rotation in keyframe (over 1000 degrees);
 	public boolean normalizeAngle;
+	//mark this state as idle for first render;
+	public boolean idle;
 	
 	//stop() doesn't care it was actually started or not;
 	protected boolean started;
@@ -30,12 +28,14 @@ public class AdvancedAnimationState extends AnimationState
 	
 	//holder class;
 	protected final AnimationStateHolder stateHolder;
-	protected IAnimatable animatable;
 
+	//dark magic, prevent server crash while preserve logic;
+	@OnlyIn(Dist.CLIENT)
+	protected AnimationDefinition definition;
+	
 	public AdvancedAnimationState(IAnimatable animatable)
 	{
 		this(animatable.getStateHolder());
-		this.animatable = animatable;
 	}
 	
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
@@ -61,6 +61,12 @@ public class AdvancedAnimationState extends AnimationState
 		return this;
 	}
 	
+	public AdvancedAnimationState idle()
+	{
+		this.idle = true;
+		return this;
+	}
+	
 	@Override
 	public void start(int pTickCount)
 	{
@@ -68,11 +74,6 @@ public class AdvancedAnimationState extends AnimationState
 		if(!this.started)
 		{
 			this.stateHolder.setCurrentState(this);
-			//init;
-			if(this.stateHolder.prevState() == null)
-			{
-				this.stateHolder.setPrevState(this);
-			}
 			this.started = true;
 		}
 	}
@@ -85,15 +86,6 @@ public class AdvancedAnimationState extends AnimationState
 		{
 			this.stateHolder.setPrevState(this);
 			this.started = false;
-		}
-	}
-	
-	//start animations before rendering;
-	public void onAnimationStart()
-	{
-		if(this.animatable != null)
-		{
-			this.animatable.onAnimationTick();
 		}
 	}
 	
@@ -119,6 +111,11 @@ public class AdvancedAnimationState extends AnimationState
 	{
 		return this.limbSwingAmount;
 	}
+	
+	public AnimationStateHolder stateHolder()
+	{
+		return this.stateHolder;
+	}
 
 	//dark magic, prevent server crash while preserve logic;
 	@OnlyIn(Dist.CLIENT)
@@ -132,10 +129,5 @@ public class AdvancedAnimationState extends AnimationState
 	public AnimationDefinition definition()
 	{
 		return this.definition;
-	}
-	
-	public AnimationStateHolder stateHolder()
-	{
-		return this.stateHolder;
 	}
 }
