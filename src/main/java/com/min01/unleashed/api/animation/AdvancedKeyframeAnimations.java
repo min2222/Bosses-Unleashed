@@ -47,6 +47,9 @@ public class AdvancedKeyframeAnimations
 			if(state.idle)
 			{
 				animate(function, state, state, definition, state.getAccumulatedTime(), 1.0F);
+				//set current & prev state to idle;
+				stateHolder.setCurrentState(state);
+				stateHolder.setPrevState(state);
 			}
 		}
 		else if(currentState == state)
