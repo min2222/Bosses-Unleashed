@@ -16,7 +16,6 @@ public class SetItemAnimationPacket
 {
 	private final UUID entityUUID;
     private final ItemStack stack;
-    
     private final int slot;
 
 	public SetItemAnimationPacket(UUID entityUUID, ItemStack stack, int slot) 

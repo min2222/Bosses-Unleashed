@@ -18,6 +18,7 @@ public class UnleashedNetwork
 	{
 		int id = 0;
 		CHANNEL.registerMessage(id++, SetItemAnimationPacket.class, SetItemAnimationPacket::write, SetItemAnimationPacket::read, SetItemAnimationPacket::handle);
+		CHANNEL.registerMessage(id++, SetPlayerAnimationPacket.class, SetPlayerAnimationPacket::write, SetPlayerAnimationPacket::read, SetPlayerAnimationPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateItemAnimationPacket.class, UpdateItemAnimationPacket::write, UpdateItemAnimationPacket::read, UpdateItemAnimationPacket::handle);
 		CHANNEL.registerMessage(id++, UpdatePlayerAnimationPacket.class, UpdatePlayerAnimationPacket::write, UpdatePlayerAnimationPacket::read, UpdatePlayerAnimationPacket::handle);
 		CHANNEL.registerMessage(id++, UpdateModelPartPosPacket.class, UpdateModelPartPosPacket::write, UpdateModelPartPosPacket::read, UpdateModelPartPosPacket::handle);

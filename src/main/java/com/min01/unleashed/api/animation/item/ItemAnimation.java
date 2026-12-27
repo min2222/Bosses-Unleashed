@@ -1,7 +1,6 @@
 package com.min01.unleashed.api.animation.item;
 
 import com.min01.unleashed.api.animation.player.Animation;
-import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.capabilities.IItemAnimationCapability;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
 import com.min01.unleashed.network.SetItemAnimationPacket;
@@ -39,11 +38,10 @@ public class ItemAnimation
     	if(entity instanceof LivingEntity living && stack.getItem() instanceof IAnimatableItem item)
     	{
         	Animation animation = getAnimation(stack);
+        	//animation of item itself, not supposed to be changed;
         	if(!animation.canUpdate())
         	{
         		setAnimation(stack, item.getAnimation(stack, living));
-        		//different instance with item;
-        		PlayerAnimation.setAnimation(entity, item.getAnimation(stack, living));
         		//sync to client;
                 if(!entity.level.isClientSide)
                 {

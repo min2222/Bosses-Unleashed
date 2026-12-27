@@ -60,6 +60,6 @@ public class HarvesterPlayerAnimation extends Animation
 	@Override
 	public boolean preventSwing()
 	{
-		return true;
+		return this.isHolding();
 	}
 }

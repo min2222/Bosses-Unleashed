@@ -30,6 +30,7 @@ public interface IAnimatableItem
     {
 		ItemAnimation.tick(entity, stack, slot);
 		ItemAnimation.setAnimation(entity, stack, slot);
+		PlayerAnimation.setAnimation(entity, stack);
     }
     
     default boolean isAnimationPlaying(Entity entity)

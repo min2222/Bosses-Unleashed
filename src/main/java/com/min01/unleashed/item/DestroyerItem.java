@@ -7,6 +7,7 @@ import com.google.common.collect.Multimap;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.item.animation.DestroyerPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
 
@@ -49,7 +50,7 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 		if(!this.isAnimationPlaying(pPlayer))
 		{
 			this.play(pPlayer, stack, 1, CommonUtil.convertToTick(1.5F));
-			//pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
+			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
 	}

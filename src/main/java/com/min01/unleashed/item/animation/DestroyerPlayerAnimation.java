@@ -64,6 +64,6 @@ public class DestroyerPlayerAnimation extends Animation
 	@Override
 	public boolean preventSwing()
 	{
-		return true;
+		return this.isHolding();
 	}
 }

@@ -10,6 +10,8 @@ import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.capabilities.IPlayerAnimationCapability;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
+import com.min01.unleashed.network.SetPlayerAnimationPacket;
+import com.min01.unleashed.network.UnleashedNetwork;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -28,6 +30,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -38,6 +41,7 @@ import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.PacketDistributor;
 
 @Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerAnimation 
@@ -66,6 +70,25 @@ public class PlayerAnimation
             cap.setAnimationState(state);
             cap.setAnimationTick(tick);
     	});
+    }
+    
+    public static void setAnimation(Entity entity, ItemStack stack)
+    {
+    	if(entity instanceof LivingEntity living && stack.getItem() instanceof IAnimatableItem item)
+    	{
+        	Animation animation = getAnimation(entity);
+        	//player animation that triggered through item;
+        	if(!animation.canUpdate() || (!ItemStack.isSameItem(stack, animation.getStack()) && living.isHolding(stack.getItem())))
+        	{
+        		//different instance with item;
+        		setAnimation(entity, item.getAnimation(stack, living));
+        		//sync to client;
+                if(!entity.level.isClientSide)
+                {
+                    UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new SetPlayerAnimationPacket(entity.getUUID(), stack));
+                }
+        	}
+    	}
     }
     
     public static void setAnimation(Entity entity, Animation animation)
