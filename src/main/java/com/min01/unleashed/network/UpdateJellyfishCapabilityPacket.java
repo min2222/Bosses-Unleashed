@@ -5,8 +5,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.capabilities.IJellyfishCapability;
-import com.min01.unleashed.capabilities.JellyfishCapabilityImpl;
+import com.min01.unleashed.capabilities.UnleashedCapabilities;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -42,8 +41,10 @@ public class UpdateJellyfishCapabilityPacket
 			CommonUtil.getClientLevel(level -> 
 			{
 				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
-				IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
-				cap.setJellyfishUUID(message.jellyfishUUID);
+				entity.getCapability(UnleashedCapabilities.JELLYFISH).ifPresent(cap ->
+				{
+					cap.setJellyfishUUID(message.jellyfishUUID);
+				});
 			});
 		});
 		return true;

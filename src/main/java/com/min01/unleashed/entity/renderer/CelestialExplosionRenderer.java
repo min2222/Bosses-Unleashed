@@ -29,9 +29,7 @@ public class CelestialExplosionRenderer extends EntityRenderer<CelestialExplosio
         float scale = 24.0F * (pEntity.tickCount + pPartialTick - 1.0F) / 30.0F;
         float alpha = 0.8F * (1.0F - (pEntity.tickCount + pPartialTick - 1.0F) / 30.0F);
 
-		pPoseStack.pushPose();
         UnleashedClientUtil.drawSphere(pPoseStack, pBuffer.getBuffer(RenderType.eyes(WHITE)), scale, (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
-        pPoseStack.popPose();
 	}
 
 	@Override

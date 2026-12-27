@@ -4,8 +4,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.capabilities.DashCapabilityImpl;
-import com.min01.unleashed.capabilities.IDashCapability;
+import com.min01.unleashed.capabilities.UnleashedCapabilities;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -41,8 +40,10 @@ public class UpdateDashCapabilityPacket
 			CommonUtil.getClientLevel(level -> 
 			{
 				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
-				IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-				cap.setDashTick(message.dashTick);
+				entity.getCapability(UnleashedCapabilities.DASH).ifPresent(cap ->
+				{
+					cap.setDashTick(message.dashTick);
+				});
 			});
 		});
 		return true;

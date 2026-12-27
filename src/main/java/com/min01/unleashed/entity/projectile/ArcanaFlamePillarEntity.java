@@ -42,19 +42,18 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 		super.tick();
 		if(this.level.isClientSide)
 		{
-			if(this.tickCount % 5 == 0)
+			for(int i = 0; i < 30; i++)
 			{
-				for(int i = 0; i < 30; i++)
-				{
-					double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-					double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-					
-					double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-					double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-					
-					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ);
-				}
+				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				
+				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+				
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ);
 			}
+			
+			//pillar;
 			for(int i = 0; i < 60; i++)
 			{
 				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
@@ -63,6 +62,7 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
 				double motionY = this.random.nextDouble() * 0.5F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
+				
 				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, motionY, motionZ);
 			}
 		}

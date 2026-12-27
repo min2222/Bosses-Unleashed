@@ -8,12 +8,8 @@ import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
-import com.min01.unleashed.api.animation.item.ItemAnimation;
-import com.min01.unleashed.api.event.PlayerAnimationEvent;
 import com.min01.unleashed.capabilities.IPlayerAnimationCapability;
-import com.min01.unleashed.capabilities.PlayerAnimationCapabilityImpl;
-import com.min01.unleashed.network.UnleashedNetwork;
-import com.min01.unleashed.network.UpdatePlayerAnimationPacket;
+import com.min01.unleashed.capabilities.UnleashedCapabilities;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -32,20 +28,16 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.network.PacketDistributor;
 
 @Mod.EventBusSubscriber(modid = BossesUnleashed.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerAnimation 
@@ -55,65 +47,44 @@ public class PlayerAnimation
     {
     	if(event.phase == Phase.END)
     	{
-    		Player player = event.player;
-    		tick(player);
-			ItemAnimation.tick(player);
+    		tick(event.player);
     	}
     }
     
-    public static void tick(LivingEntity entity)
+    public static void tick(Entity entity)
     {
-    	IPlayerAnimationCapability cap = getPlayerAnimationCapability(entity);
-		Animation animation = cap.getAnimation();
-		
-		//only when animation is set;
-		if(animation.getItem() != null)
-		{
-			cap.tick(entity, ItemStack.EMPTY);
-	       	send(entity, cap);
-		}
-    }
-    
-    public static void play(Entity player, int state, int tick)
-    {
-    	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
-        cap.setAnimationState(state);
-        cap.setAnimationTick(tick);
-        send(player, cap);
-    }
-    
-    public static IPlayerAnimationCapability getPlayerAnimationCapability(Entity player)
-    {
-    	return player.getCapability(PlayerAnimationCapabilityImpl.PLAYER_ANIMATION).orElse(new PlayerAnimationCapabilityImpl());
-    }
-    
-    public static void setAnimation(Entity player, Animation animation)
-    {
-    	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
-    	if(cap.getAnimation().getItem() != animation.getItem())
+    	entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).ifPresent(cap -> 
     	{
-        	cap.setAnimation(animation);
-    	}
+			cap.tick();
+    	});
     }
     
-    public static Animation getAnimation(Entity player)
+    public static void play(Entity entity, int state, int tick)
     {
-    	IPlayerAnimationCapability cap = getPlayerAnimationCapability(player);
-    	return cap.getAnimation();
+    	entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).ifPresent(cap -> 
+    	{
+            cap.setAnimationState(state);
+            cap.setAnimationTick(tick);
+    	});
     }
     
-    public static boolean isAnimationPlaying(Entity player)
+    public static void setAnimation(Entity entity, Animation animation)
     {
-    	Animation animation = getAnimation(player);
+    	entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).ifPresent(cap -> 
+    	{
+            cap.setAnimation(animation);
+    	});
+    }
+
+    public static Animation getAnimation(Entity entity)
+    {
+		return entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).map(IPlayerAnimationCapability::getAnimation).orElse(new Animation());
+    }
+    
+    public static boolean isAnimationPlaying(Entity entity)
+    {
+    	Animation animation = getAnimation(entity);
     	return animation.isAnimationPlaying();
-    }
-    
-    public static void send(Entity player, IPlayerAnimationCapability cap)
-    {
-        if(!player.level.isClientSide)
-        {
-            UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new UpdatePlayerAnimationPacket(player.getUUID(), cap.getAnimationState(), cap.getAnimationTick()));
-        }
     }
 
 	@OnlyIn(Dist.CLIENT)
@@ -172,6 +143,16 @@ public class PlayerAnimation
 	}
 
 	@OnlyIn(Dist.CLIENT)
+	public static void animate(Entity entity, PlayerModel<?> model, float ageInTicks)
+	{
+		Animation animation = getAnimation(entity);
+		if(animation.isHolding())
+		{
+			animation.animate(model, ageInTicks);
+		}
+	}
+
+	@OnlyIn(Dist.CLIENT)
 	public static void animate(PlayerModel<?> model, AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
     {
         AdvancedKeyframeAnimations.animate(t -> 
@@ -192,8 +173,11 @@ public class PlayerAnimation
 	{
         Minecraft minecraft = Minecraft.getInstance();
     	LocalPlayer player = minecraft.player;
+    	
 		PoseStack poseStack = event.getPoseStack();
 		MultiBufferSource bufferSource = event.getMultiBufferSource();
+		
+		int packedLight = event.getPackedLight();
 		float partialTick = event.getPartialTick();
 		
 		ItemStack stack1 = player.getMainHandItem();
@@ -201,7 +185,7 @@ public class PlayerAnimation
 		if(stack1.getItem() instanceof IAnimatableItem item && item.isFirstPersonAnim(stack1, player))
 		{
 			Vec3 offset = item.getFirstPersonOffset();
-			renderPlayerArm(player, poseStack, bufferSource, stack1, offset, HumanoidArm.RIGHT, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, partialTick);
+			renderPlayerArm(player, poseStack, bufferSource, stack1, offset, HumanoidArm.RIGHT, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, packedLight, partialTick);
 			event.setCanceled(true);
 		}
 		else if(stack2.getItem() instanceof IAnimatableItem item && item.isFirstPersonAnim(stack2, player))
@@ -214,22 +198,25 @@ public class PlayerAnimation
 				arm = HumanoidArm.RIGHT;
 				ctx = ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
 			}
-			renderPlayerArm(player, poseStack, bufferSource, stack2, offset, arm, ctx, partialTick);
+			renderPlayerArm(player, poseStack, bufferSource, stack2, offset, arm, ctx, packedLight, partialTick);
 			event.setCanceled(true);
 		}
 	}
 	
 	@OnlyIn(Dist.CLIENT)
-	public static void renderPlayerArm(LocalPlayer player, PoseStack poseStack, MultiBufferSource bufferSource, ItemStack stack, Vec3 offset, HumanoidArm arm, ItemDisplayContext ctx, float partialTicks)
+	public static void renderPlayerArm(LocalPlayer player, PoseStack poseStack, MultiBufferSource bufferSource, ItemStack stack, Vec3 offset, HumanoidArm arm, ItemDisplayContext ctx, int packedLight, float partialTicks)
 	{
-		poseStack.pushPose();
         Minecraft minecraft = Minecraft.getInstance();
+        
 		EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 		ItemInHandRenderer itemRenderer = dispatcher.getItemInHandRenderer();
+
 		PlayerRenderer renderer = (PlayerRenderer) dispatcher.getRenderer(player);
 		PlayerModel<AbstractClientPlayer> model = renderer.getModel();
+
 		ResourceLocation skin = player.getSkinTextureLocation();
-		int packedLight = renderer.getPackedLightCoords(player, partialTicks);
+
+		poseStack.pushPose();
 		
 		poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
 		poseStack.translate(offset.x / 16.0F, offset.y / 16.0F, offset.z / 16.0F);
@@ -248,7 +235,7 @@ public class PlayerAnimation
 		poseStack.popPose();
 
     	resetPose(model);
-    	MinecraftForge.EVENT_BUS.post(new PlayerAnimationEvent(true, model, player.tickCount + partialTicks, player));
+		animate(player, model, player.tickCount + partialTicks);
 
 		poseStack.pushPose();
 		model.rightArm.render(poseStack, bufferSource.getBuffer(RenderType.entitySolid(skin)), packedLight, OverlayTexture.NO_OVERLAY);

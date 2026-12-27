@@ -53,9 +53,9 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	@Override
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
 	{
-		if(pIsSelected && isUnfolded(pStack))
+		if(pIsSelected)
 		{
-			if(pEntity.getDeltaMovement().y < 0.0F && (!(pEntity instanceof Player player) || !player.getAbilities().flying))
+			if(isFalling(pEntity, pStack))
 			{
 				pEntity.setDeltaMovement(pEntity.getDeltaMovement().multiply(1.0F, UnleashedConfig.umbrellaFallingMultiplier.get(), 1.0F));
 			}
@@ -102,10 +102,11 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	{
 		consumer.accept(new IClientItemExtensions() 
 		{
+			@Nullable
 			@Override
-			public @Nullable ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) 
+			public ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) 
 			{
-				return UnleashedArmPoses.CELESTIAL_UMBRELLA;
+				return isFalling(entityLiving, itemStack) ? UnleashedArmPoses.CELESTIAL_UMBRELLA : null;
 			}
 		});
 	}
@@ -126,6 +127,11 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) 
 	{
 		return newStack.getItem() != this;
+	}
+	
+	public static boolean isFalling(Entity entity, ItemStack stack)
+	{
+		return entity.getDeltaMovement().y < 0.0F && isUnfolded(stack) && (!(entity instanceof Player player) || !player.getAbilities().flying);
 	}
 	
     public static boolean isUnfolded(ItemStack stack)

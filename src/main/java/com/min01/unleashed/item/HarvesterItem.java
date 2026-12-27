@@ -5,9 +5,7 @@ import java.util.List;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
-import com.min01.unleashed.api.animation.item.ItemAnimation;
 import com.min01.unleashed.api.animation.player.Animation;
-import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.item.animation.HarvesterPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
@@ -16,7 +14,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -44,12 +44,18 @@ public class HarvesterItem extends SwordItem implements IAnimatableItem
 	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand)
 	{
 		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-		if(!PlayerAnimation.isAnimationPlaying(pPlayer))
+		if(!this.isAnimationPlaying(pPlayer))
 		{
-			ItemAnimation.play(pPlayer, stack, 1, CommonUtil.convertToTick(2.125F));
+			this.play(pPlayer, stack, 1, CommonUtil.convertToTick(2.125F));
 			//pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.harvesterCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
+	}
+	
+	@Override
+	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
+	{
+		this.tick(pEntity, pStack, pSlotId);
 	}
 	
 	@Override
@@ -69,10 +75,10 @@ public class HarvesterItem extends SwordItem implements IAnimatableItem
 	{
 		return newStack.getItem() != this;
 	}
-	
+
 	@Override
-	public Animation getAnimation()
+	public Animation getAnimation(ItemStack stack, LivingEntity entity)
 	{
-		return new HarvesterPlayerAnimation();
+		return new HarvesterPlayerAnimation(stack, entity);
 	}
 }

@@ -64,13 +64,13 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		super.tick();
 		if(this.level.isClientSide)
 		{
-			for(int i = 0; i < 15; i++)
+			for(int i = 0; i < 30; i++)
 			{
-				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-				double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
-				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
+				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
+				double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
+				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
 				
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, (this.getY() + (this.getBbHeight() / 2.0F)) + offsetY, this.getZ() + offsetZ, 0.0F, 0.0F, 0.0F);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY(1.0F) + offsetY, this.getZ() + offsetZ, 0.0F, 0.0F, 0.0F);
 			}
 		}
 	}
@@ -108,13 +108,13 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 		
 		if(this.level instanceof ServerLevel serverLevel)
 		{
-			for(int i = 0; i < 30; i++)
+			for(int i = 0; i < 60; i++)
 			{
 				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
 				
-				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
-				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.3F;
+				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
+				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
 				
 				serverLevel.sendParticles(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ), this.getX(), this.getY(), this.getZ(), 1, 0.1F, 0.1F, 0.1F, 0.1F);
 			}

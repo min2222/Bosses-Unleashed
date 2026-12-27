@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 @Mixin(Player.class)
 public class MixinPlayer
 {
-	//cause player can't respawn on barrier block;
+	//allow player respawning on barrier block;
     @ModifyReturnValue(method = "findRespawnPositionAndUseSpawnBlock", at = @At("RETURN"))
     private static Optional<Vec3> bossesunleashed$findRespawnPositionAndUseSpawnBlock(Optional<Vec3> original, ServerLevel pServerLevel, BlockPos pSpawnBlockPos, float pPlayerOrientation, boolean pIsRespawnForced, boolean pRespawnAfterWinningTheGame)
     {

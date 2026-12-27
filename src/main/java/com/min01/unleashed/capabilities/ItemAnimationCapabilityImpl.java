@@ -1,25 +1,16 @@
 package com.min01.unleashed.capabilities;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.animation.IAnimatable;
 import com.min01.unleashed.api.animation.player.Animation;
+import com.min01.unleashed.network.UnleashedNetwork;
+import com.min01.unleashed.network.UpdateItemAnimationPacket;
 
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.network.PacketDistributor;
 
-public class ItemAnimationCapabilityImpl implements IItemAnimationCapability, IAnimatable
+public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 {
-	public static final Capability<IItemAnimationCapability> ITEM_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
-
 	private Animation animation = new Animation();
 	
 	@Override
@@ -35,9 +26,13 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability, IA
 	}
 
 	@Override
-	public void tick(LivingEntity entity, ItemStack stack)
+	public void tick(Entity entity, ItemStack stack, int slot)
 	{
-	    this.animation.onAnimationTick(entity, stack);
+		if(this.animation.canUpdate())
+		{
+		    this.animation.tick();
+		    this.sendUpdatePacket(entity, stack, slot);
+		}
 	}
 
 	@Override
@@ -63,12 +58,6 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability, IA
 	{
 		return this.animation.getAnimationTick();
 	}
-
-	@Override
-	public AnimationStateHolder getStateHolder()
-	{
-		return this.animation.getStateHolder();
-	}
 	
 	@Override
 	public void setAnimation(Animation animation)
@@ -81,10 +70,12 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability, IA
 	{
 		return this.animation;
 	}
-
-	@Override
-	public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) 
-	{
-		return ITEM_ANIMATION.orEmpty(cap, LazyOptional.of(() -> this));
-	}
+    
+    private void sendUpdatePacket(Entity entity, ItemStack stack, int slot)
+    {
+        if(!entity.level.isClientSide)
+        {
+            UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new UpdateItemAnimationPacket(entity.getUUID(), stack, slot, this.getAnimationState(), this.getAnimationTick()));
+        }
+    }
 }

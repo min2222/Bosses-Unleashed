@@ -3,9 +3,6 @@ package com.min01.unleashed.capabilities;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
@@ -13,22 +10,22 @@ import com.min01.unleashed.misc.UnleashedArmorMaterials;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdateJellyfishCapabilityPacket;
 
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.network.PacketDistributor;
 
 public class JellyfishCapabilityImpl implements IJellyfishCapability
 {
-	public static final Capability<IJellyfishCapability> JELLYFISH = CapabilityManager.get(new CapabilityToken<>() {});
-	
+	private LivingEntity entity;
 	private Optional<UUID> uuid = Optional.empty();
+	
+	@Override
+	public void setEntity(LivingEntity entity)
+	{
+		this.entity = entity;
+	}
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -51,27 +48,25 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 	}
 
 	@Override
-	public void tick(Player player) 
+	public void tick() 
 	{
 		if(this.uuid.isPresent())
 		{
-			Entity entity = CommonUtil.getEntityByUUID(player.level, this.uuid.get());
+			Entity entity = CommonUtil.getEntityByUUID(this.entity.level, this.uuid.get());
 			if(entity == null || !entity.isAlive())
 			{
-				this.uuid = Optional.empty();
-				this.send(player);
+				this.setJellyfishUUID(Optional.empty());
 			}
 		}
-		else if(CommonUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		else if(CommonUtil.isArmorFullset(this.entity, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
-			float yRot = player.getRandom().nextFloat() * 360.0F;
-			Vec3 lookPos = CommonUtil.getViewVector(player.getEyePosition(), 0.0F, yRot, 2.5F);
-			MiniJellyfishEntity jellyfish = new MiniJellyfishEntity(UnleashedEntities.MINI_JELLYFISH.get(), player.level);
+			float yRot = this.entity.getRandom().nextFloat() * 360.0F;
+			Vec3 lookPos = CommonUtil.getViewVector(this.entity.getEyePosition(), 0.0F, yRot, 2.5F);
+			MiniJellyfishEntity jellyfish = new MiniJellyfishEntity(UnleashedEntities.MINI_JELLYFISH.get(), this.entity.level);
 			jellyfish.setPos(lookPos);
-			jellyfish.setOwner(player);
-			player.level.addFreshEntity(jellyfish);
-			this.uuid = Optional.of(jellyfish.getUUID());
-			this.send(player);
+			jellyfish.setOwner(this.entity);
+			this.entity.level.addFreshEntity(jellyfish);
+			this.setJellyfishUUID(Optional.of(jellyfish.getUUID()));
 		}
 	}
 	
@@ -79,6 +74,7 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 	public void setJellyfishUUID(Optional<UUID> optional) 
 	{
 		this.uuid = optional;
+		this.sendUpdatePacket();
 	}
 	
 	@Override
@@ -87,17 +83,11 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 		return this.uuid;
 	}
 	
-	public void send(Player player)
+	private void sendUpdatePacket()
 	{
-		if(!player.level.isClientSide)
+		if(!this.entity.level.isClientSide)
 		{
-			UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new UpdateJellyfishCapabilityPacket(player.getUUID(), this.uuid));
+			UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this.entity), new UpdateJellyfishCapabilityPacket(this.entity.getUUID(), this.uuid));
 		}
-	}
-
-	@Override
-	public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) 
-	{
-		return JELLYFISH.orEmpty(cap, LazyOptional.of(() -> this));
 	}
 }

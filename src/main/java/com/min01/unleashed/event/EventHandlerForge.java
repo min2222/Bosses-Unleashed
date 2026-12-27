@@ -105,11 +105,12 @@ public class EventHandlerForge
 	public static void onPlayerTick(PlayerTickEvent event)
 	{
 		Player player = event.player;
-		UnleashedUtil.tickDash(player);
 		UnleashedUtil.tickJellyfish(player);
 		if(UnleashedUtil.isDash(player))
 		{
 			int tick = UnleashedUtil.getDashTick(player);
+			UnleashedUtil.setDashTick(player, tick - 1);
+			
 			if(tick % 2 == 0)
 			{
 				CelestialOrbEntity orb = new CelestialOrbEntity(UnleashedEntities.CELESTIAL_ORB.get(), player.level);

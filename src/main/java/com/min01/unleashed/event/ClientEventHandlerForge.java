@@ -4,7 +4,6 @@ import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
-import com.min01.unleashed.api.event.PlayerAnimationEvent;
 import com.min01.unleashed.util.UnleashedUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -55,12 +54,5 @@ public class ClientEventHandlerForge
     	{
         	event.setSwingHand(false);
     	}
-    }
-    
-    @SubscribeEvent
-    public static void onPlayerAnimation(PlayerAnimationEvent event)
-    {
-    	Animation animation = event.getAnimation();
-    	animation.animate(event.getModel(), event.getAgeInTicks());
     }
 }

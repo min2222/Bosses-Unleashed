@@ -4,7 +4,6 @@ import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.IAnimatableModel;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
-import com.min01.unleashed.item.UnleashedItems;
 
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -20,34 +19,28 @@ public class DestroyerPlayerAnimation extends Animation
 	public final AdvancedAnimationState smashAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState comboAnimationState = new AdvancedAnimationState(this);
 	
-	public DestroyerPlayerAnimation()
+	public DestroyerPlayerAnimation(ItemStack stack, LivingEntity entity)
 	{
-		super(UnleashedItems.DESTROYER.get());
-	}
-	
-	@Override
-	protected void tick(LivingEntity entity, ItemStack stack)
-	{
-		
+		super(stack, entity);
 	}
 
 	@Override
-	protected void animate(LivingEntity entity, ItemStack stack)
+	public void onAnimationTick()
 	{
-		this.animateWhen(this.idleAnimationState, !this.isAnimationPlaying(), entity, entity.tickCount);
-		this.animateWhen(this.swingAnimationState, this.isAnimationPlaying(1), entity, entity.tickCount);
-		this.animateWhen(this.smashAnimationState, this.isAnimationPlaying(2), entity, entity.tickCount);
-		this.animateWhen(this.comboAnimationState, this.isAnimationPlaying(3), entity, entity.tickCount);
+		this.animateWhen(this.idleAnimationState, !this.isAnimationPlaying(), this.entity.tickCount);
+		this.animateWhen(this.swingAnimationState, this.isAnimationPlaying(1), this.entity.tickCount);
+		this.animateWhen(this.smashAnimationState, this.isAnimationPlaying(2), this.entity.tickCount);
+		this.animateWhen(this.comboAnimationState, this.isAnimationPlaying(3), this.entity.tickCount);
 	}
 
 	@OnlyIn(Dist.CLIENT)
 	@Override
-	public void animate(IAnimatableModel<ItemStack> model, float partialTicks)
+	public void animate(IAnimatableModel<ItemStack> model, float ageInTicks)
 	{
-		model.animate(this.idleAnimationState, DestroyerAnimation.IDLE, partialTicks);
-		model.animate(this.swingAnimationState, DestroyerAnimation.SWING, partialTicks);
-		model.animate(this.smashAnimationState, DestroyerAnimation.SMASH, partialTicks);
-		model.animate(this.comboAnimationState, DestroyerAnimation.COMBO, partialTicks);
+		model.animate(this.idleAnimationState, DestroyerAnimation.IDLE, ageInTicks);
+		model.animate(this.swingAnimationState, DestroyerAnimation.SWING, ageInTicks);
+		model.animate(this.smashAnimationState, DestroyerAnimation.SMASH, ageInTicks);
+		model.animate(this.comboAnimationState, DestroyerAnimation.COMBO, ageInTicks);
 	}
 
 	@OnlyIn(Dist.CLIENT)

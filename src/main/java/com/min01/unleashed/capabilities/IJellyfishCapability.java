@@ -7,16 +7,18 @@ import com.min01.unleashed.BossesUnleashed;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.capabilities.AutoRegisterCapability;
-import net.minecraftforge.common.capabilities.ICapabilitySerializable;
+import net.minecraftforge.common.util.INBTSerializable;
 
 @AutoRegisterCapability
-public interface IJellyfishCapability extends ICapabilitySerializable<CompoundTag>
+public interface IJellyfishCapability extends INBTSerializable<CompoundTag>
 {
 	ResourceLocation ID = BossesUnleashed.location("jellyfish");
 	
-	void tick(Player player);
+	void setEntity(LivingEntity entity);
+	
+	void tick();
 
 	void setJellyfishUUID(Optional<UUID> optional);
 	

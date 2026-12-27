@@ -1,16 +1,11 @@
 package com.min01.unleashed.api.animation.item;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Set;
-
-import com.google.common.collect.Sets;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.capabilities.IItemAnimationCapability;
-import com.min01.unleashed.capabilities.ItemAnimationCapabilityImpl;
+import com.min01.unleashed.capabilities.UnleashedCapabilities;
+import com.min01.unleashed.network.SetItemAnimationPacket;
 import com.min01.unleashed.network.UnleashedNetwork;
-import com.min01.unleashed.network.UpdateItemAnimationPacket;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,62 +17,53 @@ import net.minecraftforge.network.PacketDistributor;
 //most of the time player animation and item animation is connected;
 public class ItemAnimation 
 {
-    public static void tick(LivingEntity entity)
+    public static void tick(Entity entity, ItemStack stack, int slot)
     {
-	    for(ItemStack stack : getInventoryItems(entity))
-	    {
-	    	if(!(stack.getItem() instanceof IAnimatableItem item))
-	    	{
-	    		continue;
-	    	}
-	    	
-	        IItemAnimationCapability cap = getItemAnimationCapability(stack);
-	    	Animation animation = cap.getAnimation();
-	    	Animation itemAnimation = item.getAnimation();
-	    	
-	    	if(itemAnimation.isHolding(entity))
-	    	{
-	        	setAnimation(stack, itemAnimation);
-	        	PlayerAnimation.setAnimation(entity, itemAnimation);
-	    	}
-	    	
-    		//only when animation is set;
-	    	if(animation.getItem() != null)
-	    	{
-	            cap.tick(entity, stack);
-               	send(entity, stack, cap);
-	    	}
-	    }
+    	stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).ifPresent(cap -> 
+    	{
+			cap.tick(entity, stack, slot);
+    	});
     }
     
-    public static void play(Entity entity, ItemStack stack, int state, int tick)
+    public static void play(ItemStack stack, int state, int tick)
     {
-        IItemAnimationCapability cap = getItemAnimationCapability(stack);
-        cap.setAnimationState(state);
-        cap.setAnimationTick(tick);
-        send(entity, stack, cap);
-        //play player animation;
-        PlayerAnimation.play(entity, state, tick);
+    	stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).ifPresent(cap -> 
+    	{
+            cap.setAnimationState(state);
+            cap.setAnimationTick(tick);
+    	});
     }
     
-    public static IItemAnimationCapability getItemAnimationCapability(ItemStack stack)
+    public static void setAnimation(Entity entity, ItemStack stack, int slot)
     {
-    	return stack.getCapability(ItemAnimationCapabilityImpl.ITEM_ANIMATION).orElse(new ItemAnimationCapabilityImpl());
+    	if(entity instanceof LivingEntity living && stack.getItem() instanceof IAnimatableItem item)
+    	{
+        	Animation animation = getAnimation(stack);
+        	if(!animation.canUpdate())
+        	{
+        		setAnimation(stack, item.getAnimation(stack, living));
+        		//different instance with item;
+        		PlayerAnimation.setAnimation(entity, item.getAnimation(stack, living));
+        		//sync to client;
+                if(!entity.level.isClientSide)
+                {
+                    UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new SetItemAnimationPacket(entity.getUUID(), stack, slot));
+                }
+        	}
+    	}
     }
     
     public static void setAnimation(ItemStack stack, Animation animation)
     {
-        IItemAnimationCapability cap = getItemAnimationCapability(stack);
-    	if(cap.getAnimation().getItem() != animation.getItem())
+    	stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).ifPresent(cap -> 
     	{
-        	cap.setAnimation(animation);
-    	}
+            cap.setAnimation(animation);
+    	});
     }
     
     public static Animation getAnimation(ItemStack stack)
     {
-        IItemAnimationCapability cap = getItemAnimationCapability(stack);
-        return cap.getAnimation();
+		return stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).map(IItemAnimationCapability::getAnimation).orElse(new Animation());
     }
     
     public static boolean isAnimationPlaying(ItemStack stack)
@@ -86,38 +72,17 @@ public class ItemAnimation
     	return animation.isAnimationPlaying();
     }
     
-	public static ItemStack getItemStack(LivingEntity entity, ItemStack other)
-	{
-	    for(ItemStack stack : getInventoryItems(entity))
-	    {
-	        if(ItemStack.isSameItemSameTags(stack, other))
-	        {
-	            return stack;
-	        }
-	    }
-	    return ItemStack.EMPTY;
-	}
-
-	public static Collection<ItemStack> getInventoryItems(Entity entity)
+	public static ItemStack getItemStack(Entity entity, int slot, ItemStack other)
 	{
 		if(entity instanceof Player player)
 		{
 			Inventory inventory = player.getInventory();
-			int size = inventory.items.size() + inventory.armor.size() + inventory.offhand.size();
-			Set<ItemStack> items = Sets.newHashSetWithExpectedSize(size);
-			items.addAll(inventory.items);
-			items.addAll(inventory.armor);
-			items.addAll(inventory.offhand);
-			return items;
+			ItemStack stack = inventory.getItem(slot);
+	        if(ItemStack.isSameItemSameTags(stack, other))
+	        {
+	            return stack;
+	        }
 		}
-		return List.of();
+	    return ItemStack.EMPTY;
 	}
-    
-    public static void send(Entity entity, ItemStack stack, IItemAnimationCapability cap)
-    {
-        if(!entity.level.isClientSide)
-        {
-            UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new UpdateItemAnimationPacket(entity.getUUID(), stack, cap.getAnimationState(), cap.getAnimationTick()));
-        }
-    }
 }

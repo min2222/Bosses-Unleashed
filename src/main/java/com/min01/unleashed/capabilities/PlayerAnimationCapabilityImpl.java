@@ -1,26 +1,23 @@
 package com.min01.unleashed.capabilities;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import com.min01.unleashed.api.animation.IAnimatable;
 import com.min01.unleashed.api.animation.player.Animation;
+import com.min01.unleashed.network.UnleashedNetwork;
+import com.min01.unleashed.network.UpdatePlayerAnimationPacket;
 
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.network.PacketDistributor;
 
-public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability, IAnimatable
+public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 {
-	public static final Capability<IPlayerAnimationCapability> PLAYER_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
-
+	private LivingEntity entity;
 	private Animation animation = new Animation();
+	
+	@Override
+	public void setEntity(LivingEntity entity)
+	{
+		this.entity = entity;
+	}
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -35,9 +32,13 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 	}
 	
 	@Override
-	public void tick(LivingEntity entity, ItemStack stack)
+	public void tick()
 	{
-	    this.animation.onAnimationTick(entity, stack);
+		if(this.animation.canUpdate())
+		{
+		    this.animation.tick();
+		    this.sendUpdatePacket();
+		}
 	}
 
 	@Override
@@ -63,12 +64,6 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 	{
 		return this.animation.getAnimationTick();
 	}
-
-	@Override
-	public AnimationStateHolder getStateHolder()
-	{
-		return this.animation.getStateHolder();
-	}
 	
 	@Override
 	public void setAnimation(Animation animation)
@@ -82,9 +77,11 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 		return this.animation;
 	}
 	
-	@Override
-	public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) 
+	private void sendUpdatePacket()
 	{
-		return PLAYER_ANIMATION.orEmpty(cap, LazyOptional.of(() -> this));
+		if(!this.entity.level.isClientSide)
+		{
+			UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this.entity), new UpdatePlayerAnimationPacket(this.entity.getUUID(), this.getAnimationState(), this.getAnimationTick()));
+		}
 	}
 }

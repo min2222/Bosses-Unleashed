@@ -26,12 +26,11 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
+public class MiniJellyfishEntity extends AbstractOwnableCreature<LivingEntity>
 {
 	public final AnimationState swimAnimationState = new AnimationState();
 	
@@ -101,23 +100,23 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 		{
 			this.swimAnimationState.startIfStopped(this.tickCount);
 		}
-		Player player = this.getOwner();
-		if(player == null || !player.isAlive() || !CommonUtil.isArmorFullset(player, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		LivingEntity entity = this.getOwner();
+		if(entity == null || !entity.isAlive() || !CommonUtil.isArmorFullset(entity, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
 		{
 			this.discard();
 		}
 		else
 		{
 			//fix dupe bug;
-			Optional<UUID> uuid = UnleashedUtil.getJellyfishUUID(player);
+			Optional<UUID> uuid = UnleashedUtil.getJellyfishUUID(entity);
 			if(uuid.isPresent() && !uuid.get().equals(this.getUUID()))
 			{
 				this.discard();
 				return;
 			}
 			
-			LivingEntity lastHurtMob = player.getLastHurtMob();
-			LivingEntity lastHurtByMob = player.getLastHurtByMob();
+			LivingEntity lastHurtMob = entity.getLastHurtMob();
+			LivingEntity lastHurtByMob = entity.getLastHurtByMob();
 			if(lastHurtMob != null && lastHurtMob.isAlive())
 			{
 				this.setTarget(lastHurtMob);
@@ -147,9 +146,9 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<Player>
 					}
 				}
 			}
-			else if(this.distanceTo(player) >= 3.0F)
+			else if(this.distanceTo(entity) >= 3.0F)
 			{
-				Vec3 motion = CommonUtil.getVectorToward(this.position(), player.getEyePosition(), this.distanceTo(player) * 0.1F);
+				Vec3 motion = CommonUtil.getVectorToward(this.position(), entity.getEyePosition(), this.distanceTo(entity) * 0.1F);
 				this.setDeltaMovement(motion);
 			}
 		}

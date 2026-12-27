@@ -3,12 +3,11 @@ package com.min01.unleashed.network;
 import java.util.UUID;
 import java.util.function.Supplier;
 
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.capabilities.PlayerAnimationCapabilityImpl;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
@@ -44,14 +43,7 @@ public class UpdatePlayerAnimationPacket
 			CommonUtil.getClientLevel(level -> 
 			{
 				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
-				if(entity instanceof Player player)
-				{
-					player.getCapability(PlayerAnimationCapabilityImpl.PLAYER_ANIMATION).ifPresent(t -> 
-					{
-						t.setAnimationState(message.animationState);
-						t.setAnimationTick(message.animationTick);
-					});
-				}
+				PlayerAnimation.play(entity, message.animationState, message.animationTick);
 			});
 		});
 		return true;

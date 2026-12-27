@@ -3,44 +3,38 @@ package com.min01.unleashed.util;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.min01.unleashed.capabilities.DashCapabilityImpl;
 import com.min01.unleashed.capabilities.IDashCapability;
 import com.min01.unleashed.capabilities.IJellyfishCapability;
-import com.min01.unleashed.capabilities.JellyfishCapabilityImpl;
+import com.min01.unleashed.capabilities.UnleashedCapabilities;
 
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 
 public class UnleashedUtil
 {
-	public static void tickDash(LivingEntity entity)
+	public static void tickJellyfish(LivingEntity entity)
 	{
-		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-		cap.tick(entity);
+		entity.getCapability(UnleashedCapabilities.JELLYFISH).ifPresent(cap -> 
+		{
+			cap.tick();
+		});
 	}
 	
-	public static void tickJellyfish(Player entity)
+	public static Optional<UUID> getJellyfishUUID(LivingEntity entity)
 	{
-		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
-		cap.tick(entity);
-	}
-	
-	public static Optional<UUID> getJellyfishUUID(Player entity)
-	{
-		IJellyfishCapability cap = entity.getCapability(JellyfishCapabilityImpl.JELLYFISH).orElse(new JellyfishCapabilityImpl());
-		return cap.getJellyfishUUID();
+		return entity.getCapability(UnleashedCapabilities.JELLYFISH).map(IJellyfishCapability::getJellyfishUUID).orElse(Optional.empty());
 	}
 	
 	public static void setDashTick(LivingEntity entity, int tick)
 	{
-		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-		cap.setDashTick(tick);
+		entity.getCapability(UnleashedCapabilities.DASH).ifPresent(cap -> 
+		{
+			cap.setDashTick(tick);
+		});
 	}
 	
 	public static int getDashTick(LivingEntity entity)
 	{
-		IDashCapability cap = entity.getCapability(DashCapabilityImpl.DASH).orElse(new DashCapabilityImpl());
-		return cap.getDashTick();
+		return entity.getCapability(UnleashedCapabilities.DASH).map(IDashCapability::getDashTick).orElse(0);
 	}
 	
 	public static boolean isDash(LivingEntity entity)

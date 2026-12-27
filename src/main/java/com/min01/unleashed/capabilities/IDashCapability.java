@@ -4,16 +4,16 @@ import com.min01.unleashed.BossesUnleashed;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.capabilities.AutoRegisterCapability;
-import net.minecraftforge.common.capabilities.ICapabilitySerializable;
+import net.minecraftforge.common.util.INBTSerializable;
 
 @AutoRegisterCapability
-public interface IDashCapability extends ICapabilitySerializable<CompoundTag>
+public interface IDashCapability extends INBTSerializable<CompoundTag>
 {
 	ResourceLocation ID = BossesUnleashed.location("dash");
 	
-	void tick(Entity entity);
+	void setEntity(LivingEntity entity);
 	
 	void setDashTick(int tick);
 	
