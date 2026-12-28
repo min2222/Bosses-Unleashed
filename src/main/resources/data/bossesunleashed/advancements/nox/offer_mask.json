@@ -5,17 +5,15 @@
 			"conditions": {
 				"location": [
 					{
-						"condition": "minecraft:location_check",
-						"predicate": {
-							"block": {
-								"blocks": "bossesunleashed:ember_altar"
-							}
-						}
+						"condition": "minecraft:block_state_property",
+						"block": "bossesunleashed:ember_altar"
 					},
 					{
 						"condition": "minecraft:match_tool",
 						"predicate": {
-							"items": "bossesunleashed:mask_of_blasphemy"
+							"items": [
+								"bossesunleashed:mask_of_blasphemy"
+							]
 						}
 					}
 				]

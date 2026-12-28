@@ -1,5 +1,5 @@
 {
-	"parent": "bossesunleashed:nox/kill_nox",
+	"parent": "bossesunleashed:nox/kill_a_nox",
 	"criteria": {
 		"destroyer": {
 			"conditions": {

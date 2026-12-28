@@ -24,6 +24,11 @@ public interface IAnimatable
 		return this.getAnimationState() == state && this.isAnimationPlaying();
 	}
 	
+	default int getPassedTick(int maxTick)
+	{
+		return maxTick - this.getAnimationTick();
+	}
+	
 	void setAnimationState(int state);
 	
 	int getAnimationState();

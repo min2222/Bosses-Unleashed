@@ -10,8 +10,8 @@ import net.minecraftforge.network.PacketDistributor;
 
 public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 {
-	private LivingEntity entity;
 	private Animation animation = new Animation();
+	private LivingEntity entity;
 	
 	@Override
 	public void setEntity(LivingEntity entity)

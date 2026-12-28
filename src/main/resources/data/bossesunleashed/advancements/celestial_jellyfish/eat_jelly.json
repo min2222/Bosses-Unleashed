@@ -1,11 +1,13 @@
 {
-	"parent": "bossesunleashed:celestial_jellyfish/kill_jellyfish",
+	"parent": "bossesunleashed:celestial_jellyfish/kill_a_jellyfish",
 	"criteria": {
 		"eat_jelly": {
 			"trigger": "minecraft:consume_item",
 			"conditions": {
 				"item": {
-					"items": "bossesunleashed:celestial_jelly"
+					"items": [
+						"bossesunleashed:celestial_jelly"
+					]
 				}
 			}
 		}

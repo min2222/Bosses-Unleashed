@@ -1,5 +1,6 @@
 #version 330
 
+//this is actually ray-tracing;
 //https://www.shadertoy.com/view/wsBBWD
 
 uniform sampler2D DiffuseSampler;

@@ -11,8 +11,8 @@ import net.minecraftforge.network.PacketDistributor;
 
 public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 {
-	private ItemStack stack;
 	private Animation animation = new Animation();
+	private ItemStack stack;
 	
 	@Override
 	public void setItemStack(ItemStack stack)

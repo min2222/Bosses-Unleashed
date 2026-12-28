@@ -1,5 +1,5 @@
 {
-	"parent": "bossesunleashed:celestial_jellyfish/kill_jellyfish",
+	"parent": "bossesunleashed:celestial_jellyfish/kill_a_jellyfish",
 	"criteria": {
 		"jellyfish_umbrella": {
 			"conditions": {

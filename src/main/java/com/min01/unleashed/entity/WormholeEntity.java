@@ -66,6 +66,7 @@ public class WormholeEntity extends Entity
 			{
 				if(t instanceof ServerPlayer serverPlayer)
 				{
+					//always save data to overworld;
 					UnleashedSavedData data = UnleashedSavedData.get(server.getLevel(Level.OVERWORLD));
 					RespawnData respawnData = data.getRespawnData(serverPlayer.getUUID());
 					if(this.level.dimension() == UnleashedWorlds.CELESTIAL_FIELD)

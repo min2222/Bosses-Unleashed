@@ -75,6 +75,7 @@ vec3 sampleRefracted(vec2 centerUV, float tOuter, vec3 ro, vec3 rd) {
     return texture(DiffuseSampler, texCoord - dir * lensStrength).rgb;
 }
 
+//same one with starfield.fsh
 vec3 sampleVolumetric(vec3 rd, float maindepth) {
     float s = 0.1, fade = 1.0;
     vec3 v = vec3(0.0);

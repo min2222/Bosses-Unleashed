@@ -61,7 +61,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> IS_EMBER = SynchedEntityData.defineId(NoxEntity.class, EntityDataSerializers.BOOLEAN);
 
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState moveAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState swingAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState hitCombo2AnimationState = new AdvancedAnimationState(this);
@@ -182,9 +182,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 			}
 			else
 			{
-				//passed tick;
-				int tick = CommonUtil.convertToTick(7.0F) - this.getAnimationTick();
-				if(tick == CommonUtil.convertToTick(4.3F))
+				if(this.getPassedTick(CommonUtil.convertToTick(7.0F)) == CommonUtil.convertToTick(4.3F))
 				{
 					if(this.level.isClientSide)
 					{
@@ -208,9 +206,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 			//fireball;
 			if(this.isAnimationPlaying(6))
 			{
-				//passed tick;
-				int tick = CommonUtil.convertToTick(1.75F) - this.getAnimationTick();
-				if(tick <= CommonUtil.convertToTick(0.75F))
+				if(this.getPassedTick(CommonUtil.convertToTick(1.75F)) <= CommonUtil.convertToTick(0.75F))
 				{
 					if(this.level.isClientSide)
 					{

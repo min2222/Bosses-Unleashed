@@ -41,16 +41,10 @@ public class AdvancedKeyframeAnimations
 		AdvancedAnimationState prevState = stateHolder.prevState();
 		AdvancedAnimationState currentState = stateHolder.currentState();
 
-		//use idle animation in first render;
+		//start animations before rendering to prevent t-pose;
 		if(prevState == null)
 		{
-			if(state.idle)
-			{
-				animate(function, state, state, definition, state.getAccumulatedTime(), 1.0F);
-				//set current & prev state to idle;
-				stateHolder.setCurrentState(state);
-				stateHolder.setPrevState(state);
-			}
+			state.onAnimationTick();
 		}
 		else if(currentState == state)
 		{

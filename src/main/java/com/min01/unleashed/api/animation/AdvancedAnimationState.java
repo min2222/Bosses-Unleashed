@@ -16,8 +16,6 @@ public class AdvancedAnimationState extends AnimationState
 	public boolean lerpAngle = true;
 	//fix large rotation in keyframe (over 1000 degrees);
 	public boolean normalizeAngle;
-	//mark this state as idle for first render;
-	public boolean idle;
 	
 	//stop() doesn't care it was actually started or not;
 	protected boolean started;
@@ -28,6 +26,7 @@ public class AdvancedAnimationState extends AnimationState
 	
 	//holder class;
 	protected final AnimationStateHolder stateHolder;
+	protected IAnimatable animatable;
 
 	//dark magic, prevent server crash while preserve logic;
 	@OnlyIn(Dist.CLIENT)
@@ -36,6 +35,7 @@ public class AdvancedAnimationState extends AnimationState
 	public AdvancedAnimationState(IAnimatable animatable)
 	{
 		this(animatable.getStateHolder());
+		this.animatable = animatable;
 	}
 	
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
@@ -61,12 +61,6 @@ public class AdvancedAnimationState extends AnimationState
 		return this;
 	}
 	
-	public AdvancedAnimationState idle()
-	{
-		this.idle = true;
-		return this;
-	}
-	
 	@Override
 	public void start(int pTickCount)
 	{
@@ -74,6 +68,11 @@ public class AdvancedAnimationState extends AnimationState
 		if(!this.started)
 		{
 			this.stateHolder.setCurrentState(this);
+			//set prev state too, if it was null;
+			if(this.stateHolder.prevState == null)
+			{
+				this.stateHolder.setPrevState(this);
+			}
 			this.started = true;
 		}
 	}
@@ -86,6 +85,14 @@ public class AdvancedAnimationState extends AnimationState
 		{
 			this.stateHolder.setPrevState(this);
 			this.started = false;
+		}
+	}
+	
+	public void onAnimationTick()
+	{
+		if(this.animatable != null)
+		{
+			this.animatable.onAnimationTick();
 		}
 	}
 	

@@ -5,7 +5,9 @@
 			"conditions": {
 				"items": [
 					{
-						"items": "bossesunleashed:mask_of_blasphemy"
+						"items": [
+							"bossesunleashed:mask_of_blasphemy"
+						]
 					}
 				]
 			},

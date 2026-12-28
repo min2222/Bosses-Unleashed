@@ -1,5 +1,14 @@
 #version 150
 
+//raymarching;
+//https://encreative.blogspot.com/2019/05/computing-ray-origin-and-direction-from.html
+
+//blit;
+//https://docs.google.com/document/d/15TOAOVLgSNEoHGzpNlkez5cryH3hFF3awXL5Py81EMk
+
+//https://web.archive.org/web/20260720125327/https://docs.google.com/document/d/15TOAOVLgSNEoHGzpNlkez5cryH3hFF3awXL5Py81EMk/edit
+//https://drive.google.com/file/d/1_pjORoiga0TT_KB5UrYwMCHIB9mvDmQd/view
+
 in vec4 Position;
 
 uniform mat4 InverseTransformMatrix;

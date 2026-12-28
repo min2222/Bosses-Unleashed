@@ -104,6 +104,6 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatableEntity> e
     
     public int getPassedTick()
     {
-    	return this.getDuration() - this.mob.getAnimationTick();
+    	return this.mob.getPassedTick(this.getDuration());
     }
 }
