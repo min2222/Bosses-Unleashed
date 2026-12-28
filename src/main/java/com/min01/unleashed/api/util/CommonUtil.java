@@ -56,7 +56,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.LogicalSidedProvider;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 
 public class CommonUtil
@@ -69,21 +68,11 @@ public class CommonUtil
 		});
 	}
 	
-	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, LogicalSide side, Consumer<NetworkEvent.Context> consumer)
+	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, Consumer<NetworkEvent.Context> consumer)
 	{
 		NetworkEvent.Context ctx = supplier.get();
 		ctx.enqueueWork(() ->
 		{
-			NetworkDirection direction = ctx.getDirection();
-			LogicalSide receptionSide = direction.getReceptionSide();
-			if(side.isClient() && !receptionSide.isClient())
-			{
-				return;
-			}
-			if(side.isServer() && !receptionSide.isServer())
-			{
-				return;
-			}
 			consumer.accept(ctx);
 		});
 		ctx.setPacketHandled(true);

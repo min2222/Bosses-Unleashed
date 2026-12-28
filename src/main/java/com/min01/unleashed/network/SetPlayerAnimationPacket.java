@@ -9,7 +9,6 @@ import com.min01.unleashed.api.util.CommonUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class SetPlayerAnimationPacket 
@@ -36,7 +35,7 @@ public class SetPlayerAnimationPacket
 
 	public static boolean handle(SetPlayerAnimationPacket message, Supplier<NetworkEvent.Context> supplier)
 	{
-		CommonUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx -> 
+		CommonUtil.handlePacket(supplier, ctx -> 
 		{
 			CommonUtil.getClientLevel(level -> 
 			{

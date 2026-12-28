@@ -8,7 +8,6 @@ import com.min01.unleashed.capabilities.UnleashedCapabilities;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class UpdateDashCapabilityPacket 
@@ -35,7 +34,7 @@ public class UpdateDashCapabilityPacket
 	
 	public static boolean handle(UpdateDashCapabilityPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		CommonUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
+		CommonUtil.handlePacket(supplier, ctx ->
 		{
 			CommonUtil.getClientLevel(level -> 
 			{

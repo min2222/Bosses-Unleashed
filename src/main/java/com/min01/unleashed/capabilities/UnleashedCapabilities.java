@@ -32,7 +32,12 @@ public class UnleashedCapabilities
 		{
 			event.addCapability(ItemAnimationCapabilityImpl.ID, new ICapabilitySerializable<CompoundTag>()
 			{
-				private final LazyOptional<IItemAnimationCapability> inst = LazyOptional.of(ItemAnimationCapabilityImpl::new);
+				private final LazyOptional<IItemAnimationCapability> inst = LazyOptional.of(() ->
+				{
+					ItemAnimationCapabilityImpl impl = new ItemAnimationCapabilityImpl();
+					impl.setItemStack(event.getObject());
+					return impl;
+				});
 
 				@NotNull
 				@Override

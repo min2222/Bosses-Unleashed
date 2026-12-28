@@ -9,7 +9,6 @@ import com.min01.unleashed.capabilities.UnleashedCapabilities;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class UpdateJellyfishCapabilityPacket 
@@ -36,7 +35,7 @@ public class UpdateJellyfishCapabilityPacket
 	
 	public static boolean handle(UpdateJellyfishCapabilityPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		CommonUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx ->
+		CommonUtil.handlePacket(supplier, ctx ->
 		{
 			CommonUtil.getClientLevel(level -> 
 			{

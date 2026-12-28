@@ -23,6 +23,17 @@ public class DestroyerPlayerAnimation extends Animation
 	{
 		super(stack, entity);
 	}
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
+		
+		if(this.isAnimationPlaying(1))
+		{
+			
+		}
+	}
 
 	@Override
 	public void onAnimationTick()

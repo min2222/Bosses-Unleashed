@@ -11,7 +11,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class UpdateModelPartPosPacket 
@@ -41,7 +40,7 @@ public class UpdateModelPartPosPacket
 	
 	public static boolean handle(UpdateModelPartPosPacket message, Supplier<NetworkEvent.Context> supplier) 
 	{
-		CommonUtil.handlePacket(supplier, LogicalSide.SERVER, ctx ->
+		CommonUtil.handlePacket(supplier, ctx ->
 		{
 			ServerPlayer sender = ctx.getSender();
 			Entity entity = CommonUtil.getEntityByUUID(sender.level, message.entityUUID);

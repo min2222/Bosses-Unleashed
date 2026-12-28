@@ -15,7 +15,9 @@ public interface IItemAnimationCapability extends INBTSerializable<CompoundTag>
 {
 	ResourceLocation ID = BossesUnleashed.location("item_animation");
 
-    void tick(Entity entity, ItemStack stack, int slot);
+    void setItemStack(ItemStack stack);
+    
+    void tick(Entity entity, int slot);
     
 	void setAnimationState(int state);
 	

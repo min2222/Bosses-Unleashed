@@ -11,7 +11,14 @@ import net.minecraftforge.network.PacketDistributor;
 
 public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 {
+	private ItemStack stack;
 	private Animation animation = new Animation();
+	
+	@Override
+	public void setItemStack(ItemStack stack)
+	{
+		this.stack = stack;
+	}
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -26,12 +33,12 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 	}
 
 	@Override
-	public void tick(Entity entity, ItemStack stack, int slot)
+	public void tick(Entity entity, int slot)
 	{
 		if(this.animation.canUpdate())
 		{
 		    this.animation.tick();
-		    this.sendUpdatePacket(entity, stack, slot);
+		    this.sendUpdatePacket(entity, slot);
 		}
 	}
 
@@ -71,11 +78,11 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 		return this.animation;
 	}
     
-    private void sendUpdatePacket(Entity entity, ItemStack stack, int slot)
+    private void sendUpdatePacket(Entity entity, int slot)
     {
         if(!entity.level.isClientSide)
         {
-            UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new UpdateItemAnimationPacket(entity.getUUID(), stack, slot, this.getAnimationState(), this.getAnimationTick()));
+            UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new UpdateItemAnimationPacket(entity.getUUID(), this.stack, slot, this.getAnimationState(), this.getAnimationTick()));
         }
     }
 }

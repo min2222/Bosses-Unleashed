@@ -8,8 +8,8 @@ import com.min01.unleashed.api.util.CommonUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 
 public class SetItemAnimationPacket 
@@ -39,13 +39,16 @@ public class SetItemAnimationPacket
 
 	public static boolean handle(SetItemAnimationPacket message, Supplier<NetworkEvent.Context> supplier)
 	{
-		CommonUtil.handlePacket(supplier, LogicalSide.CLIENT, ctx -> 
+		CommonUtil.handlePacket(supplier, ctx -> 
 		{
 			CommonUtil.getClientLevel(level -> 
 			{
 				Entity entity = CommonUtil.getEntityByUUID(level, message.entityUUID);
-				ItemStack stack = ItemAnimation.getItemStack(entity, message.slot, message.stack);
-				ItemAnimation.setAnimation(entity, stack, 0);
+				if(entity instanceof LivingEntity living)
+				{
+					ItemStack stack = ItemAnimation.getItemStack(living, message.stack, message.slot);
+					ItemAnimation.setAnimation(entity, stack, 0);
+				}
 			});
 		});
 		return true;

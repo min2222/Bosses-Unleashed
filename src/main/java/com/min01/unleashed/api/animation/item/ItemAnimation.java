@@ -1,14 +1,14 @@
 package com.min01.unleashed.api.animation.item;
 
 import com.min01.unleashed.api.animation.player.Animation;
-import com.min01.unleashed.capabilities.IItemAnimationCapability;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
-import com.min01.unleashed.network.SetItemAnimationPacket;
+import com.min01.unleashed.capabilities.IItemAnimationCapability;
 import com.min01.unleashed.network.UnleashedNetwork;
+import com.min01.unleashed.network.SetItemAnimationPacket;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.PacketDistributor;
@@ -20,7 +20,7 @@ public class ItemAnimation
     {
     	stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).ifPresent(cap -> 
     	{
-			cap.tick(entity, stack, slot);
+			cap.tick(entity, slot);
     	});
     }
     
@@ -69,18 +69,14 @@ public class ItemAnimation
     	Animation animation = getAnimation(stack);
     	return animation.isAnimationPlaying();
     }
-    
-	public static ItemStack getItemStack(Entity entity, int slot, ItemStack other)
+	
+	public static ItemStack getItemStack(LivingEntity entity, ItemStack stack, int slotIndex)
 	{
 		if(entity instanceof Player player)
 		{
-			Inventory inventory = player.getInventory();
-			ItemStack stack = inventory.getItem(slot);
-	        if(ItemStack.isSameItemSameTags(stack, other))
-	        {
-	            return stack;
-	        }
+			return player.getSlot(slotIndex).get();
 		}
-	    return ItemStack.EMPTY;
+		EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(stack);
+	    return entity.getItemBySlot(slot);
 	}
 }
