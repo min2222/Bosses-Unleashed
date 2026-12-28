@@ -1,22 +1,23 @@
 package com.min01.unleashed.capabilities;
 
+import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdateDashCapabilityPacket;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.common.capabilities.AutoRegisterCapability;
+import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.network.PacketDistributor;
 
-public class DashCapabilityImpl implements IDashCapability
+@AutoRegisterCapability
+public class DashCapability implements INBTSerializable<CompoundTag>
 {
-	private LivingEntity entity;
-	private int dashTick;
+	public static final ResourceLocation ID = BossesUnleashed.location("dash");
 	
-	@Override
-	public void setEntity(LivingEntity entity)
-	{
-		this.entity = entity;
-	}
+	private int dashTick;
+	private LivingEntity entity;
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -31,15 +32,18 @@ public class DashCapabilityImpl implements IDashCapability
 	{
 		this.dashTick = nbt.getInt("DashTick");
 	}
+	
+	public void setEntity(LivingEntity entity)
+	{
+		this.entity = entity;
+	}
 
-	@Override
 	public void setDashTick(int tick) 
 	{
 		this.dashTick = tick;
 		this.sendUpdatePacket();
 	}
 
-	@Override
 	public int getDashTick() 
 	{
 		return this.dashTick;

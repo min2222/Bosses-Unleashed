@@ -8,10 +8,10 @@ import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
-import com.min01.unleashed.capabilities.IPlayerAnimationCapability;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
-import com.min01.unleashed.network.SetPlayerAnimationPacket;
+import com.min01.unleashed.capabilities.PlayerAnimationCapability;
 import com.min01.unleashed.network.UnleashedNetwork;
+import com.min01.unleashed.network.SetPlayerAnimationPacket;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -101,7 +101,7 @@ public class PlayerAnimation
 
     public static Animation getAnimation(Entity entity)
     {
-		return entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).map(IPlayerAnimationCapability::getAnimation).orElse(new Animation());
+		return entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).map(PlayerAnimationCapability::getAnimation).orElse(new Animation());
     }
     
     public static boolean isAnimationPlaying(Entity entity)

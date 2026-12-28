@@ -1,23 +1,24 @@
 package com.min01.unleashed.capabilities;
 
+import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdatePlayerAnimationPacket;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.common.capabilities.AutoRegisterCapability;
+import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.network.PacketDistributor;
 
-public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
+@AutoRegisterCapability
+public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 {
+	public static final ResourceLocation ID = BossesUnleashed.location("player_animation");
+	
 	private Animation animation = new Animation();
 	private LivingEntity entity;
-	
-	@Override
-	public void setEntity(LivingEntity entity)
-	{
-		this.entity = entity;
-	}
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -31,7 +32,11 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 		this.animation.read(nbt);
 	}
 	
-	@Override
+	public void setEntity(LivingEntity entity)
+	{
+		this.entity = entity;
+	}
+	
 	public void tick()
 	{
 		if(this.animation.canUpdate())
@@ -41,37 +46,31 @@ public class PlayerAnimationCapabilityImpl implements IPlayerAnimationCapability
 		}
 	}
 
-	@Override
 	public void setAnimationState(int state) 
 	{
 		this.animation.setAnimationState(state);
 	}
 
-	@Override
 	public int getAnimationState() 
 	{
 		return this.animation.getAnimationState();
 	}
 	
-	@Override
 	public void setAnimationTick(int tick) 
 	{
 		this.animation.setAnimationTick(tick);
 	}
 	
-	@Override
 	public int getAnimationTick() 
 	{
 		return this.animation.getAnimationTick();
 	}
 	
-	@Override
 	public void setAnimation(Animation animation)
 	{
 		this.animation = animation;
 	}
 	
-	@Override
 	public Animation getAnimation()
 	{
 		return this.animation;

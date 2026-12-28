@@ -2,7 +2,7 @@ package com.min01.unleashed.api.animation.item;
 
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
-import com.min01.unleashed.capabilities.IItemAnimationCapability;
+import com.min01.unleashed.capabilities.ItemAnimationCapability;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.SetItemAnimationPacket;
 
@@ -61,7 +61,7 @@ public class ItemAnimation
     
     public static Animation getAnimation(ItemStack stack)
     {
-		return stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).map(IItemAnimationCapability::getAnimation).orElse(new Animation());
+		return stack.getCapability(UnleashedCapabilities.ITEM_ANIMATION).map(ItemAnimationCapability::getAnimation).orElse(new Animation());
     }
     
     public static boolean isAnimationPlaying(ItemStack stack)

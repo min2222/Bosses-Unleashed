@@ -19,24 +19,24 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 
 public class UnleashedCapabilities
 {
-	public static final Capability<IDashCapability> DASH = CapabilityManager.get(new CapabilityToken<>() {});
-	public static final Capability<IJellyfishCapability> JELLYFISH = CapabilityManager.get(new CapabilityToken<>() {});
+	public static final Capability<DashCapability> DASH = CapabilityManager.get(new CapabilityToken<>() {});
+	public static final Capability<JellyfishCapability> JELLYFISH = CapabilityManager.get(new CapabilityToken<>() {});
 	
-	public static final Capability<IItemAnimationCapability> ITEM_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
-	public static final Capability<IPlayerAnimationCapability> PLAYER_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
+	public static final Capability<ItemAnimationCapability> ITEM_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
+	public static final Capability<PlayerAnimationCapability> PLAYER_ANIMATION = CapabilityManager.get(new CapabilityToken<>() {});
 
 	public static void onAttachItemStackCapabilities(AttachCapabilitiesEvent<ItemStack> event)
 	{
 		ItemStack stack = event.getObject();
 		if(stack.getItem() instanceof IAnimatableItem)
 		{
-			event.addCapability(ItemAnimationCapabilityImpl.ID, new ICapabilitySerializable<CompoundTag>()
+			event.addCapability(ItemAnimationCapability.ID, new ICapabilitySerializable<CompoundTag>()
 			{
-				private final LazyOptional<IItemAnimationCapability> inst = LazyOptional.of(() ->
+				private final LazyOptional<ItemAnimationCapability> inst = LazyOptional.of(() ->
 				{
-					ItemAnimationCapabilityImpl impl = new ItemAnimationCapabilityImpl();
-					impl.setItemStack(event.getObject());
-					return impl;
+					ItemAnimationCapability cap = new ItemAnimationCapability();
+					cap.setItemStack(event.getObject());
+					return cap;
 				});
 
 				@NotNull
@@ -66,13 +66,13 @@ public class UnleashedCapabilities
 		Entity entity = event.getObject();
 		if(entity instanceof Player player)
 		{
-			event.addCapability(PlayerAnimationCapabilityImpl.ID, new ICapabilitySerializable<CompoundTag>()
+			event.addCapability(PlayerAnimationCapability.ID, new ICapabilitySerializable<CompoundTag>()
 			{
-				private final LazyOptional<IPlayerAnimationCapability> inst = LazyOptional.of(() ->
+				private final LazyOptional<PlayerAnimationCapability> inst = LazyOptional.of(() ->
 				{
-					PlayerAnimationCapabilityImpl impl = new PlayerAnimationCapabilityImpl();
-					impl.setEntity(player);
-					return impl;
+					PlayerAnimationCapability cap = new PlayerAnimationCapability();
+					cap.setEntity(player);
+					return cap;
 				});
 
 				@NotNull
@@ -94,13 +94,13 @@ public class UnleashedCapabilities
 					this.inst.orElseThrow(NullPointerException::new).deserializeNBT(nbt);
 				}
 			});
-			event.addCapability(JellyfishCapabilityImpl.ID, new ICapabilitySerializable<CompoundTag>()
+			event.addCapability(JellyfishCapability.ID, new ICapabilitySerializable<CompoundTag>()
 			{
-				private final LazyOptional<IJellyfishCapability> inst = LazyOptional.of(() ->
+				private final LazyOptional<JellyfishCapability> inst = LazyOptional.of(() ->
 				{
-					JellyfishCapabilityImpl impl = new JellyfishCapabilityImpl();
-					impl.setEntity(player);
-					return impl;
+					JellyfishCapability cap = new JellyfishCapability();
+					cap.setEntity(player);
+					return cap;
 				});
 
 				@NotNull
@@ -122,13 +122,13 @@ public class UnleashedCapabilities
 					this.inst.orElseThrow(NullPointerException::new).deserializeNBT(nbt);
 				}
 			});
-			event.addCapability(DashCapabilityImpl.ID, new ICapabilitySerializable<CompoundTag>()
+			event.addCapability(DashCapability.ID, new ICapabilitySerializable<CompoundTag>()
 			{
-				private final LazyOptional<IDashCapability> inst = LazyOptional.of(() -> 
+				private final LazyOptional<DashCapability> inst = LazyOptional.of(() -> 
 				{
-					DashCapabilityImpl impl = new DashCapabilityImpl();
-					impl.setEntity(player);
-					return impl;
+					DashCapability cap = new DashCapability();
+					cap.setEntity(player);
+					return cap;
 				});
 
 				@NotNull

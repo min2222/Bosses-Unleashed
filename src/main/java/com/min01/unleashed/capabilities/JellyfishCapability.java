@@ -3,6 +3,7 @@ package com.min01.unleashed.capabilities;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.MiniJellyfishEntity;
@@ -11,21 +12,21 @@ import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdateJellyfishCapabilityPacket;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.AutoRegisterCapability;
+import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.network.PacketDistributor;
 
-public class JellyfishCapabilityImpl implements IJellyfishCapability
+@AutoRegisterCapability
+public class JellyfishCapability implements INBTSerializable<CompoundTag>
 {
-	private LivingEntity entity;
-	private Optional<UUID> uuid = Optional.empty();
+	public static final ResourceLocation ID = BossesUnleashed.location("jellyfish");
 	
-	@Override
-	public void setEntity(LivingEntity entity)
-	{
-		this.entity = entity;
-	}
+	private Optional<UUID> uuid = Optional.empty();
+	private LivingEntity entity;
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -46,8 +47,12 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 			this.uuid = Optional.of(nbt.getUUID("JellyfishUUID"));
 		}
 	}
+	
+	public void setEntity(LivingEntity entity)
+	{
+		this.entity = entity;
+	}
 
-	@Override
 	public void tick() 
 	{
 		if(this.uuid.isPresent())
@@ -70,14 +75,12 @@ public class JellyfishCapabilityImpl implements IJellyfishCapability
 		}
 	}
 	
-	@Override
 	public void setJellyfishUUID(Optional<UUID> optional) 
 	{
 		this.uuid = optional;
 		this.sendUpdatePacket();
 	}
 	
-	@Override
 	public Optional<UUID> getJellyfishUUID()
 	{
 		return this.uuid;

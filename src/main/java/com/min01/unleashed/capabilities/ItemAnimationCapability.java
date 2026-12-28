@@ -1,24 +1,25 @@
 package com.min01.unleashed.capabilities;
 
+import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdateItemAnimationPacket;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.capabilities.AutoRegisterCapability;
+import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.network.PacketDistributor;
 
-public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
+@AutoRegisterCapability
+public class ItemAnimationCapability implements INBTSerializable<CompoundTag>
 {
+	public static final ResourceLocation ID = BossesUnleashed.location("item_animation");
+	
 	private Animation animation = new Animation();
 	private ItemStack stack;
-	
-	@Override
-	public void setItemStack(ItemStack stack)
-	{
-		this.stack = stack;
-	}
 	
 	@Override
 	public CompoundTag serializeNBT() 
@@ -31,8 +32,12 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 	{
 		this.animation.read(nbt);
 	}
+	
+	public void setItemStack(ItemStack stack)
+	{
+		this.stack = stack;
+	}
 
-	@Override
 	public void tick(Entity entity, int slot)
 	{
 		if(this.animation.canUpdate())
@@ -42,37 +47,31 @@ public class ItemAnimationCapabilityImpl implements IItemAnimationCapability
 		}
 	}
 
-	@Override
 	public void setAnimationState(int state) 
 	{
 		this.animation.setAnimationState(state);
 	}
 
-	@Override
 	public int getAnimationState() 
 	{
 		return this.animation.getAnimationState();
 	}
 	
-	@Override
 	public void setAnimationTick(int tick) 
 	{
 		this.animation.setAnimationTick(tick);
 	}
 	
-	@Override
 	public int getAnimationTick() 
 	{
 		return this.animation.getAnimationTick();
 	}
 	
-	@Override
 	public void setAnimation(Animation animation)
 	{
 		this.animation = animation;
 	}
 	
-	@Override
 	public Animation getAnimation()
 	{
 		return this.animation;

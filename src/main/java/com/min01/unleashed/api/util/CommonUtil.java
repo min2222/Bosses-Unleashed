@@ -395,22 +395,22 @@ public class CommonUtil
 	//helper method for convert animation length;
 	public static int convertToTick(float seconds)
 	{
-    	return (int) Math.ceil(seconds * 20);
+    	return (int) Math.floor(seconds * 20);
 	}
     
     //copied from Mob;
-    public static float rotlerp(float pAngle, float pTargetAngle, float pMaxIncrease) 
+    public static float rotlerp(float angle, float targetAngle, float maxIncrease) 
     {
-        float f = Mth.wrapDegrees(pTargetAngle - pAngle);
-        if(f > pMaxIncrease)
+        float f = Mth.wrapDegrees(targetAngle - angle);
+        if(f > maxIncrease)
         {
-        	f = pMaxIncrease;
+        	f = maxIncrease;
         }
-        if(f < -pMaxIncrease) 
+        if(f < -maxIncrease) 
         {
-        	f = -pMaxIncrease;
+        	f = -maxIncrease;
         }
-        return pAngle + f;
+        return angle + f;
     }
     
     public static float horizontalDistanceTo(Entity entity, Entity target)
