@@ -12,11 +12,11 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class ArcanaFlameParticle extends RisingParticle
+public class EmberParticle extends RisingParticle
 {
 	private final SpriteSet sprites;
 
-	public ArcanaFlameParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, int lifeTime, SpriteSet sprites)
+	public EmberParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, int lifeTime, SpriteSet sprites)
 	{
 		super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
 		this.sprites = sprites;
@@ -87,15 +87,15 @@ public class ArcanaFlameParticle extends RisingParticle
 			switch (pType.getOverrideType())
 			{
 			case NO_OVERRIDE:
-				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, 15, this.sprite);
+				return new EmberParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, 15, this.sprite);
 			case ONLY_LIFE_TIME:
-				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, pType.getLifeTime(), this.sprite);
+				return new EmberParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, pType.getLifeTime(), this.sprite);
 			case ONLY_POS_AND_MOTION:
-				return new ArcanaFlameParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), 15, this.sprite);
+				return new EmberParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), 15, this.sprite);
 			case FULL_OVERRIDE:
-				return new ArcanaFlameParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), pType.getLifeTime(), this.sprite);
+				return new EmberParticle(pLevel, pType.getXPos(), pType.getYPos(), pType.getZPos(), pType.getXSpeed(), pType.getYSpeed(), pType.getZSpeed(), pType.getLifeTime(), this.sprite);
 			default:
-				return new ArcanaFlameParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, 15, this.sprite);
+				return new EmberParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, 15, this.sprite);
 			}
 		}
 	}

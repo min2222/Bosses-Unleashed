@@ -15,7 +15,7 @@ import com.min01.unleashed.entity.model.JellyfishModel;
 import com.min01.unleashed.entity.model.MaskModel;
 import com.min01.unleashed.entity.model.MiniJellyfishModel;
 import com.min01.unleashed.entity.model.NoxModel;
-import com.min01.unleashed.entity.renderer.ArcanaFireballRenderer;
+import com.min01.unleashed.entity.renderer.EmberFireballRenderer;
 import com.min01.unleashed.entity.renderer.CelestialExplosionRenderer;
 import com.min01.unleashed.entity.renderer.CelestialJellyfishCloneRenderer;
 import com.min01.unleashed.entity.renderer.CelestialJellyfishRenderer;
@@ -31,10 +31,10 @@ import com.min01.unleashed.item.model.CelestialJellyfishArmorModel;
 import com.min01.unleashed.item.model.DestroyerModel;
 import com.min01.unleashed.item.model.HarvesterModel;
 import com.min01.unleashed.misc.UnleashedArmPoses;
-import com.min01.unleashed.particle.ArcanaFlameParticle;
 import com.min01.unleashed.particle.CelestialExplosionParticle;
 import com.min01.unleashed.particle.CrackParticle;
 import com.min01.unleashed.particle.DustPillarParticle;
+import com.min01.unleashed.particle.EmberParticle;
 import com.min01.unleashed.particle.ShockwaveParticle;
 import com.min01.unleashed.particle.UnleashedParticles;
 import com.min01.unleashed.shader.UnleashedShaders;
@@ -90,7 +90,7 @@ public class ClientEventHandler
 	public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event)
 	{
 		event.registerSpriteSet(UnleashedParticles.CELESTIAL_EXPLOSION.get(), CelestialExplosionParticle.Provider::new);
-		event.registerSpriteSet(UnleashedParticles.ARCANA_FLAME.get(), ArcanaFlameParticle.Provider::new);
+		event.registerSpriteSet(UnleashedParticles.EMBER.get(), EmberParticle.Provider::new);
 		event.registerSpecial(UnleashedParticles.DUST_PILLAR.get(), new DustPillarParticle.Provider());
 		event.registerSpriteSet(UnleashedParticles.SHOCKWAVE.get(), ShockwaveParticle.Provider::new);
 		event.registerSpriteSet(UnleashedParticles.CRACK.get(), CrackParticle.Provider::new);
@@ -134,8 +134,8 @@ public class ClientEventHandler
     	event.registerEntityRenderer(UnleashedEntities.CELESTIAL_EXPLOSION.get(), CelestialExplosionRenderer::new);
     	
     	event.registerEntityRenderer(UnleashedEntities.NOX.get(), NoxRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.ARCANA_FIREBALL.get(), ArcanaFireballRenderer::new);
-    	event.registerEntityRenderer(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), NoneRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.EMBER_FIREBALL.get(), EmberFireballRenderer::new);
+    	event.registerEntityRenderer(UnleashedEntities.EMBER_PILLAR.get(), NoneRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST.get(), CultistRenderer::new);
     	event.registerEntityRenderer(UnleashedEntities.CULTIST_SHAMAN.get(), CultistShamanRenderer::new);
     }

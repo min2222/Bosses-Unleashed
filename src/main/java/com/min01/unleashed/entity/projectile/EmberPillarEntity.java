@@ -16,13 +16,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
-public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
+public class EmberPillarEntity extends AbstractOwnableEntity<Entity>
 {
-	private static final EntityDataAccessor<Integer> MAX_LIFE_TICK = SynchedEntityData.defineId(ArcanaFlamePillarEntity.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Integer> FIRE_SECOND = SynchedEntityData.defineId(ArcanaFlamePillarEntity.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(ArcanaFlamePillarEntity.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Integer> MAX_LIFE_TICK = SynchedEntityData.defineId(EmberPillarEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> FIRE_SECOND = SynchedEntityData.defineId(EmberPillarEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(EmberPillarEntity.class, EntityDataSerializers.FLOAT);
 	
-	public ArcanaFlamePillarEntity(EntityType<?> pEntityType, Level pLevel)
+	public EmberPillarEntity(EntityType<?> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
 	}
@@ -50,7 +50,7 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 				double motionX = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.35F;
 				
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, 0.0F, motionZ);
 			}
 			
 			//pillar;
@@ -63,7 +63,7 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 				double motionY = this.random.nextDouble() * 0.5F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
 				
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, motionY, motionZ);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get()), this.getX() + offsetX, this.getY() + 0.25F, this.getZ() + offsetZ, motionX, motionY, motionZ);
 			}
 		}
 		if(this.getOwner() != null)
@@ -71,7 +71,7 @@ public class ArcanaFlamePillarEntity extends AbstractOwnableEntity<Entity>
 			List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.25F), this::canHurt);
 			list.forEach(t ->
 			{
-				if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), this.getDamage()))
+				if(t.hurt(UnleashedDamageTypes.ember(this.level.registryAccess()), this.getDamage()))
 				{
 					t.setSecondsOnFire(this.getFireSecond());
 				}

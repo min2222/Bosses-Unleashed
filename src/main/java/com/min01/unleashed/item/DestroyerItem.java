@@ -36,7 +36,7 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	
 	public DestroyerItem(Item.Properties pProperties) 
 	{
-		super(UnleashedTiers.ARCANA, 0, 0.0F, pProperties);
+		super(UnleashedTiers.EMBER, 0, 0.0F, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Destroyer Attack Damage", 13.0F, AttributeModifier.Operation.ADDITION));
 		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Destroyer Attack Speed", -3.0F, AttributeModifier.Operation.ADDITION));

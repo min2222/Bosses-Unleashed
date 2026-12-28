@@ -36,8 +36,8 @@
 	"entity.bossesunleashed.celestial_explosion": "Celestial Explosion",
 	"entity.bossesunleashed.wormhole": "Wormhole",
 	"entity.bossesunleashed.nox": "Nox",
-	"entity.bossesunleashed.arcana_fireball": "Arcana Fireball",
-	"entity.bossesunleashed.arcana_flame_pillar": "Arcana Flame Pillar",
+	"entity.bossesunleashed.ember_fireball": "Ember Fireball",
+	"entity.bossesunleashed.ember_pillar": "Ember Pillar",
 	"entity.bossesunleashed.cultist": "Cultist",
 	"entity.bossesunleashed.cultist_shaman": "Cultist Shaman",
 	"block.bossesunleashed.ember_altar": "Ember Altar",
@@ -71,6 +71,6 @@
 	"item.bossesunleashed.nox_spawn_egg": "Nox Spawn Egg",
 	"item.bossesunleashed.cultist_spawn_egg": "Cultist Spawn Egg",
 	"item.bossesunleashed.cultist_shaman_spawn_egg": "Cultist Shaman Spawn Egg",
-	"death.attack.arcana_flame": "%1$s went up in arcana flames",
-	"death.attack.arcana_flame.player": "%1$s engulfed into arcana flame whilst fighting %2$s"
+	"death.attack.ember": "%1$s went up in ember",
+	"death.attack.ember.player": "%1$s engulfed into ember whilst fighting %2$s"
 }

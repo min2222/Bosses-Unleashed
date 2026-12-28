@@ -7,7 +7,7 @@ import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
-import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
+import com.min01.unleashed.entity.projectile.EmberFireballEntity;
 
 import net.minecraft.world.entity.ai.goal.Goal;
 
@@ -35,7 +35,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 	@Override
 	public void run() 
 	{
-		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), this.mob.level);
+		EmberFireballEntity fireball = new EmberFireballEntity(UnleashedEntities.EMBER_FIREBALL.get(), this.mob.level);
 		fireball.setOwner(this.mob);
 		fireball.setDamage(UnleashedConfig.noxFireballDamage.get().floatValue());
 		fireball.setFireSecond(UnleashedConfig.noxFireballFireDuration.get());

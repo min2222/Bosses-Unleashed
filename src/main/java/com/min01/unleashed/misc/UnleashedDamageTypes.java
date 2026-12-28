@@ -10,11 +10,11 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class UnleashedDamageTypes
 {
-	public static final ResourceKey<DamageType> ARCANA_FLAME = create("arcana_flame");
+	public static final ResourceKey<DamageType> EMBER = create("ember");
 	
-	public static DamageSource arcanaFlame(RegistryAccess access) 
+	public static DamageSource ember(RegistryAccess access) 
 	{
-		return new DamageSource(access.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ARCANA_FLAME));
+		return new DamageSource(access.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(EMBER));
 	}
 	
 	public static ResourceKey<DamageType> create(String name)

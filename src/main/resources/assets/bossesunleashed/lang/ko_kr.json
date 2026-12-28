@@ -36,8 +36,8 @@
 	"entity.bossesunleashed.celestial_explosion": "천상의 폭발",
 	"entity.bossesunleashed.wormhole": "웜홀",
 	"entity.bossesunleashed.nox": "녹스",
-	"entity.bossesunleashed.arcana_fireball": "아르카나 화염구",
-	"entity.bossesunleashed.arcana_flame_pillar": "아르카나 불기둥",
+	"entity.bossesunleashed.ember_fireball": "잉걸불 화염구",
+	"entity.bossesunleashed.ember_pillar": "잉걸불 기둥",
 	"entity.bossesunleashed.cultist": "광신도",
 	"entity.bossesunleashed.cultist_shaman": "광신도 주술사",
 	"block.bossesunleashed.ember_altar": "잉걸불 제단",
@@ -71,6 +71,6 @@
 	"item.bossesunleashed.nox_spawn_egg": "녹스 생성 알",
 	"item.bossesunleashed.cultist_spawn_egg": "광신도 생성 알",
 	"item.bossesunleashed.cultist_shaman_spawn_egg": "광신도 주술사 생성 알",
-	"death.attack.arcana_flame": "%1$s이(가) 아르카나 화염에 휩싸였습니다",
-	"death.attack.arcana_flame.player": "%1$s이(가) %2$s과(와) 싸우다가 아르카나 화염에 삼켜졌습니다"
+	"death.attack.ember": "%1$s이(가) 잉걸불에 휩싸였습니다",
+	"death.attack.ember.player": "%1$s이(가) %2$s과(와) 싸우다가 잉걸불에 삼켜졌습니다"
 }

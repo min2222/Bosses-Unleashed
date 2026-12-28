@@ -20,12 +20,12 @@ public class UnleashedParticles
 	public static final RegistryObject<SimpleParticleType> SHOCKWAVE = PARTICLES.register("shockwave", () -> new SimpleParticleType(false));
 	public static final RegistryObject<SimpleParticleType> CRACK = PARTICLES.register("crack", () -> new SimpleParticleType(false));
 	
-	public static final RegistryObject<ParticleType<OverrideParticleOption>> ARCANA_FLAME = PARTICLES.register("arcana_flame", () -> new ParticleType<OverrideParticleOption>(false, OverrideParticleOption.DESERIALIZER) 
+	public static final RegistryObject<ParticleType<OverrideParticleOption>> EMBER = PARTICLES.register("ember", () -> new ParticleType<OverrideParticleOption>(false, OverrideParticleOption.DESERIALIZER) 
 	{
         @Override
         public Codec<OverrideParticleOption> codec()
         {
-            return OverrideParticleOption.codec(ARCANA_FLAME.get());
+            return OverrideParticleOption.codec(EMBER.get());
         }
     });
 	public static final RegistryObject<ParticleType<BlockParticleOption>> DUST_PILLAR = PARTICLES.register("dust_pillar", () -> new ParticleType<BlockParticleOption>(false, BlockParticleOption.DESERIALIZER) 

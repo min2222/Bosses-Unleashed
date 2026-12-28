@@ -6,7 +6,7 @@ import com.min01.unleashed.api.ai.goal.AbstractAnimationGoal;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
-import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
+import com.min01.unleashed.entity.projectile.EmberFireballEntity;
 
 import net.minecraft.world.entity.ai.goal.Goal;
 
@@ -34,7 +34,7 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 	@Override
 	public void run() 
 	{
-		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), this.mob.level);
+		EmberFireballEntity fireball = new EmberFireballEntity(UnleashedEntities.EMBER_FIREBALL.get(), this.mob.level);
 		fireball.setOwner(this.mob);
 		fireball.setDamage(6.0F);
 		fireball.setPos(this.mob.getEyePosition());

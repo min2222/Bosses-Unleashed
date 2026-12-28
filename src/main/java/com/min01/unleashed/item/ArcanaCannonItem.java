@@ -2,7 +2,7 @@ package com.min01.unleashed.item;
 
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
-import com.min01.unleashed.entity.projectile.ArcanaFireballEntity;
+import com.min01.unleashed.entity.projectile.EmberFireballEntity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.InteractionHand;
@@ -32,7 +32,7 @@ public class ArcanaCannonItem extends TooltipItem
 	@Override
 	public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity, int pTimeCharged)
 	{
-		ArcanaFireballEntity fireball = new ArcanaFireballEntity(UnleashedEntities.ARCANA_FIREBALL.get(), pLevel);
+		EmberFireballEntity fireball = new EmberFireballEntity(UnleashedEntities.EMBER_FIREBALL.get(), pLevel);
 		fireball.setOwner(pLivingEntity);
 		fireball.setDamage(UnleashedConfig.cannonDamage.get().floatValue());
 		fireball.setFireSecond(UnleashedConfig.cannonFireDuration.get());

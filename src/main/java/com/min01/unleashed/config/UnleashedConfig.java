@@ -111,11 +111,11 @@ public class UnleashedConfig
 
     	config.push("Arcana Cannon");
     	cannonCooldown = config.comment("cooldown (in ticks) of arcana cannon").defineInRange("cannonCooldown", 40, 0, Integer.MAX_VALUE);
-    	cannonPillarLifeTime = config.comment("life time (in ticks) of arcana flame pillar").defineInRange("cannonPillarLifeTime", 200, 0, Integer.MAX_VALUE);
-    	cannonPillarFireDuration = config.comment("fire duration (in seconds) of arcana flame pillar").defineInRange("cannonPillarFireDuration", 3, 0, Integer.MAX_VALUE);
+    	cannonPillarLifeTime = config.comment("life time (in ticks) of ember pillar").defineInRange("cannonPillarLifeTime", 200, 0, Integer.MAX_VALUE);
+    	cannonPillarFireDuration = config.comment("fire duration (in seconds) of ember pillar").defineInRange("cannonPillarFireDuration", 3, 0, Integer.MAX_VALUE);
     	cannonFireDuration = config.comment("fire duration (in seconds) of arcana cannon").defineInRange("cannonFireDuration", 3, 0, Integer.MAX_VALUE);
-    	cannonPillarDamage = config.comment("damage of arcana flame pillar").defineInRange("cannonPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
-    	cannonDamage = config.comment("damage of arcana fireball for arcana cannon").defineInRange("cannonDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	cannonPillarDamage = config.comment("damage of ember pillar").defineInRange("cannonPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
+    	cannonDamage = config.comment("damage of ember fireball for arcana cannon").defineInRange("cannonDamage", 10.0F, 0.0F, Float.MAX_VALUE);
     	config.pop();
     	
     	config.pop();
@@ -135,15 +135,15 @@ public class UnleashedConfig
         config.pop();
         
     	config.push("Nox");
-    	noxPillarLifeTime = config.comment("life time (in ticks) of arcana flame pillar for nox").defineInRange("noxPillarLifeTime", 200, 0, Integer.MAX_VALUE);
-    	noxPillarFireDuration = config.comment("fire duration (in seconds) of arcana flame pillar for nox").defineInRange("noxPillarFireDuration", 3, 0, Integer.MAX_VALUE);
+    	noxPillarLifeTime = config.comment("life time (in ticks) of ember pillar for nox").defineInRange("noxPillarLifeTime", 200, 0, Integer.MAX_VALUE);
+    	noxPillarFireDuration = config.comment("fire duration (in seconds) of ember pillar for nox").defineInRange("noxPillarFireDuration", 3, 0, Integer.MAX_VALUE);
     	noxBreathFireDuration = config.comment("fire duration (in seconds) of nox breath").defineInRange("noxBreathFireDuration", 2, 0, Integer.MAX_VALUE);
-    	noxFireballFireDuration = config.comment("fire duration (in seconds) of arcana fireball").defineInRange("noxFireballFireDuration", 3, 0, Integer.MAX_VALUE);
+    	noxFireballFireDuration = config.comment("fire duration (in seconds) of ember fireball").defineInRange("noxFireballFireDuration", 3, 0, Integer.MAX_VALUE);
     	noxEmberFireDuration = config.comment("fire duration (in seconds) of ember attack").defineInRange("noxEmberFireDuration", 5, 0, Integer.MAX_VALUE);
     	noxMaxEmberStack = config.comment("max stack of curse of ember effect").defineInRange("noxMaxEmberStack", 10, 0, Integer.MAX_VALUE);
     	noxShieldDisableDuration = config.comment("shield disable durtion (in ticks) of ember attack").defineInRange("noxShieldDisableDuration", 100, 0, Integer.MAX_VALUE);
-    	noxPillarDamage = config.comment("damage of arcana flame pillar for nox").defineInRange("noxPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
-    	noxFireballDamage = config.comment("damage of arcana fireball for nox").defineInRange("noxFireballDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	noxPillarDamage = config.comment("damage of ember pillar for nox").defineInRange("noxPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
+    	noxFireballDamage = config.comment("damage of ember fireball for nox").defineInRange("noxFireballDamage", 10.0F, 0.0F, Float.MAX_VALUE);
     	noxBreathDamage = config.comment("damage of nox breath").defineInRange("noxBreathDamage", 2.5F, 0.0F, Float.MAX_VALUE);
     	noxEmberDuration = config.comment("curse of ember effect duration (in seconds) for nox").defineInRange("noxEmberDuration", 30.0F, 0.0F, Float.MAX_VALUE);
     	noxEmberChance = config.comment("ember attack chance for nox").defineInRange("noxEmberChance", 35.0F, 0.0F, 100.0F);

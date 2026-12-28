@@ -9,5 +9,5 @@ import net.minecraft.world.item.crafting.Ingredient;
 public class UnleashedTiers 
 {
 	public static final Tier CELESTIAL_JELLYFISH_UMBRELLA = new TierImpl(5, 0, 9.0F, 4.0F, 30, () -> Ingredient.of(UnleashedItems.CELESTIAL_JELLY.get()));
-	public static final Tier ARCANA = new TierImpl(5, 0, 9.0F, 4.0F, 20, () -> Ingredient.of(UnleashedItems.DARK_MATTER.get()));
+	public static final Tier EMBER = new TierImpl(5, 0, 9.0F, 4.0F, 20, () -> Ingredient.of(UnleashedItems.DARK_MATTER.get()));
 }

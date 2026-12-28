@@ -7,6 +7,7 @@ import com.google.common.collect.Multimap;
 import com.min01.unleashed.api.animation.item.IAnimatableItem;
 import com.min01.unleashed.api.animation.player.Animation;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.item.animation.HarvesterPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
 
@@ -33,7 +34,7 @@ public class HarvesterItem extends SwordItem implements IAnimatableItem
 	
 	public HarvesterItem(Item.Properties pProperties) 
 	{
-		super(UnleashedTiers.ARCANA, 0, 0.0F, pProperties);
+		super(UnleashedTiers.EMBER, 0, 0.0F, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Harvester Attack Damage", 9.0F, AttributeModifier.Operation.ADDITION));
 		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Harvester Attack Speed", -2.0F, AttributeModifier.Operation.ADDITION));
@@ -47,7 +48,7 @@ public class HarvesterItem extends SwordItem implements IAnimatableItem
 		if(!this.isAnimationPlaying(pPlayer))
 		{
 			this.play(pPlayer, stack, 1, CommonUtil.convertToTick(2.125F));
-			//pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.harvesterCooldown.get());
+			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.harvesterCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
 	}

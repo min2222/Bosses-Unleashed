@@ -9,7 +9,7 @@ import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
-import com.min01.unleashed.entity.projectile.ArcanaFlamePillarEntity;
+import com.min01.unleashed.entity.projectile.EmberPillarEntity;
 import com.min01.unleashed.sound.UnleashedSounds;
 
 import net.minecraft.util.RandomSource;
@@ -95,7 +95,7 @@ public class NoxSwingGoal extends AbstractAnimationGoal<NoxEntity>
 			
 			if(this.mob.isEmber())
 			{
-				ArcanaFlamePillarEntity pillar = new ArcanaFlamePillarEntity(UnleashedEntities.ARCANA_FLAME_PILLAR.get(), this.mob.level);
+				EmberPillarEntity pillar = new EmberPillarEntity(UnleashedEntities.EMBER_PILLAR.get(), this.mob.level);
 				pillar.setPos(pos.subtract(0.0F, 0.5F, 0.0F));
 				pillar.setDamage(UnleashedConfig.noxPillarDamage.get().floatValue());
 				pillar.setMaxLifeTick(UnleashedConfig.noxPillarLifeTime.get());

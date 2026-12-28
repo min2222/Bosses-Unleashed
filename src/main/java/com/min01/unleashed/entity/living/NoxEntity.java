@@ -163,7 +163,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 					double motionY = this.random.nextDouble() * 0.3F;
 					double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
 					
-					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 6), pos.x + offsetX, pos.y + offsetY, pos.z + offsetZ, motionX, motionY, motionZ);
+					this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get(), 6), pos.x + offsetX, pos.y + offsetY, pos.z + offsetZ, motionX, motionY, motionZ);
 				}
 			}
 		}
@@ -196,7 +196,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 							double motionY = this.random.nextDouble() * 0.3F;
 							double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.1F;
 							
-							this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offsetX, pos.y, pos.z + offsetZ, motionX, motionY, motionZ);
+							this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get()), pos.x + offsetX, pos.y, pos.z + offsetZ, motionX, motionY, motionZ);
 						}
 					}
 					this.setPhase(1);
@@ -220,7 +220,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 							Vec3 start = pos.add(offsetX, offsetY, offsetZ);
 							Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
 							
-							this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
+							this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
 						}
 					}
 				}
@@ -240,7 +240,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 						Vec3 start = pos.add(offsetX, offsetY, offsetZ);
 						Vec3 motion = CommonUtil.getVectorToward(start, pos, 0.2F);
 						
-						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
+						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get(), 4), start.x, start.y, start.z, motion.x, motion.y, motion.z);
 					}
 				}
 			}
@@ -252,7 +252,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	       		RayHitResult rayHit = Raytrace.raytrace(this.level, start, this.getXRot(), this.getYHeadRot(), 30.0F, 0.1F, t -> t != this && !t.isAlliedTo(this), this);
 	       		rayHit.entities.forEach(t ->
 	       		{
-	       			if(t.hurt(UnleashedDamageTypes.arcanaFlame(this.level.registryAccess()), UnleashedConfig.noxBreathDamage.get().floatValue()))
+	       			if(t.hurt(UnleashedDamageTypes.ember(this.level.registryAccess()), UnleashedConfig.noxBreathDamage.get().floatValue()))
 	       			{
 	       				t.setSecondsOnFire(UnleashedConfig.noxBreathFireDuration.get());
 	       			}
@@ -274,7 +274,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 						Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ - 0.5F).yRot(yRot);
 						Vec3 motion = new Vec3(motionX, motionY, motionZ).yRot(yRot);
 
-						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), start.x + offset.x, start.y + offset.y, start.z + offset.z, motion.x, motion.y, motion.z);
+						this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get()), start.x + offset.x, start.y + offset.y, start.z + offset.z, motion.x, motion.y, motion.z);
 					}
 
 					Vec3 collidePos = rayHit.collidePos;
@@ -299,7 +299,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 							Vec3 offset = new Vec3(offsetX, offsetY + 0.5F, offsetZ + 0.25F).yRot(yRot);
 							Vec3 motion = new Vec3(motionX, motionY, motionZ - 0.7F).yRot(yRot);
 				        	
-				        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);	
+				        	this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get()), pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, motion.x, motion.y, motion.z);	
 						}
 			        }
 				}
@@ -446,7 +446,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				double motionY = this.random.nextDouble() * 0.5F;
 				double motionZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.05F;
 				
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY() + 1.5F, this.getZ() + offsetZ, motionX, motionY, motionZ);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.EMBER.get()), this.getX() + offsetX, this.getY() + 1.5F, this.getZ() + offsetZ, motionX, motionY, motionZ);
 			}
     	}
     	if(this.deathTime >= CommonUtil.convertToTick(2.25F) && !this.level.isClientSide && !this.isRemoved()) 
