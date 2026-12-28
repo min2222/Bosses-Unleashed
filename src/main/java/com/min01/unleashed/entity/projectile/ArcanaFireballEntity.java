@@ -70,7 +70,7 @@ public class ArcanaFireballEntity extends AbstractThrowableProjectile
 				double offsetY = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
 				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 0.5F;
 				
-				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY(1.0F) + offsetY, this.getZ() + offsetZ, 0.0F, 0.0F, 0.0F);
+				this.level.addAlwaysVisibleParticle(new OverrideParticleOption(UnleashedParticles.ARCANA_FLAME.get()), this.getX() + offsetX, this.getY(0.8F) + offsetY, this.getZ() + offsetZ, 0.0F, 0.0F, 0.0F);
 			}
 		}
 	}

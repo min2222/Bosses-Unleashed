@@ -105,7 +105,7 @@ public class WormholeEntity extends Entity
 						this.setDisappear(true);
 					}
 					//prevent being unloaded for tick life time;
-					ForceChunkManager.addForceChunk(this, this.chunkPosition());
+					ForceChunkManager.addForceChunk(this);
 				}
 			});
 		}

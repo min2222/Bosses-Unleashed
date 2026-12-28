@@ -21,7 +21,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.renderer.EffectInstance;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -98,14 +97,14 @@ public class CelestialJellyfishRenderer extends MobRenderer<CelestialJellyfishEn
 		if(pEntity.explosionTick > 0)
 		{
 	        Vec3 color = Vec3.fromRGB24(8364799);
-			int tick = 10 - pEntity.explosionTick;
+	        float tick = (10 - pEntity.explosionTick) + pPartialTicks;
 			float offset = pEntity.isVertical() ? 4.5F : 0.0F;
-	        float scale = 16.0F * (tick + pPartialTicks - 1.0F) / 10.0F;
-	        float alpha = 0.8F * (1.0F - (tick + pPartialTicks - 1.0F) / 10.0F);
+	        float scale = (tick / 10.0F) * 16.0F;
+	        float alpha = 1.0F - (tick / 10.0F);
 
 			pPoseStack.pushPose();
 			pPoseStack.translate(0.0F, offset, 0.0F);
-	        UnleashedClientUtil.drawSphere(pPoseStack, pBuffer.getBuffer(RenderType.eyes(WHITE)), scale, (float) color.x, (float) color.y, (float) color.z, alpha, LightTexture.FULL_BRIGHT);
+	        UnleashedClientUtil.drawSphere(pPoseStack, pBuffer, scale, (float) color.x, (float) color.y, (float) color.z, alpha);
 	        pPoseStack.popPose();
 		}
 		if(pEntity.getEffectTick() > 0)

@@ -84,18 +84,13 @@ public class UnleashedSavedData extends SavedData
 	
 	public void setRespawnData(UUID uuid, RespawnData data)
 	{
-		this.respawnData.putIfAbsent(uuid, data);
+		this.respawnData.put(uuid, data);
 		this.setDirty();
 	}
 	
 	public RespawnData getRespawnData(UUID uuid)
 	{
 		return this.respawnData.get(uuid);
-	}
-	
-	public void removeRespawnData(UUID uuid)
-	{
-		this.respawnData.keySet().remove(uuid);
 	}
 	
 	public static record RespawnData(BlockPos prevPos, BlockPos respawnPos, ResourceKey<Level> prevDimension, ResourceKey<Level> respawnDimension)

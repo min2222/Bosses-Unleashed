@@ -39,7 +39,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 		fireball.setOwner(this.mob);
 		fireball.setDamage(UnleashedConfig.noxFireballDamage.get().floatValue());
 		fireball.setFireSecond(UnleashedConfig.noxFireballFireDuration.get());
-		fireball.setScale(3.0F);
+		fireball.setScale(2.0F);
 		fireball.setPos(this.mob.getModelPartPos().getPos("groin"));
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.5F, 0.0F);
 		this.mob.level.addFreshEntity(fireball);

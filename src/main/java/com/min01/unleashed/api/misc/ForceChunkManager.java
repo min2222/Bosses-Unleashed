@@ -79,8 +79,10 @@ public class ForceChunkManager
 	
 	public static void addForceChunk(Entity entity, ChunkPos pos)
 	{
-		CHUNKS.add(new ForceChunk(entity, pos));
-		forceChunk(entity, pos, true);
+		if(CHUNKS.add(new ForceChunk(entity, pos)))
+		{
+			forceChunk(entity, pos, true);
+		}
 	}
 	
 	public static void forceChunk(Entity entity, ChunkPos pos, boolean add)
