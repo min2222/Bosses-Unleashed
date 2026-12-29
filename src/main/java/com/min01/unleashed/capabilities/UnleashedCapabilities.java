@@ -32,6 +32,7 @@ public class UnleashedCapabilities
 				{
 					PlayerAnimationCapability cap = new PlayerAnimationCapability();
 					cap.setEntity(player);
+					cap.setAnimators();
 					return cap;
 				});
 

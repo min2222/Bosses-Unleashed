@@ -24,6 +24,12 @@ public class DestroyerAnimator extends PlayerAnimator
 		this.smashAnimationState = new AdvancedAnimationState(stateHolder);
 		this.comboAnimationState = new AdvancedAnimationState(stateHolder);
 	}
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
+	}
 
 	@Override
 	public void onAnimationTick()

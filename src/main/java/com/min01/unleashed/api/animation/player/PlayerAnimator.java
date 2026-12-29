@@ -109,6 +109,12 @@ public class PlayerAnimator implements IAnimatable
 		
 	}
 	
+	public void reset()
+	{
+		this.setAnimationState(0);
+		this.setAnimationTick(0);
+	}
+	
 	public boolean preventSwing()
 	{
 		return false;

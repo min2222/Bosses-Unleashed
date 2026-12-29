@@ -1,5 +1,9 @@
 package com.min01.unleashed.capabilities;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+
 import javax.annotation.Nullable;
 
 import com.min01.unleashed.BossesUnleashed;
@@ -12,6 +16,7 @@ import com.min01.unleashed.item.animator.HarvesterAnimator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.common.capabilities.AutoRegisterCapability;
 import net.minecraftforge.common.util.INBTSerializable;
 
@@ -19,13 +24,11 @@ import net.minecraftforge.common.util.INBTSerializable;
 public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 {
 	public static final ResourceLocation ID = BossesUnleashed.location("player_animation");
-
+	
+	private final Map<Item, PlayerAnimator> animators = new HashMap<>();
 	private final AnimationStateHolder stateHolder = new AnimationStateHolder();
 	private LivingEntity entity;
 	
-	private DestroyerAnimator destroyerAnimator;
-	private HarvesterAnimator harvesterAnimator;
-
 	@Override
 	public CompoundTag serializeNBT() 
 	{
@@ -51,13 +54,17 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 	public void setEntity(LivingEntity entity)
 	{
 		this.entity = entity;
-		this.setAnimator(entity);
 	}
 	
-	public void setAnimator(LivingEntity entity)
+	public void setAnimators()
 	{
-		this.destroyerAnimator = new DestroyerAnimator(this.stateHolder, entity);
-		this.harvesterAnimator = new HarvesterAnimator(this.stateHolder, entity);
+		this.addAnimator(UnleashedItems.DESTROYER.get(), new DestroyerAnimator(this.stateHolder, this.entity));
+		this.addAnimator(UnleashedItems.HARVESTER.get(), new HarvesterAnimator(this.stateHolder, this.entity));
+	}
+	
+	public void addAnimator(Item item, PlayerAnimator animator)
+	{
+		this.animators.put(item, animator);
 	}
 	
 	public void tick()
@@ -108,13 +115,18 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 	@Nullable
 	public PlayerAnimator getAnimator()
 	{
-		if(this.entity.isHolding(UnleashedItems.DESTROYER.get()))
+		for(Entry<Item, PlayerAnimator> entry : this.animators.entrySet())
 		{
-			return this.destroyerAnimator;
-		}
-		else if(this.entity.isHolding(UnleashedItems.HARVESTER.get()))
-		{
-			return this.harvesterAnimator;
+			Item item = entry.getKey();
+			PlayerAnimator animator = entry.getValue();
+			if(this.entity.isHolding(item))
+			{
+				return animator;
+			}
+			else
+			{
+				animator.reset();
+			}
 		}
 		return null;
 	}

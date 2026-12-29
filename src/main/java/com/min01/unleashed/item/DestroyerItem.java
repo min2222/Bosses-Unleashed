@@ -13,7 +13,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -50,15 +49,6 @@ public class DestroyerItem extends SwordItem
 			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
-	}
-	
-	@Override
-	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
-	{
-		if(pIsSelected)
-		{
-			
-		}
 	}
 	
 	@Override
