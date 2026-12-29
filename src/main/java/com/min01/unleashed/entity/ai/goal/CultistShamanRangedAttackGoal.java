@@ -37,6 +37,7 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 		EmberFireballEntity fireball = new EmberFireballEntity(UnleashedEntities.EMBER_FIREBALL.get(), this.mob.level);
 		fireball.setOwner(this.mob);
 		fireball.setDamage(6.0F);
+		fireball.setScale(2.0F);
 		fireball.setPos(this.mob.getEyePosition());
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.0F, 0.25F);
 		fireball.setSpawnPillar(false);

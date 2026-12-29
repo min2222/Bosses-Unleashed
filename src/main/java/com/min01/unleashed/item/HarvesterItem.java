@@ -53,7 +53,10 @@ public class HarvesterItem extends SwordItem
 	@Override
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
 	{
-
+		if(pIsSelected)
+		{
+			
+		}
 	}
 	
 	@Override
