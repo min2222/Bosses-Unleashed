@@ -101,7 +101,7 @@ public class MiniJellyfishEntity extends AbstractOwnableCreature<LivingEntity>
 			this.swimAnimationState.startIfStopped(this.tickCount);
 		}
 		LivingEntity entity = this.getOwner();
-		if(entity == null || !entity.isAlive() || !CommonUtil.isArmorFullset(entity, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLYFISH))
+		if(entity == null || !entity.isAlive() || !CommonUtil.isArmorFullset(entity, t -> t.getMaterial() == UnleashedArmorMaterials.CELESTIAL_JELLY))
 		{
 			this.discard();
 		}

@@ -108,7 +108,6 @@ public class EventHandlerForge
 	public static void onPlayerTick(PlayerTickEvent event)
 	{
 		Player player = event.player;
-		UnleashedUtil.tickJellyfish(player);
 		if(UnleashedUtil.isDash(player))
 		{
 			int tick = UnleashedUtil.getDashTick(player);

@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public interface IGlowingArmor
 {
-	ResourceLocation getGlowingArmorTexture();
+	ResourceLocation getGlowingArmorTexture(boolean isLayer2);
 	
 	default float getColor()
 	{

@@ -1,22 +1,19 @@
 package com.min01.unleashed.capabilities;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Map.Entry;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.annotation.Nullable;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
-import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.item.animator.DestroyerAnimator;
 import com.min01.unleashed.item.animator.HarvesterAnimator;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraftforge.common.capabilities.AutoRegisterCapability;
 import net.minecraftforge.common.util.INBTSerializable;
 
@@ -25,7 +22,7 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 {
 	public static final ResourceLocation ID = BossesUnleashed.location("player_animation");
 	
-	private final Map<Item, PlayerAnimator> animators = new HashMap<>();
+	private final List<PlayerAnimator> animators = new ArrayList<>();
 	private final AnimationStateHolder stateHolder = new AnimationStateHolder();
 	private LivingEntity entity;
 	
@@ -58,13 +55,13 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 	
 	public void setAnimators()
 	{
-		this.addAnimator(UnleashedItems.DESTROYER.get(), new DestroyerAnimator(this.stateHolder, this.entity));
-		this.addAnimator(UnleashedItems.HARVESTER.get(), new HarvesterAnimator(this.stateHolder, this.entity));
+		this.addAnimator(new DestroyerAnimator(this.stateHolder, this.entity));
+		this.addAnimator(new HarvesterAnimator(this.stateHolder, this.entity));
 	}
 	
-	public void addAnimator(Item item, PlayerAnimator animator)
+	public void addAnimator(PlayerAnimator animator)
 	{
-		this.animators.put(item, animator);
+		this.animators.add(animator);
 	}
 	
 	public void tick()
@@ -115,11 +112,9 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 	@Nullable
 	public PlayerAnimator getAnimator()
 	{
-		for(Entry<Item, PlayerAnimator> entry : this.animators.entrySet())
+		for(PlayerAnimator animator : this.animators)
 		{
-			Item item = entry.getKey();
-			PlayerAnimator animator = entry.getValue();
-			if(this.entity.isHolding(item))
+			if(animator.canUse())
 			{
 				return animator;
 			}

@@ -10,7 +10,6 @@ import com.mojang.math.Axis;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ViewportEvent;
@@ -45,12 +44,6 @@ public class ClientEventHandlerForge
 	@SubscribeEvent
 	public static void onMovementInputUpdate(MovementInputUpdateEvent event)
 	{
-		PlayerAnimation.preventMoving(event);
+		PlayerAnimation.onMovementInputUpdate(event);
 	}
-    
-    @SubscribeEvent
-    public static void onInteractionKeyMappingTriggered(InputEvent.InteractionKeyMappingTriggered event)
-    {
-    	PlayerAnimation.preventSwing(event);
-    }
 }

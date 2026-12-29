@@ -1,13 +1,20 @@
 package com.min01.unleashed.item.animator;
 
+import java.util.List;
+
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
+import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.item.animation.HarvesterAnimation;
 
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 
 public class HarvesterAnimator extends PlayerAnimator
 {
@@ -22,6 +29,29 @@ public class HarvesterAnimator extends PlayerAnimator
 		this.comboAnimationState = new AdvancedAnimationState(stateHolder);
 		this.tornadoAnimationState = new AdvancedAnimationState(stateHolder);
 	}
+	
+	@Override
+	public void tick()
+	{
+		super.tick();
+		if(this.entity instanceof Player player)
+		{
+			//tornado;
+			if(this.isAnimationPlaying(2))
+			{
+				Level level = player.level;
+	    		AABB aabb = AABB.ofSize(player.getEyePosition(), 1.5F, 1.5F, 1.5F);
+				List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != player && !t.isAlliedTo(player));
+				list.forEach(t -> 
+				{
+					player.attack(t);
+				});
+	    		//debug;
+	    		CommonUtil.spawnDebugParticle(level, aabb);
+	    		CommonUtil.dashToward(player, 0.2F, 0);
+			}
+		}
+	}
 
 	@Override
 	public void onAnimationTick()
@@ -32,11 +62,28 @@ public class HarvesterAnimator extends PlayerAnimator
 	}
 	
 	@Override
+	public boolean onAnimationEnd(int state)
+	{
+		//prevent reset for tornado;
+		if(state == 2)
+		{
+			return false;
+		}
+		return super.onAnimationEnd(state);
+	}
+	
+	@Override
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		PlayerAnimation.animate(model, this.idleAnimationState, HarvesterAnimation.IDLE, ageInTicks);
 		PlayerAnimation.animate(model, this.comboAnimationState, HarvesterAnimation.COMBO, ageInTicks);
 		PlayerAnimation.animate(model, this.tornadoAnimationState, HarvesterAnimation.TORNADO, ageInTicks);
+	}
+	
+	@Override
+	public boolean canUse()
+	{
+		return this.entity.isHolding(UnleashedItems.HARVESTER.get());
 	}
 	
 	@Override

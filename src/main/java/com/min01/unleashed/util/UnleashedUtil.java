@@ -11,11 +11,11 @@ import net.minecraft.world.entity.LivingEntity;
 
 public class UnleashedUtil
 {
-	public static void tickJellyfish(LivingEntity entity)
+	public static void setJellyfishUUID(LivingEntity entity, Optional<UUID> optional)
 	{
 		entity.getCapability(UnleashedCapabilities.JELLYFISH).ifPresent(cap -> 
 		{
-			cap.tick();
+			cap.setJellyfishUUID(optional);
 		});
 	}
 	

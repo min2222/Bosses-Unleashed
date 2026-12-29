@@ -13,7 +13,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,7 +34,7 @@ public class DestroyerItem extends SwordItem
 	
 	public DestroyerItem(Item.Properties pProperties) 
 	{
-		super(UnleashedTiers.EMBER, 0, 0.0F, pProperties);
+		super(UnleashedTiers.DARK_MATTER, 0, 0.0F, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Destroyer Attack Damage", 13.0F, AttributeModifier.Operation.ADDITION));
 		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Destroyer Attack Speed", -3.0F, AttributeModifier.Operation.ADDITION));
@@ -45,10 +47,28 @@ public class DestroyerItem extends SwordItem
 		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
 		if(!PlayerAnimation.isAnimationPlaying(pPlayer))
 		{
-			PlayerAnimation.play(pPlayer, 1, CommonUtil.convertToTick(1.5F));
-			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
+			//smash;
+			PlayerAnimation.play(pPlayer, 2, CommonUtil.convertToTick(1.5F));
+			//pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
+	}
+	
+	@Override
+	public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity)
+	{
+		return true;
+	}
+	
+	@Override
+	public boolean onEntitySwing(ItemStack stack, LivingEntity entity)
+	{
+		if(!PlayerAnimation.isAnimationPlaying(entity))
+		{
+			//swing;
+			PlayerAnimation.play(entity, 1, CommonUtil.convertToTick(1.5F));
+		}
+		return true;
 	}
 	
 	@Override

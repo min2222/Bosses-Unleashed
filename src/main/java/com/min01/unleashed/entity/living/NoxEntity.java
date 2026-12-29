@@ -52,6 +52,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -512,12 +513,13 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     	{
     		Vec3 pos = this.getWeaponPos();
 			BlockPos blockPos = this.getOnPos(0.2F);
+			BlockState blockState = this.level.getBlockState(blockPos);
 			for(int i = 0; i < 100; i++)
 			{
 				double offsetX = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
 				double offsetZ = (this.random.nextDouble() - this.random.nextDouble()) * 1.5F;
 
-				this.level.addAlwaysVisibleParticle(new BlockParticleOption(UnleashedParticles.DUST_PILLAR.get(), this.level.getBlockState(blockPos)), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, 0.0F, 0.0F, 0.0F);
+				this.level.addAlwaysVisibleParticle(new BlockParticleOption(UnleashedParticles.DUST_PILLAR.get(), blockState), pos.x + offsetX, this.getY() + 0.5F, pos.z + offsetZ, 0.0F, 0.0F, 0.0F);
 			}
 			ParticleOptions particle = UnleashedParticles.SHOCKWAVE.get();
 			if(this.getPhase() > 0)

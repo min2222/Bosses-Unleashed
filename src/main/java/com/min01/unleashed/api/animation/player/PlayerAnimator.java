@@ -109,6 +109,11 @@ public class PlayerAnimator implements IAnimatable
 		
 	}
 	
+	public boolean canUse()
+	{
+		return false;
+	}
+	
 	public void reset()
 	{
 		this.setAnimationState(0);
@@ -120,16 +125,8 @@ public class PlayerAnimator implements IAnimatable
 		return false;
 	}
 
-	public void preventMoving(Input input)
+	public void onMovementInputUpdate(Input input)
 	{
-		if(this.isAnimationPlaying())
-		{
-			input.up = false;
-			input.down = false;
-			input.left = false;
-			input.right = false;
-			input.forwardImpulse = 0.0F;
-			input.leftImpulse = 0.0F;
-		}
+		
 	}
 }

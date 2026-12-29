@@ -10,6 +10,7 @@ import com.min01.unleashed.entity.ai.goal.CultistShamanRangedAttackGoal;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -64,6 +65,13 @@ public class CultistShamanEntity extends AbstractAnimatableMonster
     	this.swingAnimationState.animateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
     	this.shootAnimationState.animateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
 		this.deathAnimationState.animateWhen(!this.isAlive(), this.tickCount);
+    }
+
+    //copy of super method, increased from 2.0F -> 2.5F;
+    @Override
+    public double getMeleeAttackRangeSqr(LivingEntity pEntity)
+    {
+        return this.getBbWidth() * 2.5F * this.getBbWidth() * 2.5F + pEntity.getBbWidth();
     }
     
     @Override

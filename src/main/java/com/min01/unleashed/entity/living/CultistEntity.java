@@ -17,6 +17,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -74,6 +75,13 @@ public class CultistEntity extends AbstractAnimatableMonster
     	this.swingAnimationState.animateWhen(this.isAnimationPlaying(1) && this.isAlive(), this.tickCount);
     	this.stabAnimationState.animateWhen(this.isAnimationPlaying(2) && this.isAlive(), this.tickCount);
 		this.deathAnimationState.animateWhen(!this.isAlive(), this.tickCount);
+    }
+    
+    //copy of super method, increased from 2.0F -> 2.5F;
+    @Override
+    public double getMeleeAttackRangeSqr(LivingEntity pEntity)
+    {
+        return this.getBbWidth() * 2.5F * this.getBbWidth() * 2.5F + pEntity.getBbWidth();
     }
     
     @Override

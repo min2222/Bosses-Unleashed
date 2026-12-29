@@ -10,7 +10,6 @@ import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations;
 import com.min01.unleashed.capabilities.PlayerAnimationCapability;
 import com.min01.unleashed.capabilities.UnleashedCapabilities;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -20,7 +19,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
@@ -170,26 +168,14 @@ public class PlayerAnimation
 	}
 
 	@OnlyIn(Dist.CLIENT)
-	public static void preventMoving(MovementInputUpdateEvent event)
+	public static void onMovementInputUpdate(MovementInputUpdateEvent event)
 	{
 		Player player = event.getEntity();
 		Input input = event.getInput();
     	PlayerAnimator animator = getAnimator(player);
     	if(animator != null)
     	{
-    		animator.preventMoving(input);
+    		animator.onMovementInputUpdate(input);
     	}
-	}
-
-	@OnlyIn(Dist.CLIENT)
-	public static void preventSwing(InputEvent.InteractionKeyMappingTriggered event)
-	{
-    	Minecraft minecraft = Minecraft.getInstance();
-    	Player player = minecraft.player;
-    	PlayerAnimator animator = getAnimator(player);
-		if(animator != null && animator.preventSwing())
-		{
-        	event.setSwingHand(false);
-		}
 	}
 }

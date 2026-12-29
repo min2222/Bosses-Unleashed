@@ -43,7 +43,7 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 	
 	public CelestialJellyfishUmbrellaItem(Item.Properties pProperties)
 	{
-		super(UnleashedTiers.CELESTIAL_JELLYFISH_UMBRELLA, 0, 0, pProperties);
+		super(UnleashedTiers.CELESTIAL_JELLY, 0, 0, pProperties);
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Umbrella Attack Damage", 7.0F, AttributeModifier.Operation.ADDITION));
 		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Umbrella Attack Speed", -3.0F, AttributeModifier.Operation.ADDITION));
