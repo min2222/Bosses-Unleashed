@@ -57,10 +57,4 @@ public class ArcanaCannonItem extends TooltipItem
 	{
 		return 72000;
 	}
-
-	@Override
-	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged)
-	{
-		return newStack.getItem() != this;
-	}
 }

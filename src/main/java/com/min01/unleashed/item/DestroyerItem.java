@@ -4,11 +4,9 @@ import java.util.List;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.min01.unleashed.api.animation.item.IAnimatableItem;
-import com.min01.unleashed.api.animation.player.Animation;
+import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.config.UnleashedConfig;
-import com.min01.unleashed.item.animation.DestroyerPlayerAnimation;
 import com.min01.unleashed.misc.UnleashedTiers;
 
 import net.minecraft.ChatFormatting;
@@ -17,7 +15,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -30,7 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 
-public class DestroyerItem extends SwordItem implements IAnimatableItem
+public class DestroyerItem extends SwordItem
 {
 	private final Multimap<Attribute, AttributeModifier> attributeModifiers;
 	
@@ -47,9 +44,9 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand)
 	{
 		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-		if(!this.isAnimationPlaying(pPlayer))
+		if(!PlayerAnimation.isAnimationPlaying(pPlayer))
 		{
-			this.play(pPlayer, stack, 1, CommonUtil.convertToTick(1.5F));
+			PlayerAnimation.play(pPlayer, 1, CommonUtil.convertToTick(1.5F));
 			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.destroyerCooldown.get());
 		}
 		return InteractionResultHolder.consume(stack);
@@ -58,7 +55,7 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	@Override
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected)
 	{
-		this.tick(pEntity, pStack, pSlotId);
+		
 	}
 	
 	@Override
@@ -88,11 +85,5 @@ public class DestroyerItem extends SwordItem implements IAnimatableItem
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) 
 	{
 		return newStack.getItem() != this;
-	}
-	
-	@Override
-	public Animation getAnimation(ItemStack stack, LivingEntity entity)
-	{
-		return new DestroyerPlayerAnimation(stack, entity);
 	}
 }

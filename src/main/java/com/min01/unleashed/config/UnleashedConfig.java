@@ -140,7 +140,7 @@ public class UnleashedConfig
     	noxBreathFireDuration = config.comment("fire duration (in seconds) of nox breath").defineInRange("noxBreathFireDuration", 2, 0, Integer.MAX_VALUE);
     	noxFireballFireDuration = config.comment("fire duration (in seconds) of ember fireball").defineInRange("noxFireballFireDuration", 3, 0, Integer.MAX_VALUE);
     	noxEmberFireDuration = config.comment("fire duration (in seconds) of ember attack").defineInRange("noxEmberFireDuration", 5, 0, Integer.MAX_VALUE);
-    	noxMaxEmberStack = config.comment("max stack of curse of ember effect").defineInRange("noxMaxEmberStack", 10, 0, Integer.MAX_VALUE);
+    	noxMaxEmberStack = config.comment("max stack for curse of ember effect").defineInRange("noxMaxEmberStack", 10, 0, Integer.MAX_VALUE);
     	noxShieldDisableDuration = config.comment("shield disable durtion (in ticks) of ember attack").defineInRange("noxShieldDisableDuration", 100, 0, Integer.MAX_VALUE);
     	noxPillarDamage = config.comment("damage of ember pillar for nox").defineInRange("noxPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
     	noxFireballDamage = config.comment("damage of ember fireball for nox").defineInRange("noxFireballDamage", 10.0F, 0.0F, Float.MAX_VALUE);

@@ -129,6 +129,7 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 		return newStack.getItem() != this;
 	}
 	
+	//FIXME entity.getDeltaMovement().y 0.0F is false on client side, which cause desync on multiplayer environment;
 	public static boolean isFalling(Entity entity, ItemStack stack)
 	{
 		return entity.getDeltaMovement().y < 0.0F && isUnfolded(stack) && (!(entity instanceof Player player) || !player.getAbilities().flying);

@@ -6,10 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.min01.unleashed.api.animation.player.IPlayerModel;
-import com.min01.unleashed.api.animation.player.PlayerAnimation;
 
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -25,15 +22,6 @@ public class MixinPlayerModel<T extends LivingEntity> implements IPlayerModel
 	private void bossesunleashed$init(ModelPart pRoot, boolean pSlim, CallbackInfo ci)
 	{
 		this.bossesunleashed$root = pRoot;
-	}
-
-	@WrapMethod(method = "setupAnim")
-	private void bossesunleashed$setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Operation<Void> original)
-	{
-		PlayerModel<?> model = (PlayerModel<?>) (Object) this;
-		PlayerAnimation.resetPose(model);
-		original.call(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-		PlayerAnimation.animate(entity, model, ageInTicks);
 	}
 	
 	@Override

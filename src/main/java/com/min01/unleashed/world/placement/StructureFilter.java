@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 //prevent features generating inside a structure;
 public class StructureFilter extends PlacementFilter
 {
+	//dripstone cave overlap seed: 4966291971430625853, use location command after create world;
 	public static final ResourceKey<Structure> CHURCH = ResourceKey.create(Registries.STRUCTURE, BossesUnleashed.location("church"));
 	public static final StructureFilter FILTER = StructureFilter.structure(CHURCH);
 	
