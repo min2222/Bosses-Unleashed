@@ -40,7 +40,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -404,20 +403,11 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     public boolean doHurtTarget(Entity pEntity)
     {
     	boolean flag = super.doHurtTarget(pEntity);
-    	if(this.isEmber() && flag)
-    	{
-    		if(pEntity instanceof LivingEntity living)
-    		{
-    			int amplifier = 0;
-    			if(living.hasEffect(UnleashedMobEffects.CURSE_OF_EMBER.get()))
-    			{
-    				MobEffectInstance instance = living.getEffect(UnleashedMobEffects.CURSE_OF_EMBER.get());
-    				amplifier = instance.getAmplifier() + 1;
-    			}
-    			living.setSecondsOnFire(UnleashedConfig.noxEmberFireDuration.get());
-    			living.addEffect(new MobEffectInstance(UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(UnleashedConfig.noxEmberDuration.get().floatValue()), Math.min(amplifier, UnleashedConfig.noxMaxEmberStack.get())));
-    		}
-    	}
+		if(pEntity instanceof LivingEntity living && this.isEmber() && flag)
+		{
+    		living.setSecondsOnFire(UnleashedConfig.noxEmberFireDuration.get());
+			CommonUtil.inflictMobEffect(living, UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(UnleashedConfig.noxEmberDuration.get().floatValue()), UnleashedConfig.noxMaxEmberStack.get());
+		}
     	return flag;
     }
     

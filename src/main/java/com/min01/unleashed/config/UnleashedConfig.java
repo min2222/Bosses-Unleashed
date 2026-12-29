@@ -30,18 +30,27 @@ public class UnleashedConfig
 	public static ForgeConfigSpec.BooleanValue umbrellaClimbMode;
 	
 	//destroyer;
+	public static ForgeConfigSpec.DoubleValue destroyerDamage;
+	public static ForgeConfigSpec.DoubleValue destroyerEmberDuration;
 	public static ForgeConfigSpec.IntValue destroyerCooldown;
+	public static ForgeConfigSpec.IntValue destroyerFireDuration;
+	public static ForgeConfigSpec.IntValue destroyerMaxEmberStack;
 	
 	//harvester;
+	public static ForgeConfigSpec.DoubleValue harvesterDamage;
+	public static ForgeConfigSpec.DoubleValue harvesterEmberDuration;
 	public static ForgeConfigSpec.IntValue harvesterCooldown;
+	public static ForgeConfigSpec.IntValue harvesterUseDuration;
+	public static ForgeConfigSpec.IntValue harvesterFireDuration;
+	public static ForgeConfigSpec.IntValue harvesterMaxEmberStack;
 	
 	//arcana cannon;
+	public static ForgeConfigSpec.DoubleValue cannonDamage;
+	public static ForgeConfigSpec.DoubleValue cannonPillarDamage;
 	public static ForgeConfigSpec.IntValue cannonCooldown;
 	public static ForgeConfigSpec.IntValue cannonPillarLifeTime;
 	public static ForgeConfigSpec.IntValue cannonPillarFireDuration;
 	public static ForgeConfigSpec.IntValue cannonFireDuration;
-	public static ForgeConfigSpec.DoubleValue cannonPillarDamage;
-	public static ForgeConfigSpec.DoubleValue cannonDamage;
 	
 	//bosses;
 	
@@ -102,20 +111,29 @@ public class UnleashedConfig
     	config.pop();
 
     	config.push("Destroyer");
+    	destroyerDamage = config.comment("ability damage of destroyer").defineInRange("destroyerDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	destroyerEmberDuration = config.comment("curse of ember effect duration (in seconds) for destroyer").defineInRange("destroyerEmberDuration", 30.0F, 0.0F, Float.MAX_VALUE);
     	destroyerCooldown = config.comment("cooldown (in ticks) of destroyer").defineInRange("destroyerCooldown", 200, 0, Integer.MAX_VALUE);
+    	destroyerFireDuration = config.comment("fire duration (in seconds) of destroyer").defineInRange("destroyerFireDuration", 5, 0, Integer.MAX_VALUE);
+    	destroyerMaxEmberStack = config.comment("max stack for curse of ember effect").defineInRange("destroyerMaxEmberStack", 10, 0, Integer.MAX_VALUE);
     	config.pop();
 
     	config.push("Harvester");
+    	harvesterDamage = config.comment("ability damage of harvester").defineInRange("harvesterDamage", 4.0F, 0.0F, Float.MAX_VALUE);
+    	harvesterEmberDuration = config.comment("curse of ember effect duration (in seconds) for harvester").defineInRange("harvesterEmberDuration", 10.0F, 0.0F, Float.MAX_VALUE);
     	harvesterCooldown = config.comment("cooldown (in ticks) of harvester").defineInRange("harvesterCooldown", 200, 0, Integer.MAX_VALUE);
+    	harvesterUseDuration = config.comment("max ability use duration (in ticks) of harvester").defineInRange("harvesterUseDuration", 200, 0, Integer.MAX_VALUE);
+    	harvesterFireDuration = config.comment("fire duration (in seconds) of harvester").defineInRange("harvesterFireDuration", 3, 0, Integer.MAX_VALUE);
+    	harvesterMaxEmberStack = config.comment("max stack for curse of ember effect").defineInRange("harvesterMaxEmberStack", 10, 0, Integer.MAX_VALUE);
     	config.pop();
 
     	config.push("Arcana Cannon");
+    	cannonDamage = config.comment("damage of ember fireball for arcana cannon").defineInRange("cannonDamage", 10.0F, 0.0F, Float.MAX_VALUE);
+    	cannonPillarDamage = config.comment("damage of ember pillar").defineInRange("cannonPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
     	cannonCooldown = config.comment("cooldown (in ticks) of arcana cannon").defineInRange("cannonCooldown", 40, 0, Integer.MAX_VALUE);
     	cannonPillarLifeTime = config.comment("life time (in ticks) of ember pillar").defineInRange("cannonPillarLifeTime", 200, 0, Integer.MAX_VALUE);
     	cannonPillarFireDuration = config.comment("fire duration (in seconds) of ember pillar").defineInRange("cannonPillarFireDuration", 3, 0, Integer.MAX_VALUE);
     	cannonFireDuration = config.comment("fire duration (in seconds) of arcana cannon").defineInRange("cannonFireDuration", 3, 0, Integer.MAX_VALUE);
-    	cannonPillarDamage = config.comment("damage of ember pillar").defineInRange("cannonPillarDamage", 2.0F, 0.0F, Float.MAX_VALUE);
-    	cannonDamage = config.comment("damage of ember fireball for arcana cannon").defineInRange("cannonDamage", 10.0F, 0.0F, Float.MAX_VALUE);
     	config.pop();
     	
     	config.pop();

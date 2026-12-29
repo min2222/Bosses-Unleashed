@@ -102,6 +102,6 @@ public class HarvesterItem extends SwordItem
 	@Override
 	public int getUseDuration(ItemStack pStack)
 	{
-		return 72000;
+		return UnleashedConfig.harvesterUseDuration.get();
 	}
 }

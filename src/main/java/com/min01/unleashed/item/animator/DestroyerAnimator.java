@@ -8,6 +8,8 @@ import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
+import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.item.animation.DestroyerAnimation;
 import com.min01.unleashed.particle.UnleashedParticles;
@@ -62,8 +64,12 @@ public class DestroyerAnimator extends PlayerAnimator
 				List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != player && !t.isAlliedTo(player));
 				list.forEach(t -> 
 				{
-					player.attack(t);
-					t.push(0.0F, 0.2F, 0.0F);
+					if(t.hurt(player.damageSources().playerAttack(player), UnleashedConfig.destroyerDamage.get().floatValue()))
+					{
+						t.setSecondsOnFire(UnleashedConfig.destroyerFireDuration.get());
+						t.push(0.0F, 0.2F, 0.0F);
+						CommonUtil.inflictMobEffect(t, UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(UnleashedConfig.destroyerEmberDuration.get().floatValue()), UnleashedConfig.destroyerMaxEmberStack.get());
+					}
 				});
 
 				for(int i = 0; i < 100; i++)
@@ -76,7 +82,7 @@ public class DestroyerAnimator extends PlayerAnimator
 				level.addAlwaysVisibleParticle(UnleashedParticles.SHOCKWAVE.get(), pos.x, player.getY() + 0.05F, pos.z, 0.0F, 0.0F, 0.0F);
 
 				//debug;
-				CommonUtil.spawnDebugParticle(level, aabb);
+				//CommonUtil.spawnDebugParticle(level, aabb);
 				CameraShakeEntity.cameraShake(level, pos, 10.0F, 0.07F, 0, 10);
 				player.playSound(UnleashedSounds.NOX_SMASH.get(), 5.0F, 1.0F);
 			}

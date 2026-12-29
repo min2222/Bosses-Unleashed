@@ -6,7 +6,6 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.util.CommonUtil;
-import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.misc.UnleashedTiers;
 
 import net.minecraft.ChatFormatting;

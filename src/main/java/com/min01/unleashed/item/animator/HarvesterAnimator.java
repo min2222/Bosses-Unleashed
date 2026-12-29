@@ -7,6 +7,8 @@ import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationSta
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.util.CommonUtil;
+import com.min01.unleashed.config.UnleashedConfig;
+import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.item.animation.HarvesterAnimation;
 
@@ -44,10 +46,14 @@ public class HarvesterAnimator extends PlayerAnimator
 				List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != player && !t.isAlliedTo(player));
 				list.forEach(t -> 
 				{
-					player.attack(t);
+					if(t.hurt(player.damageSources().playerAttack(player), UnleashedConfig.harvesterDamage.get().floatValue()))
+					{
+						t.setSecondsOnFire(UnleashedConfig.harvesterFireDuration.get());
+						CommonUtil.inflictMobEffect(t, UnleashedMobEffects.CURSE_OF_EMBER.get(), CommonUtil.convertToTick(UnleashedConfig.harvesterEmberDuration.get().floatValue()), UnleashedConfig.harvesterMaxEmberStack.get());
+					}
 				});
 	    		//debug;
-	    		CommonUtil.spawnDebugParticle(level, aabb);
+	    		//CommonUtil.spawnDebugParticle(level, aabb);
 	    		CommonUtil.dashToward(player, 0.2F, 0);
 			}
 		}
