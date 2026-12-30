@@ -69,6 +69,11 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 		this.animators.forEach(PlayerAnimator::tick);
 	}
 	
+	public void reset()
+	{
+		this.animators.forEach(PlayerAnimator::reset);
+	}
+	
 	public void setAnimationState(int state) 
 	{
 		PlayerAnimator animator = this.getAnimator();

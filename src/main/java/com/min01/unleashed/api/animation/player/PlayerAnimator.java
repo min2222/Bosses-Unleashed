@@ -37,11 +37,7 @@ public class PlayerAnimator implements IAnimatable
 		
 		if(!this.canUse())
 		{
-			if(this.getAnimationState() != 0)
-			{
-				this.setAnimationState(0);
-				this.setAnimationTick(0);
-			}
+			this.reset();
 			return;
 		}
 		
@@ -122,6 +118,15 @@ public class PlayerAnimator implements IAnimatable
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		
+	}
+	
+	public void reset()
+	{
+		if(this.getAnimationState() != 0)
+		{
+			this.setAnimationState(0);
+			this.setAnimationTick(0);
+		}
 	}
 	
 	public boolean canUse()

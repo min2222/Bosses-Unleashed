@@ -53,7 +53,11 @@ public class PlayerAnimation
     		Player player = event.player;
     		if(canAnimate(player))
     		{
-        		tick(event.player);
+        		tick(player);
+    		}
+    		else
+    		{
+    			reset(player);
     		}
     	}
     }
@@ -63,6 +67,14 @@ public class PlayerAnimation
     	entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).ifPresent(cap -> 
     	{
 			cap.tick();
+    	});
+    }
+    
+    public static void reset(Entity entity)
+    {
+    	entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).ifPresent(cap -> 
+    	{
+			cap.reset();
     	});
     }
     
