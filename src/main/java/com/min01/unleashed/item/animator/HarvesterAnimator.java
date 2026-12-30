@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+import com.min01.unleashed.api.animation.IAnimatableModel;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.util.CommonUtil;
@@ -54,7 +55,10 @@ public class HarvesterAnimator extends PlayerAnimator
 				});
 	    		//debug;
 	    		//CommonUtil.spawnDebugParticle(level, aabb);
-	    		CommonUtil.dashToward(player, 0.2F, 0);
+				if(player.onGround())
+				{
+		    		CommonUtil.dashToward(player, 0.2F, 0);
+				}
 			}
 		}
 	}
@@ -79,6 +83,14 @@ public class HarvesterAnimator extends PlayerAnimator
 	}
 	
 	@Override
+	public void animate(IAnimatableModel<?> model, float ageInTicks)
+	{
+		model.animate(this.idleAnimationState, HarvesterAnimation.IDLE, ageInTicks);
+		model.animate(this.comboAnimationState, HarvesterAnimation.COMBO, ageInTicks);
+		model.animate(this.tornadoAnimationState, HarvesterAnimation.TORNADO, ageInTicks);
+	}
+	
+	@Override
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		PlayerAnimation.animate(model, this.idleAnimationState, HarvesterAnimation.IDLE, ageInTicks);
@@ -89,7 +101,7 @@ public class HarvesterAnimator extends PlayerAnimator
 	@Override
 	public boolean canUse()
 	{
-		return this.entity.isHolding(UnleashedItems.HARVESTER.get());
+		return this.entity.getMainHandItem().is(UnleashedItems.HARVESTER.get()) && this.entity.getOffhandItem().isEmpty();
 	}
 	
 	@Override

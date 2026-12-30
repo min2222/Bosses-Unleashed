@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -40,6 +41,12 @@ public class ClientEventHandlerForge
     		stack.mulPose(Axis.YP.rotationDegrees((player.tickCount + partialTick) * -75.0F));
     	}
     }
+    
+	@SubscribeEvent
+	public static void onRenderHand(RenderHandEvent event)
+	{
+		PlayerAnimation.animateFirstPerson(event);
+	}
     
 	@SubscribeEvent
 	public static void onMovementInputUpdate(MovementInputUpdateEvent event)

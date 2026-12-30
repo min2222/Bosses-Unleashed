@@ -25,6 +25,7 @@ public class NoxRenderer extends MobRenderer<NoxEntity, NoxModel>
 	public static final ResourceLocation PHASE2_TEXTURE = BossesUnleashed.location("textures/entity/nox_phase2.png");
 	public static final ResourceLocation ALPHA_TEXTURE = BossesUnleashed.location("textures/entity/nox_alpha.png");
 	public static final ResourceLocation LAYER_TEXTURE = BossesUnleashed.location("textures/entity/nox_layer.png");
+	public static final ResourceLocation TRAIL_TEXTURE = BossesUnleashed.location("textures/misc/trail.png");
 	
 	public static final String[] EYE = new String[] { "nox", "torso", "arm1", "hand1", "middle", "weapon", "eye" };
 	public static final String[] WEAPON = new String[] { "nox", "torso", "arm1", "hand1", "middle", "weapon" };

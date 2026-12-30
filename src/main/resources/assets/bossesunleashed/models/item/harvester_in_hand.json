@@ -1,8 +1,4 @@
 {
-	"loader": "bossesunleashed:model_part",
-	"model": "bossesunleashed:harvester",
-	"render_type": "cutout",
-	"textures": {
-		"texture": "bossesunleashed:item/nox_phase2"
-	}
+    "parent": "builtin/entity",
+    "gui_light": "front"
 }

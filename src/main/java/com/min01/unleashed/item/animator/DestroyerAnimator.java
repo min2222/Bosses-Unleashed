@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.min01.unleashed.api.animation.AdvancedAnimationState;
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+import com.min01.unleashed.api.animation.IAnimatableModel;
 import com.min01.unleashed.api.animation.player.PlayerAnimation;
 import com.min01.unleashed.api.animation.player.PlayerAnimator;
 import com.min01.unleashed.api.entity.CameraShakeEntity;
@@ -58,7 +59,7 @@ public class DestroyerAnimator extends PlayerAnimator
 				BlockPos blockPos = player.getOnPosLegacy();
 				BlockState state = level.getBlockState(blockPos);
 
-				Vec3 pos = CommonUtil.getViewVector(player.position(), 0.0F, player.yBodyRot, 2.5F);
+				Vec3 pos = CommonUtil.getViewVector(player.position(), 0.0F, player.yBodyRot, 3.5F);
 				AABB aabb = AABB.ofSize(pos, 4.0F, 0.5F, 4.0F);
 				
 				List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, aabb, t -> t != player && !t.isAlliedTo(player));
@@ -99,6 +100,15 @@ public class DestroyerAnimator extends PlayerAnimator
 	}
 	
 	@Override
+	public void animate(IAnimatableModel<?> model, float ageInTicks)
+	{
+		model.animate(this.idleAnimationState, DestroyerAnimation.IDLE, ageInTicks);
+		model.animate(this.swingAnimationState, DestroyerAnimation.SWING, ageInTicks);
+		model.animate(this.smashAnimationState, DestroyerAnimation.SMASH, ageInTicks);
+		model.animate(this.comboAnimationState, DestroyerAnimation.COMBO, ageInTicks);
+	}
+	
+	@Override
 	public void animate(PlayerModel<?> model, float ageInTicks)
 	{
 		PlayerAnimation.animate(model, this.idleAnimationState, DestroyerAnimation.IDLE, ageInTicks);
@@ -110,7 +120,7 @@ public class DestroyerAnimator extends PlayerAnimator
 	@Override
 	public boolean canUse()
 	{
-		return this.entity.isHolding(UnleashedItems.DESTROYER.get());
+		return this.entity.getMainHandItem().is(UnleashedItems.DESTROYER.get()) && this.entity.getOffhandItem().isEmpty();
 	}
 	
 	@Override

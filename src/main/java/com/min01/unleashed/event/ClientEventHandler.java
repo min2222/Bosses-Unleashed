@@ -2,7 +2,6 @@ package com.min01.unleashed.event;
 
 import com.min01.unleashed.BossesUnleashed;
 import com.min01.unleashed.api.client.renderer.NoneRenderer;
-import com.min01.unleashed.api.geom.ModelPartUnbakedGeometry;
 import com.min01.unleashed.block.entity.UnleashedBlockEntities;
 import com.min01.unleashed.block.entity.renderer.EmberAltarRenderer;
 import com.min01.unleashed.entity.UnleashedEntities;
@@ -44,7 +43,6 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
@@ -73,12 +71,6 @@ public class ClientEventHandler
     {
     	event.register(BossesUnleashed.location("celestial_field"), new CelestialFieldDimensionSpecialEffects());
     }
-    
-	@SubscribeEvent
-	public static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event)
-	{
-		event.register("model_part", ModelPartUnbakedGeometry.Loader.INSTANCE);
-	}
 	
 	@SubscribeEvent
 	public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event)

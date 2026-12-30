@@ -99,7 +99,7 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     {
         return Monster.createMonsterAttributes()
         		.add(Attributes.MAX_HEALTH, 450.0F)
-        		.add(Attributes.ATTACK_DAMAGE, 10.0F)
+        		.add(Attributes.ATTACK_DAMAGE, 8.0F)
         		.add(Attributes.FOLLOW_RANGE, 150.0F)
         		.add(Attributes.ARMOR, 10.0F)
         		.add(Attributes.ARMOR_TOUGHNESS, 10.0F)

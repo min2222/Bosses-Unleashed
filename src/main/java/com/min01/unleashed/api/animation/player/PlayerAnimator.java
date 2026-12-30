@@ -2,6 +2,7 @@ package com.min01.unleashed.api.animation.player;
 
 import com.min01.unleashed.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 import com.min01.unleashed.api.animation.IAnimatable;
+import com.min01.unleashed.api.animation.IAnimatableModel;
 import com.min01.unleashed.network.UnleashedNetwork;
 import com.min01.unleashed.network.UpdatePlayerAnimationPacket;
 
@@ -101,6 +102,12 @@ public class PlayerAnimator implements IAnimatable
 		{
 			UnleashedNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this.entity), new UpdatePlayerAnimationPacket(this.entity.getUUID(), this.getAnimationState(), this.getAnimationTick()));
 		}
+	}
+
+	@OnlyIn(Dist.CLIENT)
+	public void animate(IAnimatableModel<?> model, float ageInTicks)
+	{
+		
 	}
 	
 	@OnlyIn(Dist.CLIENT)

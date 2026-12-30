@@ -31,7 +31,7 @@ public class Raytrace
     	BlockHitResult blockHit = world.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
     	Vec3 collidePos = !ignoreBlocks ? blockHit.getLocation() : end;
     	RayHitResult result = new RayHitResult(blockHit, collidePos);
-        List<LivingEntity> list = world.getEntitiesOfClass(LivingEntity.class, new AABB(start, result.collidePos).inflate(radius), predicate);
+        List<LivingEntity> list = world.getEntitiesOfClass(LivingEntity.class, new AABB(start, result.collidePos), predicate);
         for(LivingEntity living : list)
         {
             AABB aabb = living.getBoundingBox().inflate(living.getPickRadius() + radius);

@@ -12,7 +12,7 @@ import net.minecraft.world.entity.Entity;
 
 public abstract class ItemInHandLayer<T extends Entity, M extends EntityModel<T>> extends RenderLayer<T, M>
 {
-	public final ItemInHandRenderer itemInHandRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();;
+	public final ItemInHandRenderer itemInHandRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
 	
 	public ItemInHandLayer(RenderLayerParent<T, M> pRenderer)
 	{

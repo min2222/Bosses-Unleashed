@@ -1,8 +1,4 @@
 {
-	"loader": "bossesunleashed:model_part",
-	"model": "bossesunleashed:destroyer",
-	"render_type": "cutout",
-	"textures": {
-		"texture": "bossesunleashed:item/nox"
-	}
+    "parent": "builtin/entity",
+    "gui_light": "front"
 }
