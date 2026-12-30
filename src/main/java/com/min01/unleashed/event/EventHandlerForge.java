@@ -9,6 +9,7 @@ import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CelestialJellyfishEntity;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.projectile.CelestialOrbEntity;
+import com.min01.unleashed.misc.UnleashedDamageTypes;
 import com.min01.unleashed.tags.UnleashedItemTags;
 import com.min01.unleashed.util.UnleashedUtil;
 import com.min01.unleashed.world.UnleashedWorlds;
@@ -91,7 +92,7 @@ public class EventHandlerForge
 		LivingEntity entity = event.getEntity();
 		DamageSource source = event.getSource();
 		float amount = event.getAmount();
-		if(source.is(DamageTypeTags.IS_FIRE))
+		if(source.is(DamageTypeTags.IS_FIRE) || source.is(UnleashedDamageTypes.EMBER))
 		{
 			if(entity.hasEffect(UnleashedMobEffects.CURSE_OF_EMBER.get()))
 			{

@@ -89,7 +89,7 @@ public class NoxSmashGoal extends AbstractAnimationGoal<NoxEntity>
 		if(this.mob.isEmber())
 		{
 			EmberPillarEntity pillar = new EmberPillarEntity(UnleashedEntities.EMBER_PILLAR.get(), this.mob.level);
-			pillar.setPos(pos.subtract(0.0F, 0.5F, 0.0F));
+			pillar.setPos(new Vec3(pos.x, this.mob.getY(), pos.z));
 			pillar.setDamage(UnleashedConfig.noxPillarDamage.get().floatValue());
 			pillar.setMaxLifeTick(UnleashedConfig.noxPillarLifeTime.get());
 			pillar.setFireSecond(UnleashedConfig.noxPillarFireDuration.get());
