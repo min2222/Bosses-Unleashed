@@ -351,7 +351,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
         	this.setPhase(this.getPhase() + 1);
         	this.setScaleDir(-1);
 			this.setHealth(this.getMaxHealth());
-    		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 3.0F, 1.0F);
+    		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 5.0F, 1.0F);
     	}
     	return super.onAnimationEnd(animationState);
     }
@@ -381,7 +381,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
             		this.setAnimationState(1);
             		this.setAnimationTick(320);
             		this.setScaleDir(1);
-            		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_TRANSFORM.get(), 2.0F, 1.0F);
+            		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_TRANSFORM.get(), 5.0F, 1.0F);
     			}
         		return false;
     		}
@@ -498,7 +498,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			if(effectTick == 0)
     			{
     				this.setPos(pos);
-            		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 3.0F, 1.0F);
+            		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 5.0F, 1.0F);
             		//state 2 = dash;
             		if(this.isAnimationPlaying(2))
             		{
@@ -633,7 +633,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     			this.setAnimationTick(320);
     			this.setScaleDir(1);
     			this.setEffectTick(0);
-        		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_TRANSFORM.get(), 2.0F, 1.0F);
+        		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_TRANSFORM.get(), 5.0F, 1.0F);
     		}
     	}
     }

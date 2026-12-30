@@ -7,7 +7,10 @@ import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.ai.goal.CultistShamanMeleeAttackGoal;
 import com.min01.unleashed.entity.ai.goal.CultistShamanRangedAttackGoal;
+import com.min01.unleashed.sound.UnleashedSounds;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -78,10 +81,20 @@ public class CultistShamanEntity extends AbstractAnimatableMonster
     protected void tickDeath() 
     {
     	++this.deathTime;
+    	if(this.deathTime == 15)
+    	{
+    		this.playSound(UnleashedSounds.CULTIST_DEATH.get());
+    	}
     	if(this.deathTime >= CommonUtil.convertToTick(3.0F) && !this.level.isClientSide && !this.isRemoved())
     	{
     		this.level.broadcastEntityEvent(this, (byte) 60);
     		this.remove(Entity.RemovalReason.KILLED);
     	}
+    }
+    
+    @Override
+    protected SoundEvent getHurtSound(DamageSource pDamageSource)
+    {
+    	return UnleashedSounds.CULTIST_HURT.get();
     }
 }

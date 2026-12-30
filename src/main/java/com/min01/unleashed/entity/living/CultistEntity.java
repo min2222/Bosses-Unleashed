@@ -7,13 +7,16 @@ import com.min01.unleashed.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.unleashed.api.util.CommonUtil;
 import com.min01.unleashed.entity.ai.goal.CultistMeleeAttackGoal;
 import com.min01.unleashed.item.UnleashedItems;
+import com.min01.unleashed.sound.UnleashedSounds;
 import com.min01.unleashed.tags.UnleashedBlockTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -88,6 +91,10 @@ public class CultistEntity extends AbstractAnimatableMonster
     protected void tickDeath() 
     {
     	++this.deathTime;
+    	if(this.deathTime == 15)
+    	{
+    		this.playSound(UnleashedSounds.CULTIST_DEATH.get());
+    	}
     	if(this.deathTime >= CommonUtil.convertToTick(3.0F) && !this.level.isClientSide && !this.isRemoved())
     	{
     		this.level.broadcastEntityEvent(this, (byte) 60);
@@ -100,6 +107,12 @@ public class CultistEntity extends AbstractAnimatableMonster
     {
     	super.populateDefaultEquipmentSlots(pRandom, pDifficulty);
         this.setItemSlot(EquipmentSlot.MAINHAND, UnleashedItems.SILVER_DAGGER.get().getDefaultInstance());
+    }
+    
+    @Override
+    protected SoundEvent getHurtSound(DamageSource pDamageSource)
+    {
+    	return UnleashedSounds.CULTIST_HURT.get();
     }
     
     @SuppressWarnings("deprecation")

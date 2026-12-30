@@ -12,6 +12,7 @@ import com.min01.unleashed.config.UnleashedConfig;
 import com.min01.unleashed.effect.UnleashedMobEffects;
 import com.min01.unleashed.item.UnleashedItems;
 import com.min01.unleashed.item.animation.HarvesterAnimation;
+import com.min01.unleashed.sound.UnleashedSounds;
 
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,6 +59,10 @@ public class HarvesterAnimator extends PlayerAnimator
 				if(player.onGround())
 				{
 		    		CommonUtil.dashToward(player, 0.2F, 0);
+				}
+				if(player.tickCount % 5 == 0)
+				{
+					player.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
 				}
 			}
 		}

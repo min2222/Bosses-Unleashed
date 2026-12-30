@@ -9,6 +9,7 @@ import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.NoxEntity;
 import com.min01.unleashed.entity.projectile.EmberFireballEntity;
 
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.goal.Goal;
 
 public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
@@ -43,6 +44,7 @@ public class NoxFireballGoal extends AbstractAnimationGoal<NoxEntity>
 		fireball.setPos(this.mob.getModelPartPos().getPos("groin"));
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.5F, 0.0F);
 		this.mob.level.addFreshEntity(fireball);
+		this.mob.playSound(SoundEvents.FIRECHARGE_USE, 5.0F, 1.0F);
 	}
 
 	@Override

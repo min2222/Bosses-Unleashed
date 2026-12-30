@@ -182,7 +182,12 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 			}
 			else
 			{
-				if(this.getPassedTick(CommonUtil.convertToTick(7.0F)) == CommonUtil.convertToTick(4.3F))
+				int passedTick = this.getPassedTick(CommonUtil.convertToTick(7.0F));
+				if(passedTick == 20)
+				{
+					this.playSound(UnleashedSounds.NOX_PHASE2.get(), 5.0F, 1.0F);
+				}
+				if(passedTick == CommonUtil.convertToTick(4.3F))
 				{
 					if(this.level.isClientSide)
 					{
@@ -303,6 +308,10 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 						}
 			        }
 				}
+				if(this.tickCount % 40 == 0)
+				{
+					this.playSound(UnleashedSounds.NOX_BREATH.get(), 5.0F, 1.0F);
+				}
 			}
 	    	//tornado attack;
 	    	if(this.isAnimationPlaying(12))
@@ -324,6 +333,11 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 				{
 					this.doHurtTarget(t);
 				});
+				
+				if(this.tickCount % 5 == 0)
+				{
+					this.playSound(UnleashedSounds.NOX_SWING.get(), 5.0F, 1.0F);
+				}
 	    	}
 		}
     }

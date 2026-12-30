@@ -92,12 +92,12 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
 			if(this.mob.getOrbXRot() >= 65.0F)
 			{
 				this.mob.setScaleDir(-1);
-				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
+				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 5.0F, 1.0F);
 			}
 			if(this.mob.getOrbXRot() <= -45.0F)
 			{
 				this.mob.setScaleDir(1);
-				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
+				this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 5.0F, 1.0F);
 			}
 			for(float i = 22.5F; i <= 360; i += 22.5F)
 			{
@@ -129,8 +129,8 @@ public class CelestialJellyfishOrbGoal extends AbstractAnimationGoal<CelestialJe
 			return;
 		}
 		CameraShakeEntity.cameraShake(this.mob.level, this.mob.position(), 100.0F, 0.1F, 0, 20);
-		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 3.0F, 1.0F);
-		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 3.0F, 1.0F);
+		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 5.0F, 1.0F);
+		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_REWIND.get(), 5.0F, 1.0F);
 		this.mob.setAnimationState(4);
 	}
 	

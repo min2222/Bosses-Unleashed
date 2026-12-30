@@ -8,6 +8,7 @@ import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.living.CultistShamanEntity;
 import com.min01.unleashed.entity.projectile.EmberFireballEntity;
 
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.goal.Goal;
 
 public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<CultistShamanEntity>
@@ -42,6 +43,7 @@ public class CultistShamanRangedAttackGoal extends AbstractAnimationGoal<Cultist
 		fireball.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 1.0F, 0.25F);
 		fireball.setSpawnPillar(false);
 		this.mob.level.addFreshEntity(fireball);
+		this.mob.playSound(SoundEvents.FIRECHARGE_USE, 3.0F, 1.0F);
 	}
 	
 	@Override

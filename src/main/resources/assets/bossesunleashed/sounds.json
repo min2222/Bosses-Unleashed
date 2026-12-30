@@ -39,6 +39,22 @@
 			}
 		]
 	},
+	"cultist_hurt": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/cultist_hurt",
+				"stream": true
+			}
+		]
+	},
+	"cultist_death": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/cultist_death",
+				"stream": true
+			}
+		]
+	},
 	"nox_smash": {
 		"sounds": [
 			{
@@ -51,6 +67,22 @@
 		"sounds": [
 			{
 				"name": "bossesunleashed:entity/nox_swing",
+				"stream": true
+			}
+		]
+	},
+	"nox_phase2": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/nox_phase2",
+				"stream": true
+			}
+		]
+	},
+	"nox_breath": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/nox_breath",
 				"stream": true
 			}
 		]

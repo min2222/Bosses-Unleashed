@@ -16,9 +16,14 @@ public class UnleashedSounds
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_TRANSFORM = registerSound("celestial_jellyfish_transform");
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_EXPLOSION = registerSound("celestial_jellyfish_explosion");
 	public static final RegistryObject<SoundEvent> CELESTIAL_JELLYFISH_REWIND = registerSound("celestial_jellyfish_rewind");
+
+	public static final RegistryObject<SoundEvent> CULTIST_HURT = registerSound("cultist_hurt");
+	public static final RegistryObject<SoundEvent> CULTIST_DEATH = registerSound("cultist_death");
 	
 	public static final RegistryObject<SoundEvent> NOX_SMASH = registerSound("nox_smash");
 	public static final RegistryObject<SoundEvent> NOX_SWING = registerSound("nox_swing");
+	public static final RegistryObject<SoundEvent> NOX_PHASE2 = registerSound("nox_phase2");
+	public static final RegistryObject<SoundEvent> NOX_BREATH = registerSound("nox_breath");
 	
 	public static final RegistryObject<SoundEvent> LUMINESCENCE = registerSound("luminescence");
 	public static final RegistryObject<SoundEvent> BLASPHEMY = registerSound("blasphemy");

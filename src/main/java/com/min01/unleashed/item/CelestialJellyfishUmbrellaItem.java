@@ -82,7 +82,7 @@ public class CelestialJellyfishUmbrellaItem extends SwordItem
 			CommonUtil.dashToward(pPlayer, dist, 0.5F);
 			UnleashedUtil.setDashTick(pPlayer, UnleashedConfig.umbrellaDashTick.get());
 			
-			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
+			pPlayer.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 5.0F, 1.0F);
 			pPlayer.getCooldowns().addCooldown(this, UnleashedConfig.umbrellaDashCooldown.get());
 			return InteractionResultHolder.consume(stack);
 		}

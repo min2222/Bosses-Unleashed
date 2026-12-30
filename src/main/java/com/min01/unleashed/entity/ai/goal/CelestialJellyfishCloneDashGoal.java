@@ -39,7 +39,7 @@ public class CelestialJellyfishCloneDashGoal extends AbstractAnimationGoal<Celes
 	public void run() 
 	{
 		CommonUtil.dashToward(this.mob, 10.0F, 0.0F);
-		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 3.0F, 1.0F);
+		this.mob.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_DASH.get(), 5.0F, 1.0F);
 		this.mob.setDashCount(this.mob.getDashCount() + 1);
 	}
 	

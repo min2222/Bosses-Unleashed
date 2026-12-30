@@ -39,7 +39,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 			altar.alpha = Math.min(altar.alpha, 1.0F);
 			if(altar.animationTick == 50)
 			{
-				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.MASTER);
+				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.MASTER, 3.0F, 1.0F);
 			}
 			if(altar.animationTick >= 50 && altar.animationTick <= 60)
 			{
@@ -58,7 +58,7 @@ public class EmberAltarBlockEntity extends BlockEntity
 			}
 			if(altar.animationTick == 120)
 			{
-				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.MASTER);
+				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.MASTER, 3.0F, 1.0F);
 			}
 			if(altar.animationTick >= 120)
 			{

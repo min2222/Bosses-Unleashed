@@ -129,8 +129,8 @@ public class EmberFireballEntity extends AbstractThrowableProjectile
 			}
 		});
 		
-		this.playSound(SoundEvents.GENERIC_EXPLODE);
-		this.playSound(SoundEvents.FIRECHARGE_USE);
+		this.playSound(SoundEvents.GENERIC_EXPLODE, 2.0F, 1.0F);
+		this.playSound(SoundEvents.FIRECHARGE_USE, 2.0F, 1.0F);
 		this.discard();
 	}
 	

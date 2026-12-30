@@ -319,7 +319,7 @@ public class CelestialJellyfishCloneEntity extends AbstractAnimatableMonster
     					this.discard();
     				}
     				this.setPos(pos);
-            		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 3.0F, 1.0F);
+            		this.playSound(UnleashedSounds.CELESTIAL_JELLYFISH_EXPLOSION.get(), 5.0F, 1.0F);
             		//state 1 = dash;
             		if(this.isAnimationPlaying(1))
             		{

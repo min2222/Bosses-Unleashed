@@ -5,6 +5,8 @@ import com.min01.unleashed.entity.UnleashedEntities;
 import com.min01.unleashed.entity.projectile.EmberFireballEntity;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,6 +42,7 @@ public class ArcanaCannonItem extends TooltipItem
 		fireball.setPos(pLivingEntity.getEyePosition());
 		fireball.shootFromRotation(pLivingEntity, pLivingEntity.getXRot(), pLivingEntity.getYHeadRot(), 0.0F, 0.5F, 0.0F);
 		pLevel.addFreshEntity(fireball);
+		pLevel.playSound(null, pLivingEntity.getX(), pLivingEntity.getY(), pLivingEntity.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 2.0F, 1.0F);
 		if(pLivingEntity instanceof Player player)
 		{
 			player.getCooldowns().addCooldown(this, UnleashedConfig.cannonCooldown.get());
