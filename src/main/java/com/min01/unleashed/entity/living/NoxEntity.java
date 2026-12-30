@@ -38,6 +38,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -440,7 +441,11 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
     protected void tickDeath()
     {
     	++this.deathTime;
-    	if(this.deathTime >= CommonUtil.convertToTick(1.5F))
+    	if(this.deathTime == 30)
+    	{
+    		this.playSound(SoundEvents.FIRECHARGE_USE, 3.0F, 1.0F);
+    	}
+    	if(this.deathTime >= 30)
     	{
 			for(int i = 0; i < 60; i++)
 			{
@@ -554,6 +559,18 @@ public class NoxEntity extends AbstractAnimatableMonster implements IBoss, IMode
 	public SoundEvent getBossMusic()
 	{
 		return UnleashedSounds.BLASPHEMY.get();
+	}
+	
+	@Override
+	protected SoundEvent getHurtSound(DamageSource pDamageSource)
+	{
+		return UnleashedSounds.NOX_HURT.get();
+	}
+	
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return UnleashedSounds.NOX_DEATH.get();
 	}
 	
 	@Override

@@ -87,6 +87,30 @@
 			}
 		]
 	},
+	"nox_hurt": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/nox_hurt",
+				"stream": true
+			}
+		]
+	},
+	"nox_death": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/nox_death",
+				"stream": true
+			}
+		]
+	},
+	"mask_offering": {
+		"sounds": [
+			{
+				"name": "bossesunleashed:entity/mask_offering",
+				"stream": true
+			}
+		]
+	},
 	"luminescence": {
 		"sounds": [
 			{

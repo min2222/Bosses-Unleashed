@@ -33,7 +33,7 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 		PlayerAnimator animator = this.getAnimator();
 		if(animator != null)
 		{
-			animator.write();
+			animator.write(tag);
 		}
 		return tag;
 	}

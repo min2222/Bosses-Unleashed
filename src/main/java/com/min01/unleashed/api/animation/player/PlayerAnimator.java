@@ -50,12 +50,10 @@ public class PlayerAnimator implements IAnimatable
 		}
 	}
 	
-	public CompoundTag write()
+	public void write(CompoundTag tag)
 	{
-		CompoundTag tag = new CompoundTag();
 		tag.putInt("AnimationState", this.animationState);
 		tag.putInt("AnimationTick", this.animationTick);
-		return tag;
 	}
 	
 	public void read(CompoundTag tag)
@@ -123,8 +121,11 @@ public class PlayerAnimator implements IAnimatable
 	
 	public void reset()
 	{
-		this.setAnimationState(0);
-		this.setAnimationTick(0);
+		if(this.getAnimationState() != 0)
+		{
+			this.setAnimationState(0);
+			this.setAnimationTick(0);
+		}
 	}
 	
 	public boolean preventSwing()

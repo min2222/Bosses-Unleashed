@@ -24,6 +24,9 @@ public class UnleashedSounds
 	public static final RegistryObject<SoundEvent> NOX_SWING = registerSound("nox_swing");
 	public static final RegistryObject<SoundEvent> NOX_PHASE2 = registerSound("nox_phase2");
 	public static final RegistryObject<SoundEvent> NOX_BREATH = registerSound("nox_breath");
+	public static final RegistryObject<SoundEvent> NOX_HURT = registerSound("nox_hurt");
+	public static final RegistryObject<SoundEvent> NOX_DEATH = registerSound("nox_death");
+	public static final RegistryObject<SoundEvent> MASK_OFFERING = registerSound("mask_offering");
 	
 	public static final RegistryObject<SoundEvent> LUMINESCENCE = registerSound("luminescence");
 	public static final RegistryObject<SoundEvent> BLASPHEMY = registerSound("blasphemy");

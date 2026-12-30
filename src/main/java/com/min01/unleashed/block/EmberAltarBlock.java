@@ -3,8 +3,10 @@ package com.min01.unleashed.block;
 import com.min01.unleashed.block.entity.EmberAltarBlockEntity;
 import com.min01.unleashed.block.entity.UnleashedBlockEntities;
 import com.min01.unleashed.item.UnleashedItems;
+import com.min01.unleashed.sound.UnleashedSounds;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -92,6 +94,7 @@ public class EmberAltarBlock extends BaseEntityBlock implements SimpleWaterlogge
 			{
 				stack.shrink(1);
 			}
+			pLevel.playSound(pPlayer, pPos, UnleashedSounds.MASK_OFFERING.get(), SoundSource.MASTER, 5.0F, 1.0F);
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;
