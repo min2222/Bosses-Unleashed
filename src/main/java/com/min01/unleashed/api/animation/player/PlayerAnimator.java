@@ -35,6 +35,16 @@ public class PlayerAnimator implements IAnimatable
 			this.onAnimationTick();
 		}
 		
+		if(!this.canUse())
+		{
+			if(this.getAnimationState() != 0)
+			{
+				this.setAnimationState(0);
+				this.setAnimationTick(0);
+			}
+			return;
+		}
+		
     	if(this.getAnimationTick() > 0)
     	{
     		this.setAnimationTick(this.getAnimationTick() - 1);
@@ -117,15 +127,6 @@ public class PlayerAnimator implements IAnimatable
 	public boolean canUse()
 	{
 		return false;
-	}
-	
-	public void reset()
-	{
-		if(this.getAnimationState() != 0)
-		{
-			this.setAnimationState(0);
-			this.setAnimationTick(0);
-		}
 	}
 	
 	public boolean preventSwing()

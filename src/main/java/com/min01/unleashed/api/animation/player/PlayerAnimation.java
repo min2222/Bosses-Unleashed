@@ -1,5 +1,6 @@
 package com.min01.unleashed.api.animation.player;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.apache.commons.lang3.ArrayUtils;
@@ -49,7 +50,11 @@ public class PlayerAnimation
     {
     	if(event.phase == Phase.END)
     	{
-    		tick(event.player);
+    		Player player = event.player;
+    		if(canAnimate(player))
+    		{
+        		tick(event.player);
+    		}
     	}
     }
     
@@ -75,6 +80,16 @@ public class PlayerAnimation
     	return entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).map(PlayerAnimationCapability::isAnimationPlaying).orElse(false);
     }
     
+    public static boolean canAnimate(Entity entity)
+	{
+    	return getAnimator(entity) != null;
+	}
+
+    public static List<PlayerAnimator> getAnimators(Entity entity)
+    {
+    	return entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).map(PlayerAnimationCapability::getAnimators).orElse(List.of());
+    }
+    
     public static PlayerAnimator getAnimator(Entity entity)
     {
     	Optional<PlayerAnimationCapability> optional = entity.getCapability(UnleashedCapabilities.PLAYER_ANIMATION).resolve();
@@ -85,7 +100,7 @@ public class PlayerAnimation
     	}
     	return null;
     }
-
+    
 	@OnlyIn(Dist.CLIENT)
 	public static ModelPart[] getPlayerModelPart(PlayerModel<?> model, String... name)
 	{
@@ -160,27 +175,29 @@ public class PlayerAnimation
 	@OnlyIn(Dist.CLIENT)
 	public static void animate(LivingEntity entity, PlayerModel<?> model, float ageInTicks)
 	{
-    	PlayerAnimator animator = getAnimator(entity);
-    	if(animator != null)
-    	{
-			//prevent swing anim;
-			if(animator.preventSwing())
-			{
-				model.rightArm.xRot = 0.0F;
-				model.rightArm.yRot = 0.0F;
-				model.rightArm.zRot = 0.0F;
-				model.rightSleeve.xRot = 0.0F;
-				model.rightSleeve.yRot = 0.0F;
-				model.rightSleeve.zRot = 0.0F;
-				model.leftArm.xRot = 0.0F;
-				model.leftArm.yRot = 0.0F;
-				model.leftArm.zRot = 0.0F;
-				model.leftSleeve.xRot = 0.0F;
-				model.leftSleeve.yRot = 0.0F;
-				model.leftSleeve.zRot = 0.0F;
-			}
-			animator.animate(model, ageInTicks);
-    	}
+		if(canAnimate(entity))
+		{
+	    	for(PlayerAnimator animator : getAnimators(entity))
+	    	{
+				//prevent swing anim;
+				if(animator.canUse() && animator.preventSwing())
+				{
+					model.rightArm.xRot = 0.0F;
+					model.rightArm.yRot = 0.0F;
+					model.rightArm.zRot = 0.0F;
+					model.rightSleeve.xRot = 0.0F;
+					model.rightSleeve.yRot = 0.0F;
+					model.rightSleeve.zRot = 0.0F;
+					model.leftArm.xRot = 0.0F;
+					model.leftArm.yRot = 0.0F;
+					model.leftArm.zRot = 0.0F;
+					model.leftSleeve.xRot = 0.0F;
+					model.leftSleeve.yRot = 0.0F;
+					model.leftSleeve.zRot = 0.0F;
+				}
+				animator.animate(model, ageInTicks);
+	    	}
+		}
 	}
 
 	@OnlyIn(Dist.CLIENT)
@@ -208,8 +225,8 @@ public class PlayerAnimation
 		float partialTick = event.getPartialTick();
 		
 		ItemStack stack = player.getMainHandItem();
-    	PlayerAnimator animator = getAnimator(player);
-    	if(animator != null)
+		
+    	if(canAnimate(player))
     	{
 			renderPlayerArm(player, poseStack, bufferSource, stack, Vec3.ZERO, HumanoidArm.RIGHT, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, packedLight, partialTick);
 			event.setCanceled(true);

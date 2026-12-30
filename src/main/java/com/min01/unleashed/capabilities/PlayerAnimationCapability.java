@@ -66,11 +66,7 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 	
 	public void tick()
 	{
-		PlayerAnimator animator = this.getAnimator();
-		if(animator != null)
-		{
-			animator.tick();
-		}
+		this.animators.forEach(PlayerAnimator::tick);
 	}
 	
 	public void setAnimationState(int state) 
@@ -108,6 +104,11 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 		PlayerAnimator animator = this.getAnimator();
 		return animator != null ? animator.isAnimationPlaying() : false;
 	}
+
+	public List<PlayerAnimator> getAnimators()
+	{
+		return this.animators;
+	}
 	
 	@Nullable
 	public PlayerAnimator getAnimator()
@@ -117,10 +118,6 @@ public class PlayerAnimationCapability implements INBTSerializable<CompoundTag>
 			if(animator.canUse())
 			{
 				return animator;
-			}
-			else
-			{
-				animator.reset();
 			}
 		}
 		return null;

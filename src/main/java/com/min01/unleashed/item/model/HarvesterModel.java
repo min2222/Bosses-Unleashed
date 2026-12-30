@@ -56,6 +56,10 @@ public class HarvesterModel extends AnimatableItemModel
 		PlayerAnimator animator = PlayerAnimation.getAnimator(minecraft.player);
 		if(animator != null)
 		{
+			if(animator.isAnimationPlaying(2))
+			{
+				this.scythe.z += 7;
+			}
 			animator.animate(this, ageInTicks);
 		}
 	}

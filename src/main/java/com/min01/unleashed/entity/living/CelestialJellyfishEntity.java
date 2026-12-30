@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.min01.unleashed.api.ai.navigation.AdvancedFlyingPathNavigation;
 import com.min01.unleashed.api.client.IBoss;
 import com.min01.unleashed.api.client.gui.BossBar;
 import com.min01.unleashed.api.client.gui.ExtendedBossEvent;
@@ -57,6 +56,7 @@ import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -154,7 +154,7 @@ public class CelestialJellyfishEntity extends AbstractAnimatableMonster implemen
     @Override
     protected PathNavigation createNavigation(Level pLevel)
     {
-    	return new AdvancedFlyingPathNavigation(this, pLevel);
+    	return new FlyingPathNavigation(this, pLevel);
     }
     
 	@Override

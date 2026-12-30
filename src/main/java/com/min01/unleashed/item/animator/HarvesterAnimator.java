@@ -71,9 +71,9 @@ public class HarvesterAnimator extends PlayerAnimator
 	@Override
 	public void onAnimationTick()
 	{
-		this.idleAnimationState.animateWhen(!this.isAnimationPlaying(), this.entity.tickCount);
-		this.comboAnimationState.animateWhen(this.isAnimationPlaying(1), this.entity.tickCount);
-		this.tornadoAnimationState.animateWhen(this.isAnimationPlaying(2), this.entity.tickCount);
+		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && this.canUse(), this.entity.tickCount);
+		this.comboAnimationState.animateWhen(this.isAnimationPlaying(1) && this.canUse(), this.entity.tickCount);
+		this.tornadoAnimationState.animateWhen(this.isAnimationPlaying(2) && this.canUse(), this.entity.tickCount);
 	}
 	
 	@Override
