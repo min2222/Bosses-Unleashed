@@ -8,7 +8,6 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.RisingParticle;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -52,23 +51,6 @@ public class EmberParticle extends RisingParticle
 	{
 		float factor = (this.age + pScaleFactor) / this.lifetime;
 		return this.quadSize * (1.0F - factor * factor * 0.7F);
-	}
-
-	//copied from FlameParticle;
-	@Override
-	public int getLightColor(float pPartialTick)
-	{
-		float f = ((float) this.age + pPartialTick) / (float) this.lifetime;
-		f = Mth.clamp(f, 0.0F, 1.0F);
-		int i = super.getLightColor(pPartialTick);
-		int j = i & 255;
-		int k = i >> 16 & 255;
-		j += (int) (f * 15.0F * 16.0F);
-		if(j > 240)
-		{
-			j = 240;
-		}
-		return j | k << 16;
 	}
 
 	@OnlyIn(Dist.CLIENT)
