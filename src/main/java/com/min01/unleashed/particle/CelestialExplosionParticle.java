@@ -19,7 +19,7 @@ public class CelestialExplosionParticle extends TextureSheetParticle
 	{
 		super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
 		this.quadSize = 1.0F;
-		this.lifetime = 60;
+		this.lifetime = 20;
 		this.sprites = sprites;
 		this.setSpriteFromAge(sprites);
 	}
@@ -30,8 +30,7 @@ public class CelestialExplosionParticle extends TextureSheetParticle
 		this.xo = this.x;
 		this.yo = this.y;
 		this.zo = this.z;
-		this.age += 3;
-		if(this.age >= this.lifetime) 
+		if(this.age++ >= this.lifetime) 
 		{
 			this.remove();
 		} 
